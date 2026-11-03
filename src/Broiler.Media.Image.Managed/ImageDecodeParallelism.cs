@@ -78,6 +78,9 @@ internal static class ImageDecodeParallelism
     // Broiler-Human:        PENDING
     private static int ReadConfiguredDegree()
     {
+        if (OperatingSystem.IsBrowser())
+            return 1;
+
         string? configured = Environment.GetEnvironmentVariable(ThreadsEnvironmentVariable);
 
         if (!string.IsNullOrWhiteSpace(configured) && int.TryParse(configured, out int threads) && threads > 0)
@@ -106,6 +109,12 @@ internal static class ImageDecodeParallelism
         int total = toExclusive - fromInclusive;
         if (total <= 0)
             return;
+
+        if (OperatingSystem.IsBrowser() || _maxDegreeOfParallelism <= 1)
+        {
+            band(fromInclusive, toExclusive);
+            return;
+        }
 
         int threads = Math.Min(_maxDegreeOfParallelism, total / Math.Max(1, minimumUnitsPerBand));
         if (threads <= 1)
