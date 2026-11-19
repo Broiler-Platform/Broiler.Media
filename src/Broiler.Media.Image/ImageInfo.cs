@@ -24,8 +24,8 @@ namespace Broiler.Media.Image;
 /// that structure rather than to the catalog.
 /// </para>
 /// <para>
-/// Every field here is read from a header the format defines. Nothing is inferred
-/// from sample data, and nothing is decoded to produce it.
+/// Raster codecs report fields from the encoded header. Vector codecs report
+/// the dimensions and pixel format of their default raster output.
 /// </para>
 /// </remarks>
 public sealed class ImageInfo
@@ -58,21 +58,21 @@ public sealed class ImageInfo
         MediaType = mediaType;
     }
 
-    /// <summary>Intrinsic width in pixels, as the header declares it.</summary>
+    /// <summary>Intrinsic width of a raster image or default raster width of a vector image, in pixels.</summary>
     public int Width { get; }
 
-    /// <summary>Intrinsic height in pixels, as the header declares it.</summary>
+    /// <summary>Intrinsic height of a raster image or default raster height of a vector image, in pixels.</summary>
     public int Height { get; }
 
     /// <summary>
     /// Components per pixel as the format stores them — one for greyscale or a
     /// palette index, three for colour, four with alpha. This is the stored
-    /// count, not the count a decoder produces: a palettized PNG says one here
-    /// and still decodes to RGBA.
+    /// count for a raster image, so a palettized PNG reports one. Vector images
+    /// report the component count of the default raster output.
     /// </summary>
     public int Components { get; }
 
-    /// <summary>Bits per component as stored.</summary>
+    /// <summary>Bits per component as stored, or as rasterized for a vector image.</summary>
     public int BitDepth { get; }
 
     /// <summary>The format's short name, matching its codec descriptor.</summary>

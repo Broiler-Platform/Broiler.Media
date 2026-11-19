@@ -59,7 +59,7 @@ Media Foundation video playback requires Windows; its public APIs carry platform
 | `Broiler.Media.Video.Windows` | `Broiler.Media.Video.Windows` | Borrowed-HWND presentation contracts, including `IHwndVideoOutput`. |
 | `Broiler.Media.Video.MediaFoundation` | `Broiler.Media.Video.MediaFoundation` | Windows-only video playback via `IMFMediaEngine`, presenting directly to a borrowed HWND. |
 | `Broiler.Media.Image` | `Broiler.Media.Image` | Image abstractions: `ImageCodec`, `ImageBuffer`, `ImageFrame`, `ImageSequence`. |
-| `Broiler.Media.Image.Managed` | `Broiler.Media.Image.Managed` | Managed image codecs (PNG/APNG, JPEG, BMP, GIF, WebP, JBIG2, JPEG 2000). |
+| `Broiler.Media.Image.Managed` | `Broiler.Media.Image.Managed` | Managed image codecs (PNG/APNG, JPEG, BMP, GIF, WebP, JBIG2, JPEG 2000, TIFF, and SVG with a host rasterizer). |
 | `Broiler.Media.All` | *(none)* | Meta-package aggregating all eight runtime packages above. |
 
 ### Dependency Direction
@@ -89,6 +89,8 @@ The abstraction assemblies (`Broiler.Media`, `Broiler.Media.Audio`, `Broiler.Med
 | **Image** | WebP | ✅ | ✅ | Lossless decode/encode and animation. Lossy VP8 decode uses Windows platform codecs when present. | `Broiler.Media.Image.Managed` |
 | **Image** | JBIG2 | ✅ | — | 1-bit bi-level image decode (standard ITU-T T.88 / ISO 14492). | `Broiler.Media.Image.Managed` |
 | **Image** | JPEG 2000 (JPX) | ✅ | — | Wavelet-based image decode (`.jp2`, `.j2k`, `.jpx`, ITU-T T.800 / ISO 15444-1). | `Broiler.Media.Image.Managed` |
+| **Image** | TIFF | ✅ | — | First image of a classic TIFF with 8-bit interleaved RGB or RGBA strips, uncompressed or using LZW or PackBits, with optional horizontal differencing. | `Broiler.Media.Image.Managed` |
+| **Image** | SVG | ✅ | — | Format probing, raster-size inspection, and decoding through a host-supplied SVG rasterizer. | `Broiler.Media.Image.Managed` |
 | **Audio** | RIFF/WAVE PCM | ✅ | — | Streaming decode for 8, 16, 24, 32-bit integer PCM and 32-bit IEEE float. | `Broiler.Media.Audio.Managed` |
 | **Video** | MP4 (H.264 / AAC) | ✅ | — | Windows-only hardware-accelerated playback via `IMFMediaEngine` presenting to a borrowed HWND. | `Broiler.Media.Video.MediaFoundation` |
 
@@ -130,6 +132,12 @@ if (match?.Codec is ImageCodec codec)
     }
 }
 ```
+
+For SVG decoding, build the catalog with `ManagedImageCodecs.CreateCodecs(rasterizeSvg)`.
+The rasterizer takes the SVG markup and viewport width and height in pixels and
+returns an RGBA8 `ImageBuffer`. Broiler HTML hosts can reuse the Layout display-list
+renderer through `SvgImageRaster.Render`. For images with missing absolute
+dimensions, the codec uses the viewBox aspect ratio and a 300×150 default viewport.
 
 ### 2. Audio Decoding
 

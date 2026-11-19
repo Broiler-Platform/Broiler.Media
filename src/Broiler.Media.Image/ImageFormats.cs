@@ -3,11 +3,11 @@ using System;
 namespace Broiler.Media.Image;
 
 /// <summary>
-/// Raster image signatures, MIME media types, and file extensions.
+/// Image signatures, MIME media types, and file extensions.
 /// </summary>
 public static class ImageFormats
 {
-    /// <summary>The media type for a file extension, or null when it is not a recognized raster image.</summary>
+    /// <summary>The media type for a recognized image file extension, or null.</summary>
     public static string? ContentTypeForExtension(string? extension)
     {
         if (string.IsNullOrEmpty(extension))
@@ -21,6 +21,7 @@ public static class ImageFormats
             "bmp" or "dib" => "image/bmp",
             "tif" or "tiff" => "image/tiff",
             "webp" => "image/webp",
+            "svg" => SvgImageFormat.MediaType,
             "ico" => "image/x-icon",
             "ppm" => "image/x-portable-pixmap",
             "pgm" => "image/x-portable-graymap",
@@ -32,8 +33,7 @@ public static class ImageFormats
     }
 
     /// <summary>
-    /// The media type implied by the leading magic bytes. Sniffing only identifies formats
-    /// on the recognized list; it never invents a type for unknown bytes.
+    /// The media type implied by the file header, including a bounded XML root check for SVG.
     /// </summary>
     public static string? ContentTypeForSignature(ReadOnlySpan<byte> data)
     {
@@ -59,7 +59,9 @@ public static class ImageFormats
         if (data.Length >= 2 && data[0] == (byte)'P' && data[1] is (byte)'5' or (byte)'6')
             return data[1] == (byte)'5' ? "image/x-portable-graymap" : "image/x-portable-pixmap";
 
-        return null;
+        return SvgImageFormat.Matches(data[..Math.Min(data.Length, MediaLimits.DefaultMaxProbeBytes)])
+            ? SvgImageFormat.MediaType
+            : null;
     }
 
     /// <summary>The standard file extension for <paramref name="contentType"/>.</summary>
@@ -72,6 +74,7 @@ public static class ImageFormats
             "image/bmp" or "image/x-ms-bmp" => "bmp",
             "image/tiff" => "tiff",
             "image/webp" => "webp",
+            SvgImageFormat.MediaType => "svg",
             "image/x-icon" or "image/vnd.microsoft.icon" => "ico",
             "image/jp2" or "image/jpx" => "jp2",
             "image/x-jbig2" => "jb2",
