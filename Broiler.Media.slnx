@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Broiler.Media/Broiler.Media.csproj" />
+    <Project Path="src/Broiler.Media.Containers/Broiler.Media.Containers.csproj" />
     <Project Path="src/Broiler.Media.Audio/Broiler.Media.Audio.csproj" />
     <Project Path="src/Broiler.Media.Audio.Managed/Broiler.Media.Audio.Managed.csproj" />
     <Project Path="src/Broiler.Media.Video/Broiler.Media.Video.csproj" />

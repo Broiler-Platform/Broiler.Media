@@ -1,0 +1,14 @@
+[
+  {
+    "target": 150000000,
+    "start": 0,
+    "firstPresentable": 200000000,
+    "sha256": "8dc2fc0210fb21db2874f7e28c86c4ed63c870db8fabbfe41d50acf69c88243b"
+  },
+  {
+    "target": 450000000,
+    "start": 300000000,
+    "firstPresentable": 500000000,
+    "sha256": "99598a96438ffb1c964ad793d23210370d38c248d8a92342c16fc69b8e43d4c8"
+  }
+]

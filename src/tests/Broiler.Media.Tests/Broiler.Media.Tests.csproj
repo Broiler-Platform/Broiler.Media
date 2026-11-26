@@ -12,6 +12,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Broiler.Media\Broiler.Media.csproj" />
+    <ProjectReference Include="..\..\Broiler.Media.Containers\Broiler.Media.Containers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Fixtures/Containers/*.mp4;Fixtures/Containers/*.ogg;Fixtures/Containers/*.mkv;Fixtures/Containers/*.webm;Fixtures/Containers/*.flac;Fixtures/Containers/*.json"
+          CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

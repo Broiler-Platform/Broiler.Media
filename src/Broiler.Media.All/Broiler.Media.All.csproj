@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Broiler.Media.Audio.Managed\Broiler.Media.Audio.Managed.csproj" />
+    <ProjectReference Include="..\Broiler.Media.Containers\Broiler.Media.Containers.csproj" />
     <ProjectReference Include="..\Broiler.Media.Audio\Broiler.Media.Audio.csproj" />
     <ProjectReference Include="..\Broiler.Media.Image.Managed\Broiler.Media.Image.Managed.csproj" />
     <ProjectReference Include="..\Broiler.Media.Image\Broiler.Media.Image.csproj" />

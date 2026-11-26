@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Threading.Tasks;
+using Broiler.Media.Containers;
 using Broiler.Media.Video.Windows;
 
 namespace Broiler.Media.Video.MediaFoundation;
@@ -31,10 +32,11 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (IsMp4Prefix(request.Prefix.Span) || IsMp4Hint(request.Hints))
+        bool hasFileType = IsoBmffReader.TryProbeFileType(request.Prefix.Span, out _, out int bytesExamined);
+        if (hasFileType || IsMp4Hint(request.Hints))
         {
             return ValueTask.FromResult(MediaProbeResult.Match(MediaKind.Video, MediaProbeConfidence.High,
-                "MPEG-4 video", "video/mp4", bytesConsumed: request.Prefix.Length >= 12 ? 12 : null));
+                "MPEG-4 video", "video/mp4", bytesConsumed: hasFileType ? bytesExamined : null));
         }
 
         return ValueTask.FromResult(MediaProbeResult.NoMatch(MediaKind.Video));
@@ -133,13 +135,6 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
             throw;
         }
     }
-
-    private static bool IsMp4Prefix(ReadOnlySpan<byte> prefix) =>
-        prefix.Length >= 12 &&
-        prefix[4] == (byte)'f' &&
-        prefix[5] == (byte)'t' &&
-        prefix[6] == (byte)'y' &&
-        prefix[7] == (byte)'p';
 
     private static bool IsMp4Hint(MediaSourceHints hints)
     {

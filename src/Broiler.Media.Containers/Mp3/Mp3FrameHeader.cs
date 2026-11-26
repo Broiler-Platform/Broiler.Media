@@ -1,16 +1,16 @@
 using System;
 using System.Buffers.Binary;
 
-namespace Broiler.Media.Audio.Managed;
+namespace Broiler.Media.Containers.Mp3;
 
-internal enum Mp3Version
+public enum Mp3Version
 {
     Mpeg25 = 0,
     Mpeg2 = 2,
     Mpeg1 = 3,
 }
 
-internal enum Mp3ChannelMode
+public enum Mp3ChannelMode
 {
     Stereo,
     JointStereo,
@@ -18,7 +18,8 @@ internal enum Mp3ChannelMode
     Mono,
 }
 
-internal readonly struct Mp3FrameHeader
+/// <summary>A parsed MPEG Layer III frame header.</summary>
+public readonly struct Mp3FrameHeader
 {
     public const int Size = 4;
 
@@ -100,11 +101,20 @@ internal readonly struct Mp3FrameHeader
     }
 }
 
-internal sealed class Mp3Frame(long offset, Mp3FrameHeader header, byte[] bytes)
+/// <summary>An encoded MPEG Layer III frame with independently owned bytes.</summary>
+public sealed class Mp3Frame
 {
-    public long Offset { get; } = offset;
-    public Mp3FrameHeader Header { get; } = header;
-    public ReadOnlyMemory<byte> Bytes { get; } = bytes;
+    internal Mp3Frame(long offset, Mp3FrameHeader header, byte[] bytes)
+    {
+        Offset = offset;
+        Header = header;
+        Bytes = bytes;
+    }
+
+    /// <summary>Byte offset from the start of input, including skipped tags.</summary>
+    public long Offset { get; }
+    public Mp3FrameHeader Header { get; }
+    public ReadOnlyMemory<byte> Bytes { get; }
     public ReadOnlyMemory<byte> SideInformation => Bytes.Slice(Header.SideInformationOffset, Header.SideInformationLength);
     public ReadOnlyMemory<byte> MainData => Bytes[Header.MainDataOffset..];
 }

@@ -29,5 +29,13 @@ public abstract class AudioCodec : MediaCodec
     // Broiler-Human:        PENDING
     public abstract ValueTask DecodeAsync(MediaInput input, IAudioOutput output, 
         AudioDecodeOptions? options = null, CancellationToken cancellationToken = default);
+
+    /// <summary>Creates a packet-level decoder for a demuxed track matching this codec.</summary>
+    public virtual IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
+        AudioDecodeOptions? options = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        throw new NotSupportedException($"Codec '{Id}' does not support packet-level decoding for '{codecId}'.");
+    }
 }
 

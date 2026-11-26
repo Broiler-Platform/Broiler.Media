@@ -17,7 +17,7 @@ internal static class Program
 
         var tests = new List<(string Name, Func<ValueTask> Body)>
         {
-            ("Managed audio provider exposes WAVE and MP3 without playback claims", ProviderExposesCodecs),
+            ("Managed audio provider exposes WAVE, MP3 and FLAC without playback claims", ProviderExposesCodecs),
             ("Catalog selects WAVE by RIFF signature", CatalogSelectsWave),
             ("WAVE info reports PCM metadata and timing", WaveInfoReportsMetadata),
             ("16-bit PCM decodes in bounded chunks from a non-seekable stream", Decode16BitNonSeekable),
@@ -27,6 +27,12 @@ internal static class Program
             ("Slow bounded output applies backpressure", SlowOutputBackpressure),
             ("Cancellation stops WAVE decode", CancellationStopsDecode),
             ("Truncated WAVE data fails the output", TruncatedDataFails),
+            ("WAVE decode rejects data outside the declared RIFF form", DataOutsideRiffFails),
+            ("RF64 decodes PCM through aligned forward-only packets", DecodeRf64),
+            ("Native FLAC codec reconstructs independently decoded PCM", DecodeFlac),
+            ("Native FLAC codec propagates damaged frame CRC failures", FlacCrcFails),
+            ("Managed audio decoders integrate with demux track selection and packet decoding", PacketDecoderTests.SelectsTrackDecodersAndDistinguishesContainerCapabilities),
+            ("MP3 and WAVE packet decoders match full-stream decode output", PacketDecoderTests.PacketDecodersMatchFullStreamMp3AndWave),
             ("Declared WAVE data size is bounded", DeclaredDataLimitFails),
             ("Declared decoded sample count is bounded", DecodedSampleLimitFails),
             ("MPEG-1 mono long-block reference matches its fixture manifest", Mp3ReferenceTests.FixtureMatchesManifest),
@@ -58,6 +64,7 @@ internal static class Program
             ("MP3 catalog selection preserves seekable and forward-only streams", Mp3AudioCodecTests.SelectsAndStreamsFromSeekableAndForwardOnlyInputs),
             ("MP3 catalog preserves canceled probes and handles large ID3 tags", Mp3AudioCodecTests.PreservesCancelledProbeAndHandlesLargeId3),
             ("MP3 gapless PCM matches LAME references in both output formats", Mp3AudioCodecTests.MatchesGaplessLameReferencesAndStereoOrder),
+            ("MP3 packet adapter preserves ID3 inspection, gapless output, and reservoir history", Mp3AudioCodecTests.PacketRoundTripPreservesGapless),
             ("MP3 reads VBRI and ignores gapless trim with a bad tag checksum", Mp3AudioCodecTests.HandlesVbriAndInvalidLameChecksum),
             ("MP3 checks exact encoded, decoded-byte, and decoded-sample limits", Mp3AudioCodecTests.EnforcesEncodedAndDecodedLimits),
             ("MP3 output observes backpressure, cancellation, and failures", Mp3AudioCodecTests.ObservesBackpressureCancellationAndFailures),
@@ -93,11 +100,12 @@ internal static class Program
     private static ValueTask ProviderExposesCodecs()
     {
         IReadOnlyList<AudioCodec> codecs = ManagedAudioCodecs.CreateCodecs();
-        Assert.Equal(2, codecs.Count);
+        Assert.Equal(3, codecs.Count);
         Assert.True(codecs[0] is WaveAudioCodec);
         Assert.Equal(new MediaCodecId("broiler.audio.wave.managed"), codecs[0].Id);
         Assert.True(codecs[1] is Mp3AudioCodec);
         Assert.Equal(new MediaCodecId("broiler.audio.mp3.managed"), codecs[1].Id);
+        Assert.True(codecs[2] is FlacAudioCodec);
         foreach (AudioCodec codec in codecs)
         {
             Assert.True((codec.Descriptor.Capabilities & MediaCodecCapabilities.Decode) != 0);
@@ -119,6 +127,56 @@ internal static class Program
         Assert.Equal(new MediaCodecId("broiler.audio.wave.managed"), match!.Codec.Id);
         Assert.Equal(MediaProbeConfidence.Certain, match.Result.Confidence);
         Assert.Equal(0L, input.Stream.Position);
+    }
+
+    private static async ValueTask DecodeRf64()
+    {
+        byte[] riff = BuildWave(8_000, 1, 16, PcmBytes(16, [-1000, 7, 2000]));
+        byte[] rf64 = new byte[riff.Length + 36];
+        "RF64"u8.CopyTo(rf64);
+        rf64.AsSpan(4, 4).Fill(0xff);
+        "WAVEds64"u8.CopyTo(rf64.AsSpan(8));
+        BinaryPrimitives.WriteUInt32LittleEndian(rf64.AsSpan(16), 28);
+        BinaryPrimitives.WriteUInt64LittleEndian(rf64.AsSpan(20), (ulong)rf64.Length - 8);
+        BinaryPrimitives.WriteUInt64LittleEndian(rf64.AsSpan(28), 6);
+        BinaryPrimitives.WriteUInt64LittleEndian(rf64.AsSpan(36), 3);
+        riff.AsSpan(12).CopyTo(rf64.AsSpan(48));
+        rf64.AsSpan(76, 4).Fill(0xff);
+        using var input = new MediaInput(new NonSeekableReadStream(rf64));
+        var output = new RecordingAudioOutput();
+        await new WaveAudioCodec().DecodeAsync(input, output, new AudioDecodeOptions(maxFramesPerBuffer: 2)).ConfigureAwait(false);
+        Assert.Equal(2, output.Buffers.Count);
+        Assert.Equal(TimeSpan.FromTicks(2500), output.Buffers[1].Timestamp);
+        Assert.SequenceEqual(PcmBytes(16, [-1000, 7, 2000]), ConcatSamples(output.Buffers));
+    }
+
+    private static async ValueTask DecodeFlac()
+    {
+        string fixtures = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Flac");
+        byte[] encoded = File.ReadAllBytes(Path.Combine(fixtures, "stereo.flac"));
+        using var input = new MediaInput(new NonSeekableReadStream(encoded));
+        var catalog = new MediaCodecCatalog(ManagedAudioCodecs.CreateCodecs());
+        MediaCodecMatch? match = await catalog.SelectAsync(MediaKind.Audio, input).ConfigureAwait(false);
+        Assert.True(match?.Codec is FlacAudioCodec);
+        var output = new RecordingAudioOutput();
+        await ((FlacAudioCodec)match!.Codec).DecodeAsync(input, output, new AudioDecodeOptions(maxFramesPerBuffer: 127))
+            .ConfigureAwait(false);
+        Assert.SequenceEqual(File.ReadAllBytes(Path.Combine(fixtures, "stereo.s16le")), ConcatSamples(output.Buffers));
+        Assert.True(output.Buffers.All(buffer => buffer.FrameCount <= 127));
+        AudioBuffer last = output.Buffers[^1];
+        Assert.Equal(TimeSpan.FromMilliseconds(130), last.Timestamp + last.Duration);
+    }
+
+    private static async ValueTask FlacCrcFails()
+    {
+        byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "Flac", "stereo.flac"));
+        bytes[^1] ^= 1;
+        using var input = new MediaInput(new NonSeekableReadStream(bytes));
+        var output = new RecordingAudioOutput();
+        MediaException ex = await Assert.ThrowsAsync<MediaException>(async () =>
+            await new FlacAudioCodec().DecodeAsync(input, output).ConfigureAwait(false)).ConfigureAwait(false);
+        Assert.Equal(MediaErrorCode.InvalidData, ex.Error.Code);
+        Assert.Equal(ex.Error.Code, output.Failure!.Code);
     }
 
     private static async ValueTask WaveInfoReportsMetadata()
@@ -253,6 +311,20 @@ internal static class Program
 
         Assert.Equal(MediaErrorCode.LimitExceeded, ex.Error.Code);
         Assert.Equal(MediaErrorCode.LimitExceeded, output.Failure!.Code);
+    }
+
+    private static async ValueTask DataOutsideRiffFails()
+    {
+        byte[] wave = BuildWave(8_000, 1, 16, PcmBytes(16, [1]));
+        BinaryPrimitives.WriteUInt32LittleEndian(wave.AsSpan(4), 28);
+        var output = new RecordingAudioOutput();
+
+        MediaException ex = await Assert.ThrowsAsync<MediaException>(async () =>
+            await DecodeWithOutputAsync(wave, output).ConfigureAwait(false)).ConfigureAwait(false);
+
+        Assert.Equal(MediaErrorCode.InvalidData, ex.Error.Code);
+        Assert.Equal<MediaCodecId?>(WaveAudioCodec.CodecDescriptor.Id, ex.Error.CodecId);
+        Assert.Equal(MediaErrorCode.InvalidData, output.Failure!.Code);
     }
 
     private static async ValueTask DecodedSampleLimitFails()

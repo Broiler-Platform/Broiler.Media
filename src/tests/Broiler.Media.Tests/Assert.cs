@@ -71,15 +71,15 @@ internal static class Assert
         throw new AssertException($"Expected {typeof(TException).Name}, but no exception was thrown.");
     }
 
-    public static async ValueTask ThrowsAsync<TException>(Func<Task> action) where TException : Exception
+    public static async ValueTask<TException> ThrowsAsync<TException>(Func<Task> action) where TException : Exception
     {
         try
         {
             await action().ConfigureAwait(false);
         }
-        catch (TException)
+        catch (TException exception)
         {
-            return;
+            return exception;
         }
         catch (Exception ex)
         {

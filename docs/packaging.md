@@ -28,7 +28,7 @@ the host platform: the six portable test suites run on both Linux and Windows, w
 `Broiler.Media.Video.MediaFoundation.Tests` suite runs on Windows. Tests are self-hosted console
 runners rather than unit-test framework assemblies, executing directly via `dotnet run`.
 
-`eng/pack.ps1` enumerates **every packable project** in the solution and verifies all 9 packages,
+`eng/pack.ps1` enumerates **every packable project** in the solution and verifies all 10 packages,
 versions, internal dependencies, README, icon, assemblies, XML API documentation, and symbol packages.
 Tests, demos, and diagnostic tools do not pack. Use Windows to pack the complete set.
 The output directory must contain no previous packages; specify `-Output <empty-directory>` for a
@@ -80,7 +80,7 @@ The CI workflow (`.github/workflows/ci.yml`) runs on pushes to `main`, pull requ
 - Builds and runs tests in `Release` configuration across `ubuntu-latest` and `windows-latest`.
 - Runs release script tests (`eng/resolve-preview-version.test.mjs` and `eng/select-restore-feed.test.mjs`).
 - Verifies package restore from NuGet.org.
-- On Windows, packs and validates all 9 packages and 8 symbol packages (`.snupkg`).
+- On Windows, packs and validates all 10 packages and 9 symbol packages (`.snupkg`).
 - Attaches the validated artifacts as `nuget-packages`.
 
 Publish calls this same CI workflow with the resolved release version and consumes the validated artifacts

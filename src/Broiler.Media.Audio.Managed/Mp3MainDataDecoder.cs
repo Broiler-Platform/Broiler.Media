@@ -1,4 +1,5 @@
 using System;
+using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
@@ -23,7 +24,7 @@ internal sealed class Mp3MainDataDecoder
 {
     private const int MaxReservoir = 511;
     private readonly byte[] _history = new byte[MaxReservoir];
-    private readonly byte[] _mainData = new byte[MaxReservoir + Mp3FrameProbe.MaxFreeBaseLength + 1];
+    private readonly byte[] _mainData = new byte[MaxReservoir + Mp3FrameReader.MaximumFreeFormatFrameLength];
     private int _historyLength;
     private long? _nextOffset;
     private Mp3FrameHeader _previousHeader;

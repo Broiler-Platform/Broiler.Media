@@ -1,6 +1,6 @@
 using System;
 
-namespace Broiler.Media.Audio.Managed;
+namespace Broiler.Media.Containers.Mp3;
 
 internal static class Mp3FrameProbe
 {

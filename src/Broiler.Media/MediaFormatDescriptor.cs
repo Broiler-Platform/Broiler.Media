@@ -7,7 +7,8 @@ namespace Broiler.Media;
 
 public sealed class MediaFormatDescriptor
 {
-    public MediaFormatDescriptor(string name, IEnumerable<string>? mimeTypes = null, IEnumerable<string>? fileExtensions = null)
+    public MediaFormatDescriptor(string name, IEnumerable<string>? mimeTypes = null,
+        IEnumerable<string>? fileExtensions = null, IEnumerable<string>? codecIds = null)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("A media format name cannot be empty.", nameof(name));
@@ -15,6 +16,7 @@ public sealed class MediaFormatDescriptor
         Name = name;
         MimeTypes = NormalizeList(mimeTypes, nameof(mimeTypes));
         FileExtensions = NormalizeList(fileExtensions, nameof(fileExtensions));
+        CodecIds = NormalizeList(codecIds, nameof(codecIds));
     }
 
     public string Name { get; }
@@ -22,6 +24,9 @@ public sealed class MediaFormatDescriptor
     public IReadOnlyList<string> MimeTypes { get; }
 
     public IReadOnlyList<string> FileExtensions { get; }
+
+    /// <summary>Stable demux track codec identifiers handled by this format.</summary>
+    public IReadOnlyList<string> CodecIds { get; }
 
     private static ReadOnlyCollection<string> NormalizeList(IEnumerable<string>? values, string parameterName)
     {

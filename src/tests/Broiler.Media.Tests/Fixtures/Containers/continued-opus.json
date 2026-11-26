@@ -1,0 +1,115 @@
+{
+  "sourceSha256": "b3e74001f9bfa8c5a7f28e3114f5d5bfb129887871963be9d0047a921b75f32b",
+  "tracks": [
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "kind": "audio",
+      "codecId": "opus",
+      "numerator": 1,
+      "denominator": 48000,
+      "configurationSize": 19,
+      "configurationSha256": "21701d1a08824aed1bb94053e240c792bd0c3634bcdf21e5b9b405732fd6df8b"
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "kind": "audio",
+      "codecId": "opus",
+      "numerator": 1,
+      "denominator": 48000,
+      "configurationSize": 19,
+      "configurationSha256": "21701d1a08824aed1bb94053e240c792bd0c3634bcdf21e5b9b405732fd6df8b"
+    }
+  ],
+  "packets": [
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": -312,
+      "pts": -312,
+      "duration": 2880,
+      "isSync": true,
+      "size": 719,
+      "sha256": "afdea150414cc16fde23685cb50c00ad3fcefd3907887e09fd65ccca9e5985a0",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": -312,
+      "pts": -312,
+      "duration": 2880,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 2568,
+      "pts": 2568,
+      "duration": 2880,
+      "isSync": true,
+      "size": 719,
+      "sha256": "e0b15ac2e0ec861fa2adb3d3d8ec6cc1e82c2e7033fd0740c3443b68129422b4",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 2568,
+      "pts": 2568,
+      "duration": 2880,
+      "isSync": true,
+      "size": 172,
+      "sha256": "1033c9fe8808460d73d45b06b54834c89c8185599bb71566636914e0e029fa95",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 5448,
+      "pts": 5448,
+      "duration": 2880,
+      "isSync": true,
+      "size": 719,
+      "sha256": "55b7a5afbb98b659cec97148ab637285bcb7d0175598604619d56eb83b2ec976",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 5448,
+      "pts": 5448,
+      "duration": 2880,
+      "isSync": true,
+      "size": 162,
+      "sha256": "fdce39f4f5595b1ccee2fad85c5060cf0e2aa5528d2cbdd24a1b64ec40c091b3",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 8328,
+      "pts": 8328,
+      "duration": 312,
+      "isSync": true,
+      "size": 719,
+      "sha256": "2f01db7a3313666a0634ec65bfae696bb5cbd51929debf5409dffdde098e94f0",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 8328,
+      "pts": 8328,
+      "duration": 312,
+      "isSync": true,
+      "size": 115,
+      "sha256": "d3105df09c7dca6d8c1d8663fee84d9860574fda615e1b1e1f2f3d5223a6d068",
+      "offset": null
+    }
+  ]
+}

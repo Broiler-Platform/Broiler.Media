@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using Broiler.Media.Containers;
 using System.Collections.Generic;
 
 namespace Broiler.Media.Image.Managed.Webp;
@@ -63,17 +64,16 @@ internal static class WebpDecoder
             throw new FormatException("Data does not start with a WebP RIFF signature.");
 
         int declaredSize = checked((int)BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(4, 4)));
-        int riffEnd = Math.Min(data.Length, declaredSize + 8);
+        int riffEnd = (int)Math.Min(data.Length, declaredSize + 8L);
         var webp = new WebpData();
         int offset = 12;
 
-        while (offset + 8 <= riffEnd)
+        while (offset <= riffEnd - 8)
         {
             ReadOnlySpan<byte> fourCc = data.Slice(offset, 4);
             int size = checked((int)BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(offset + 4, 4)));
             int payloadOffset = offset + 8;
-            int nextOffset = payloadOffset + size + (size & 1);
-            if (size < 0 || payloadOffset + size > riffEnd || nextOffset > data.Length)
+            if (!RiffChunkLayout.TryGetNext(payloadOffset, size, riffEnd, data.Length, out long nextOffset))
                 throw new FormatException("Truncated WebP RIFF chunk.");
 
             ReadOnlySpan<byte> payload = data.Slice(payloadOffset, size);
@@ -104,7 +104,7 @@ internal static class WebpDecoder
                 webp.Frames.Add(ParseAnmf(payload));
             }
 
-            offset = nextOffset;
+            offset = (int)nextOffset;
         }
 
         return webp;
@@ -142,13 +142,12 @@ internal static class WebpDecoder
         ImageBuffer? pixels = null;
         int offset = 16;
 
-        while (offset + 8 <= payload.Length)
+        while (offset <= payload.Length - 8)
         {
             ReadOnlySpan<byte> fourCc = payload.Slice(offset, 4);
             int size = checked((int)BinaryPrimitives.ReadUInt32LittleEndian(payload.Slice(offset + 4, 4)));
             int payloadOffset = offset + 8;
-            int nextOffset = payloadOffset + size + (size & 1);
-            if (size < 0 || payloadOffset + size > payload.Length || nextOffset > payload.Length)
+            if (!RiffChunkLayout.TryGetNext(payloadOffset, size, payload.Length, payload.Length, out long nextOffset))
                 throw new FormatException("Truncated WebP ANMF frame data.");
 
             ReadOnlySpan<byte> chunkPayload = payload.Slice(payloadOffset, size);
@@ -165,7 +164,7 @@ internal static class WebpDecoder
                 throw new NotSupportedException("This managed WebP codec does not support separate ALPH chunks.");
             }
 
-            offset = nextOffset;
+            offset = (int)nextOffset;
         }
 
         if (pixels is null)

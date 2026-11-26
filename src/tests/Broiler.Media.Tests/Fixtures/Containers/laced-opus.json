@@ -1,0 +1,116 @@
+{
+  "sourceSha256": "8a27c33f309e17b94be2ffff04b2a24b5cee5cdbb93ad483c75ceb8afd837bdc",
+  "tracks": [
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "kind": "audio",
+      "codecId": "opus",
+      "numerator": 1,
+      "denominator": 1000000000,
+      "configurationSize": 19,
+      "configurationSha256": "21701d1a08824aed1bb94053e240c792bd0c3634bcdf21e5b9b405732fd6df8b"
+    }
+  ],
+  "packets": [
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": -6500000,
+      "pts": -6500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 53500000,
+      "pts": 53500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 172,
+      "sha256": "1033c9fe8808460d73d45b06b54834c89c8185599bb71566636914e0e029fa95",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 113500000,
+      "pts": 113500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 162,
+      "sha256": "fdce39f4f5595b1ccee2fad85c5060cf0e2aa5528d2cbdd24a1b64ec40c091b3",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 173500000,
+      "pts": 173500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 233500000,
+      "pts": 233500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 293500000,
+      "pts": 293500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 353500000,
+      "pts": 353500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 172,
+      "sha256": "1033c9fe8808460d73d45b06b54834c89c8185599bb71566636914e0e029fa95",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 413500000,
+      "pts": 413500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 169,
+      "sha256": "240b1665ff4d967d964f130a364875b297d48263b0d54395e87e3ea55716c695",
+      "offset": null
+    },
+    {
+      "nativeId": 1,
+      "linkIndex": 0,
+      "dts": 473500000,
+      "pts": 473500000,
+      "duration": 60000000,
+      "isSync": true,
+      "size": 162,
+      "sha256": "fdce39f4f5595b1ccee2fad85c5060cf0e2aa5528d2cbdd24a1b64ec40c091b3",
+      "offset": null
+    }
+  ]
+}

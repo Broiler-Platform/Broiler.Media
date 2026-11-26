@@ -16,6 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Broiler.Media.Containers\Broiler.Media.Containers.csproj" />
     <ProjectReference Include="..\Broiler.Media.Video\Broiler.Media.Video.csproj" />
     <!-- The Media Foundation backend BORROWS an HWND presentation target (media roadmap
          §6.6): it drives IMFMediaEngine against that target's HWND and never creates or

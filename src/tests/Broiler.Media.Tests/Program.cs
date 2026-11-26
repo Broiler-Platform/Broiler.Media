@@ -6,11 +6,26 @@ namespace Broiler.Media.Tests;
 
 internal static class Program
 {
-    private static async Task<int> Main()
+    private static async Task<int> Main(string[] args)
     {
-        var tests = new List<(string Name, Func<ValueTask> Body)>();
+        if (args.Length != 0)
+            return await DemuxReleaseChecks.RunAsync(args).ConfigureAwait(false);
+
+        var tests = new List<(string Name, Func<ValueTask> Body)>()
+        {
+            // Keep explicit tests registered below.
+        };
         CatalogTests.Register(tests);
         ArchitectureTests.Register(tests);
+        ContainerTests.Register(tests);
+        DemuxFixtureTests.Register(tests);
+        DemuxReaderTests.Register(tests);
+        Mp4FragmentTests.Register(tests);
+        MatroskaDemuxTests.Register(tests);
+        AudioContainerTests.Register(tests);
+        CapabilityAndDemuxerTests.Register(tests);
+        MatroskaMuxTests.Register(tests);
+        DemuxReleaseChecks.Register(tests);
         XmpMetadataTests.Register(tests);
 
         int passed = 0;

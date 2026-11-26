@@ -1,9 +1,10 @@
 using System;
 using System.Buffers.Binary;
 
-namespace Broiler.Media.Audio.Managed;
+namespace Broiler.Media.Containers.Mp3;
 
-internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, uint EncodedBytes, int StartTrim, int EndTrim)
+internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, uint EncodedBytes, int StartTrim, int EndTrim,
+    string? SeekHeader = null, ReadOnlyMemory<byte> XingSeekTable = default)
 {
     // The Layer III synthesis path has a 528-sample delay. The LAME
     // convention adds one sample when locating the first retained sample.
@@ -11,12 +12,12 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
     private const int LameTagLength = 36;
     private const int VbriOffset = Mp3FrameHeader.Size + 32;
 
-    public static Mp3Metadata Read(Mp3Frame frame)
+    public static Mp3Metadata Read(Mp3Frame frame, bool includeSeekTable = false)
     {
         Mp3FrameHeader header = frame.Header;
         int xingOffset = Mp3FrameHeader.Size + header.SideInformationLength;
-        if (TryReadXing(frame, xingOffset, out Mp3Metadata metadata) ||
-            (header.HasCrc && TryReadXing(frame, header.MainDataOffset, out metadata)))
+        if (TryReadXing(frame, xingOffset, includeSeekTable, out Mp3Metadata metadata) ||
+            (header.HasCrc && TryReadXing(frame, header.MainDataOffset, includeSeekTable, out metadata)))
         {
             return metadata;
         }
@@ -35,7 +36,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
             return new(true, 0, 0, 0, 0);
 
         return new(true, BinaryPrimitives.ReadUInt32BigEndian(vbri[14..]),
-            BinaryPrimitives.ReadUInt32BigEndian(vbri[10..]), 0, 0);
+            BinaryPrimitives.ReadUInt32BigEndian(vbri[10..]), 0, 0, "VBRI");
     }
 
     public long? GetDeclaredSampleFrames(Mp3Frame tag, Mp3FrameHeader audio, MediaLimits limits)
@@ -56,7 +57,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
         return (long)AudioFrames * audio.SamplesPerFrame - StartTrim - EndTrim;
     }
 
-    private static bool TryReadXing(Mp3Frame frame, int offset, out Mp3Metadata metadata)
+    private static bool TryReadXing(Mp3Frame frame, int offset, bool includeSeekTable, out Mp3Metadata metadata)
     {
         metadata = default;
         if (!HasTagAt(frame, offset, "Xing"u8) && !HasTagAt(frame, offset, "Info"u8))
@@ -80,6 +81,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
             return true;
         }
 
+        int tocOffset = cursor;
         cursor += (flags & 4) != 0 ? 100 : 0;
         cursor += (flags & 8) != 0 ? 4 : 0;
         if (cursor > xing.Length)
@@ -104,7 +106,9 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
             }
         }
 
-        metadata = new(true, frames, bytes, startTrim, endTrim);
+        ReadOnlyMemory<byte> toc = includeSeekTable && (flags & 4) != 0
+            ? frame.Bytes.Slice(offset + tocOffset, 100) : default;
+        metadata = new(true, frames, bytes, startTrim, endTrim, xing.StartsWith("Info"u8) ? "Info" : "Xing", toc);
         return true;
     }
 

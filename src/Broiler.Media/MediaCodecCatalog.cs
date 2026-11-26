@@ -66,4 +66,45 @@ public sealed class MediaCodecCatalog
 
         return best;
     }
+
+    /// <summary>Selects the first registered codec capable of decoding a demuxed track.</summary>
+    public MediaTrackCodecMatch? SelectForTrack(MediaKind kind, string codecId,
+        ReadOnlyMemory<byte> codecConfiguration = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        foreach (MediaCodec codec in _codecs)
+        {
+            if (codec.Kind != kind)
+                continue;
+
+            MediaTrackSupportResult result = codec.ProbeTrack(kind, codecId, codecConfiguration);
+            if (result.IsSupported)
+                return new MediaTrackCodecMatch(codec, result);
+        }
+
+        return null;
+    }
+
+    /// <summary>Evaluates registered codecs of the track's kind and reports codec vs. configuration availability.</summary>
+    public MediaTrackSupportResult InspectTrackSupport(MediaKind kind, string codecId,
+        ReadOnlyMemory<byte> codecConfiguration = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        MediaTrackSupportResult? configurationMismatch = null;
+        foreach (MediaCodec codec in _codecs)
+        {
+            if (codec.Kind != kind)
+                continue;
+
+            MediaTrackSupportResult result = codec.ProbeTrack(kind, codecId, codecConfiguration);
+            if (result.IsSupported)
+                return result;
+
+            if (result.Status == MediaTrackSupportStatus.UnsupportedConfiguration && configurationMismatch is null)
+                configurationMismatch = result;
+        }
+
+        return configurationMismatch ??
+               MediaTrackSupportResult.UnsupportedCodec($"No registered {kind} decoder supports codec '{codecId}'.");
+    }
 }

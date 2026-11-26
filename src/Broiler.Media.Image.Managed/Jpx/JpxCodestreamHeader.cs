@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using Broiler.Media.Containers;
 using System.Globalization;
 using System.Text;
 
@@ -109,33 +110,29 @@ public static class JpxCodestreamReader
 
         for (int box = 0; box < MaxBoxes; box++)
         {
-            if (position + 8 > data.Length)
+            if (data.Length - position < 8)
             {
                 error = "The JP2 container holds no contiguous codestream box.";
                 return false;
             }
 
-            long length = ReadUInt32(data, position);
+            ulong size = ReadUInt32(data, position);
+            bool extendsToEnd = size == 0;
             uint type = ReadUInt32(data, position + 4);
             int headerLength = 8;
 
-            if (length == 1)
+            if (size == 1)
             {
-                if (position + 16 > data.Length)
+                if (data.Length - position < 16)
                 {
                     error = "A JP2 box declares an extended length that does not fit the stream.";
                     return false;
                 }
 
-                length = (long)BinaryPrimitives.ReadUInt64BigEndian(data.Slice(position + 8, 8));
+                size = BinaryPrimitives.ReadUInt64BigEndian(data.Slice(position + 8, 8));
                 headerLength = 16;
             }
-            else if (length == 0)
-            {
-                length = data.Length - position;
-            }
-
-            if (length < headerLength || position + length > data.Length)
+            if (!MediaBoxLayout.TryResolve(size, extendsToEnd, headerLength, data.Length - position, out long? length))
             {
                 error = "A JP2 box declares a length that does not fit the stream.";
                 return false;
@@ -143,12 +140,12 @@ public static class JpxCodestreamReader
 
             if (type == 0x6A703263u) // 'jp2c'
             {
-                codestream = data.Slice(position + headerLength, (int)(length - headerLength));
+                codestream = data.Slice(position + headerLength, (int)length!.Value - headerLength);
                 error = null;
                 return true;
             }
 
-            position += (int)length;
+            position += (int)length!.Value;
         }
 
         error = "The JP2 container nests further than this reader will walk.";

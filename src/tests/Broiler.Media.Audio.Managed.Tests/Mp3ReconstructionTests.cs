@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
+using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed.Tests;
 

@@ -12,7 +12,7 @@ internal static class ArchitectureTests
     public static void Register(ICollection<(string Name, Func<ValueTask> Body)> tests)
     {
         tests.Add(("Media package references match the Native interop allowlist", PackageReferenceAllowlist));
-        tests.Add(("Runtime project references match the Phase 1 allowlist", RuntimeReferenceAllowlist));
+        tests.Add(("Runtime project references match the architecture allowlist", RuntimeReferenceAllowlist));
         tests.Add(("Abstractions do not reference Graphics, HTML, or Media Foundation", AbstractionsStayNeutral));
         tests.Add(("Nothing in the component references Broiler.Graphics", ComponentNeverReferencesGraphics));
         tests.Add(("Runtime sources avoid hidden module-initializer registration", NoModuleInitializers));
@@ -48,8 +48,10 @@ internal static class ArchitectureTests
         var expected = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
             ["Broiler.Media/Broiler.Media.csproj"] = [],
+            ["Broiler.Media.Containers/Broiler.Media.Containers.csproj"] = ["../Broiler.Media/Broiler.Media.csproj"],
             ["Broiler.Media.Audio/Broiler.Media.Audio.csproj"] = ["../Broiler.Media/Broiler.Media.csproj"],
-            ["Broiler.Media.Audio.Managed/Broiler.Media.Audio.Managed.csproj"] = ["../Broiler.Media.Audio/Broiler.Media.Audio.csproj"],
+            ["Broiler.Media.Audio.Managed/Broiler.Media.Audio.Managed.csproj"] =
+                ["../Broiler.Media.Audio/Broiler.Media.Audio.csproj", "../Broiler.Media.Containers/Broiler.Media.Containers.csproj"],
             ["Broiler.Media.Video/Broiler.Media.Video.csproj"] = ["../Broiler.Media/Broiler.Media.csproj"],
             // §6.6: the Windows presentation-target contract the Media Foundation backend
             // borrows. Contracts only — it must never reference an implementation.
@@ -60,17 +62,20 @@ internal static class ArchitectureTests
             // Media → Graphics → Media cycle; ADR 0006 inverted it. No Graphics edge remains.
             ["Broiler.Media.Video.MediaFoundation/Broiler.Media.Video.MediaFoundation.csproj"] =
                 [
+                    "../Broiler.Media.Containers/Broiler.Media.Containers.csproj",
                     "../Broiler.Media.Video/Broiler.Media.Video.csproj",
                     "../Broiler.Media.Video.Windows/Broiler.Media.Video.Windows.csproj",
                 ],
             ["Broiler.Media.Image/Broiler.Media.Image.csproj"] = ["../Broiler.Media/Broiler.Media.csproj"],
-            ["Broiler.Media.Image.Managed/Broiler.Media.Image.Managed.csproj"] = ["../Broiler.Media.Image/Broiler.Media.Image.csproj"],
+            ["Broiler.Media.Image.Managed/Broiler.Media.Image.Managed.csproj"] =
+                ["../Broiler.Media.Image/Broiler.Media.Image.csproj", "../Broiler.Media.Containers/Broiler.Media.Containers.csproj"],
             // The meta-package includes every runtime library; native playback still requires Windows.
             ["Broiler.Media.All/Broiler.Media.All.csproj"] =
                 [
                     "../Broiler.Media/Broiler.Media.csproj",
                     "../Broiler.Media.Audio/Broiler.Media.Audio.csproj",
                     "../Broiler.Media.Audio.Managed/Broiler.Media.Audio.Managed.csproj",
+                    "../Broiler.Media.Containers/Broiler.Media.Containers.csproj",
                     "../Broiler.Media.Video/Broiler.Media.Video.csproj",
                     "../Broiler.Media.Video.Windows/Broiler.Media.Video.Windows.csproj",
                     "../Broiler.Media.Video.MediaFoundation/Broiler.Media.Video.MediaFoundation.csproj",
@@ -103,6 +108,7 @@ internal static class ArchitectureTests
         string[] abstractionProjects =
         [
             "Broiler.Media",
+            "Broiler.Media.Containers",
             "Broiler.Media.Audio",
             "Broiler.Media.Video",
             "Broiler.Media.Image",
@@ -190,6 +196,7 @@ internal static class ArchitectureTests
         string[] runtimeFolders =
         [
             "Broiler.Media",
+            "Broiler.Media.Containers",
             "Broiler.Media.Audio",
             "Broiler.Media.Audio.Managed",
             "Broiler.Media.Video",

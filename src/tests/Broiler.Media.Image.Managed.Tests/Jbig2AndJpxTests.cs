@@ -244,6 +244,15 @@ internal static class Jbig2AndJpxTests
         Assert.Equal(256, header.Height);
         Assert.Equal(1, header.Components);
         Assert.Equal(8, header.BitDepth);
+        byte[] toEnd = [.. JpxCodestreamReader.Jp2Signature, 0, 0, 0, 0, .. "jp2c"u8, .. data];
+        Assert.True(JpxCodestreamReader.TryRead(toEnd, out var wrapped, out _));
+        Assert.Equal(header.Width, wrapped.Width);
+        byte[] extended = [.. JpxCodestreamReader.Jp2Signature, 0, 0, 0, 1, .. "jp2c"u8, .. new byte[8], .. data];
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt64BigEndian(extended.AsSpan(20), (ulong)data.Length + 16);
+        Assert.True(JpxCodestreamReader.TryRead(extended, out wrapped, out _));
+        Assert.Equal(header.Height, wrapped.Height);
+        extended.AsSpan(20, 8).Fill(255);
+        Assert.True(!JpxCodestreamReader.TryRead(extended, out _, out _), "Overflowing JP2 extended lengths must fail.");
         return ValueTask.CompletedTask;
     }
 }

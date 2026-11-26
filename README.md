@@ -24,7 +24,7 @@ Preview packages are hosted on NuGet.org and require an explicit prerelease flag
 dotnet add package Broiler.Media.All --prerelease
 ```
 
-`Broiler.Media.All` is a dependencies-only meta-package covering all eight runtime
+`Broiler.Media.All` is a dependencies-only meta-package covering all nine runtime
 assemblies, including the Windows video contracts and Media Foundation backend.
 To take only what you need, reference individual packages:
 
@@ -53,14 +53,15 @@ Media Foundation video playback requires Windows; its public APIs carry platform
 | Package | Assembly | Role |
 | --- | --- | --- |
 | `Broiler.Media` | `Broiler.Media` | Shared base: `MediaCodec`, the immutable `MediaCodecCatalog`, format probing, `MediaInput`, `MediaLimits`, error reporting, and output lifecycles. |
+| `Broiler.Media.Containers` | `Broiler.Media.Containers` | Container identification, bounded readers, unified demuxing (`MediaDemuxer`), decoder capability reporting, and Matroska/WebM muxing (`MatroskaMuxWriter`). |
 | `Broiler.Media.Audio` | `Broiler.Media.Audio` | Audio abstractions: `AudioCodec`, `AudioBuffer`, `AudioStreamInfo`, `IAudioOutput`. |
-| `Broiler.Media.Audio.Managed` | `Broiler.Media.Audio.Managed` | Managed MP3 and RIFF/WAVE PCM decoders. |
+| `Broiler.Media.Audio.Managed` | `Broiler.Media.Audio.Managed` | Managed MP3, RIFF/RF64 WAVE PCM, and native FLAC decoders. |
 | `Broiler.Media.Video` | `Broiler.Media.Video` | Video abstractions: `VideoCodec`, `IVideoSession`, `IVideoOutput`, session states and events. |
 | `Broiler.Media.Video.Windows` | `Broiler.Media.Video.Windows` | Borrowed-HWND presentation contracts, including `IHwndVideoOutput`. |
 | `Broiler.Media.Video.MediaFoundation` | `Broiler.Media.Video.MediaFoundation` | Windows-only video playback via `IMFMediaEngine`, presenting directly to a borrowed HWND. |
 | `Broiler.Media.Image` | `Broiler.Media.Image` | Image abstractions: `ImageCodec`, `ImageBuffer`, `ImageFrame`, `ImageSequence`. |
 | `Broiler.Media.Image.Managed` | `Broiler.Media.Image.Managed` | Managed image codecs (PNG/APNG, JPEG, BMP, GIF, WebP, JBIG2, JPEG 2000, TIFF, and SVG with a host rasterizer). |
-| `Broiler.Media.All` | *(none)* | Meta-package aggregating all eight runtime packages above. |
+| `Broiler.Media.All` | *(none)* | Meta-package aggregating all nine runtime packages above. |
 
 ### Dependency Direction
 
@@ -69,6 +70,9 @@ Broiler.Media.Audio.Managed          -> Broiler.Media.Audio -> Broiler.Media
 Broiler.Media.Video.MediaFoundation  -> Broiler.Media.Video -> Broiler.Media
 Broiler.Media.Video.MediaFoundation  -> Broiler.Media.Video.Windows -> Broiler.Media.Video
 Broiler.Media.Image.Managed          -> Broiler.Media.Image -> Broiler.Media
+Broiler.Media.Image.Managed          -> Broiler.Media.Containers
+Broiler.Media.Audio.Managed          -> Broiler.Media.Containers -> Broiler.Media
+Broiler.Media.Video.MediaFoundation  -> Broiler.Media.Containers
 
 Broiler.Graphics                     -> Broiler.Media.Image          (abstractions only)
 Broiler.Graphics.Windows             -> Broiler.Media.Video.Windows  (implements IHwndVideoOutput)
@@ -91,9 +95,18 @@ The abstraction assemblies (`Broiler.Media`, `Broiler.Media.Audio`, `Broiler.Med
 | **Image** | JPEG 2000 (JPX) | ✅ | — | Wavelet-based image decode (`.jp2`, `.j2k`, `.jpx`, ITU-T T.800 / ISO 15444-1). | `Broiler.Media.Image.Managed` |
 | **Image** | TIFF | ✅ | — | First image of a classic TIFF with 8-bit interleaved RGB or RGBA strips, uncompressed or using LZW or PackBits, with optional horizontal differencing. | `Broiler.Media.Image.Managed` |
 | **Image** | SVG | ✅ | — | Format probing, raster-size inspection, and decoding through a host-supplied SVG rasterizer. | `Broiler.Media.Image.Managed` |
-| **Audio** | RIFF/WAVE PCM | ✅ | — | Streaming decode for 8, 16, 24, 32-bit integer PCM and 32-bit IEEE float. | `Broiler.Media.Audio.Managed` |
+| **Audio** | RIFF/RF64 WAVE PCM | ✅ | — | Streaming decode for 8-, 16-, 24-, and 32-bit integer PCM, with signed 16-bit or float32 output. | `Broiler.Media.Audio.Managed` |
 | **Audio** | MP3 | ✅ | — | MPEG-1, MPEG-2, and MPEG-2.5 Layer III from 8 to 48 kHz. Streaming mono or stereo PCM with gapless playback when valid LAME metadata is present. | `Broiler.Media.Audio.Managed` |
+| **Audio** | Native FLAC | ✅ | — | Frame CRC validation and streaming signed 16-bit or float32 PCM output. | `Broiler.Media.Audio.Managed` |
 | **Video** | MP4 (H.264 / AAC) | ✅ | — | Windows-only hardware-accelerated playback via `IMFMediaEngine` presenting to a borrowed HWND. | `Broiler.Media.Video.MediaFoundation` |
+
+Container inspection, demuxing, capability reporting, and Matroska/WebM muxing live in
+`Broiler.Media.Containers`. Use `MediaContainerProbe.DetectAsync(input)` to identify a
+format, `MediaDemuxer.InspectCapabilitiesAsync(input, catalog)` to separate container
+recognition from track decoder availability, `MediaDemuxer.OpenAsync(input)` to read
+timed packets (with `ISeekableDemuxReader` for MP4, fMP4, and Cues-indexed Matroska/WebM),
+and `MatroskaMuxWriter` to write Matroska or WebM streams. See the
+[container guide](docs/containers.md) and [roadmap](docs/roadmap.md#container-roadmap).
 
 ---
 
@@ -211,6 +224,38 @@ await session.PlayAsync();
 
 > **Thread Safety & COM Lifetime:** Each Media Foundation session runs its engine on a dedicated COM worker thread. Callbacks and state changes are delivered asynchronously. UI applications must marshal presentation callbacks to their UI thread dispatcher.
 
+### 4. Container Inspection, Demuxing, and Muxing
+
+```csharp
+using Broiler.Media;
+using Broiler.Media.Audio.Managed;
+using Broiler.Media.Containers;
+
+var catalog = new MediaCodecCatalog(ManagedAudioCodecs.CreateCodecs());
+
+await using FileStream stream = File.OpenRead("clip.webm");
+using var input = new MediaInput(stream);
+
+// Distinguish container recognition from track decoder availability
+ContainerCapabilityReport capabilities = await MediaDemuxer.InspectCapabilitiesAsync(input, catalog);
+if (capabilities.ContainerStatus == ContainerRecognitionStatus.DemuxSupported)
+{
+    IDemuxReader reader = await MediaDemuxer.OpenAsync(input);
+    var muxTracks = reader.Tracks.Select(t => MuxTrackDefinition.FromDemuxTrack(t)).ToArray();
+
+    await using FileStream copy = File.Create("copy.webm");
+    await using MatroskaMuxWriter writer = await MatroskaMuxWriter.CreateAsync(
+        copy, muxTracks, new MuxOptions(MediaContainerFormat.WebM));
+
+    while (await reader.ReadPacketAsync() is { } packet)
+        await writer.WritePacketAsync(packet);
+
+    await writer.CompleteAsync();
+}
+```
+
+See [Container Probing, Demuxing, and Muxing](docs/containers.md) for supported profiles, seek semantics, budgets, and benchmarks.
+
 ---
 
 ## Security and Limits
@@ -271,7 +316,7 @@ node --test eng/resolve-preview-version.test.mjs eng/select-restore-feed.test.mj
 
 ### Packaging
 
-To build and validate all 9 packages and 8 symbol packages locally:
+To build and validate all 10 packages and 9 symbol packages locally:
 
 ```powershell
 pwsh -File eng/pack.ps1
@@ -293,7 +338,7 @@ powershell -File eng/pack.ps1
   - Runs on pull requests, pushes to `main`, and manual dispatch.
   - Builds and tests `Release` configuration on Ubuntu and Windows.
   - Validates feed dependencies against NuGet.org.
-  - Packs and verifies all 9 packages on Windows, archiving them as `nuget-packages`.
+  - Packs and verifies all 10 packages on Windows, archiving them as `nuget-packages`.
 - **Publish Workflow (`.github/workflows/publish.yml`):**
   - Targets **NuGet.org** exclusively.
   - Automatically queries NuGet.org to resolve the next cumulative preview version number.

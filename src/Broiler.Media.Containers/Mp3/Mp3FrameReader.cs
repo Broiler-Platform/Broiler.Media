@@ -3,15 +3,22 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Broiler.Media.Audio.Managed;
+namespace Broiler.Media.Containers.Mp3;
 
 // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=ISO/IEC-11172-3,ID3v2.4; Fingerprint=TBF
 // Broiler-Falsified-If: a declared metadata or free-format frame size causes an allocation proportional to unvalidated input
 // Broiler-Human:        PENDING
-internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
+/// <summary>Reads MPEG Layer III frames and skips leading and trailing ID3 tags.</summary>
+/// <remarks>The caller owns the stream. Complete each operation before starting another.</remarks>
+public sealed class Mp3FrameReader
 {
+    /// <summary>The largest supported free-format frame, including padding.</summary>
+    public const int MaximumFreeFormatFrameLength = Mp3FrameProbe.MaxFreeBaseLength + 1;
+
     private const int FreeSearchChunk = 256;
 
+    private readonly Stream _stream;
+    private readonly MediaLimits _limits;
     private readonly byte[] _buffer = new byte[Mp3FrameProbe.MaxLookahead];
     private int _start;
     private int _end;
@@ -19,6 +26,35 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
     private bool _eof;
     private Mp3FrameHeader? _firstHeader;
     private int _freeBaseLength;
+    private int? _inspectionMetadataBytes;
+    internal Mp3Id3Text Id3Text { get; private set; } = new(null, null, null);
+
+    public Mp3FrameReader(Stream stream, MediaLimits? limits = null)
+    {
+        ArgumentNullException.ThrowIfNull(stream);
+        if (!stream.CanRead)
+            throw new ArgumentException("MP3 input streams must be readable.", nameof(stream));
+
+        _stream = stream;
+        _limits = limits ?? MediaLimits.Default;
+    }
+
+    internal Mp3FrameReader(Stream stream, MediaLimits? limits, int inspectionMetadataBytes) : this(stream, limits) =>
+        _inspectionMetadataBytes = inspectionMetadataBytes;
+
+    /// <summary>Probes an encoded prefix for Layer III frame headers, optionally using source hints.</summary>
+    public static MediaProbeResult Probe(ReadOnlySpan<byte> prefix, MediaSourceHints? hints = null)
+    {
+        MediaProbeResult result = Mp3FrameProbe.Probe(prefix);
+        if (!result.IsMatch && hints is not null && HasMp3Hint(hints) &&
+            Mp3Id3Tag.TryParse(prefix, out Mp3Id3Tag tag) && tag.TotalLength >= prefix.Length)
+        {
+            return MediaProbeResult.Match(MediaKind.Audio, MediaProbeConfidence.Low, "MP3", "audio/mpeg",
+                Mp3Id3Tag.HeaderSize, "An MP3 hint accompanies an ID3v2 tag covering the probe prefix.");
+        }
+
+        return result;
+    }
 
     private int Available => _end - _start;
     private ReadOnlySpan<byte> Buffered => _buffer.AsSpan(_start, Available);
@@ -31,7 +67,7 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
         if (_firstHeader is null)
         {
             while (await FillAsync(3, cancellationToken).ConfigureAwait(false) && Mp3Id3Tag.StartsId3v2(Buffered))
-                await SkipId3v2Async(cancellationToken).ConfigureAwait(false);
+                await SkipId3v2Async(cancellationToken, leading: true).ConfigureAwait(false);
 
             _firstHeader = await FindFirstFrameAsync(cancellationToken).ConfigureAwait(false);
         }
@@ -69,7 +105,7 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
     {
         long searchStart = _offset;
         long? truncatedFrame = null;
-        for (int skipped = 0; skipped < limits.MaxProbeBytes; skipped++)
+        for (int skipped = 0; skipped < _limits.MaxProbeBytes; skipped++)
         {
             cancellationToken.ThrowIfCancellationRequested();
             if (!await FillAsync(Mp3FrameHeader.Size, cancellationToken).ConfigureAwait(false))
@@ -103,7 +139,7 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
             Consume(1);
         }
 
-        if (_offset - searchStart >= limits.MaxProbeBytes)
+        if (_offset - searchStart >= _limits.MaxProbeBytes)
             throw new MediaException(new MediaError(MediaErrorCode.LimitExceeded, "MP3 synchronization search limit exceeded.", byteOffset: _offset));
 
         if (truncatedFrame is long offset)
@@ -144,7 +180,7 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
     private bool IsTerminalAt(int offset) =>
         (_eof && Available == offset) || Mp3Id3Tag.StartsTrailingTag(Buffered[offset..]);
 
-    private async ValueTask SkipId3v2Async(CancellationToken cancellationToken)
+    private async ValueTask SkipId3v2Async(CancellationToken cancellationToken, bool leading = false)
     {
         long tagOffset = _offset;
         if (!await FillAsync(Mp3Id3Tag.HeaderSize, cancellationToken).ConfigureAwait(false))
@@ -154,9 +190,31 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
             throw Invalid("Invalid ID3v2 header.", tagOffset);
 
         RequireBudget(tag.TotalLength);
+        int version = Buffered[3], flags = Buffered[5];
         byte[]? header = tag.HasFooter ? Buffered[..Mp3Id3Tag.HeaderSize].ToArray() : null;
         Consume(Mp3Id3Tag.HeaderSize);
-        await SkipAsync(tag.BodyLength, "ID3v2 tag", cancellationToken).ConfigureAwait(false);
+        if (leading && _inspectionMetadataBytes is int budget)
+        {
+            if (tag.BodyLength > budget)
+                throw new MediaException(new MediaError(MediaErrorCode.LimitExceeded, "MP3 inspection tag budget exceeded.", byteOffset: tagOffset));
+            _inspectionMetadataBytes = budget - tag.BodyLength;
+            var body = new byte[tag.BodyLength];
+            for (int index = 0; index < body.Length;)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                int count = Math.Min(body.Length - index, _buffer.Length);
+                if (!await FillAsync(count, cancellationToken).ConfigureAwait(false))
+                    throw Invalid("Truncated ID3v2 tag.", _offset + Available);
+                Buffered[..count].CopyTo(body.AsSpan(index));
+                Consume(count);
+                index += count;
+            }
+            Id3Text = Id3Text.Read(version, flags, body, tagOffset, cancellationToken);
+        }
+        else
+        {
+            await SkipAsync(tag.BodyLength, "ID3v2 tag", cancellationToken).ConfigureAwait(false);
+        }
         if (header is null)
             return;
 
@@ -215,18 +273,18 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
 
         while (Available < count)
         {
-            long remaining = limits.MaxEncodedBytes - _offset - Available;
+            long remaining = _limits.MaxEncodedBytes - _offset - Available;
             // A one-byte read distinguishes exact-budget EOF on forward-only input.
             // That byte never enters the buffer if it would exceed the budget.
             if (remaining == 0)
             {
-                if (await stream.ReadAsync(_buffer.AsMemory(_end, 1), cancellationToken).ConfigureAwait(false) != 0)
+                if (await _stream.ReadAsync(_buffer.AsMemory(_end, 1), cancellationToken).ConfigureAwait(false) != 0)
                     throw EncodedLimitExceeded();
             }
             else
             {
                 int requested = (int)Math.Min(count - Available, remaining);
-                int read = await stream.ReadAsync(_buffer.AsMemory(_end, requested), cancellationToken).ConfigureAwait(false);
+                int read = await _stream.ReadAsync(_buffer.AsMemory(_end, requested), cancellationToken).ConfigureAwait(false);
                 if (read != 0)
                 {
                     _end += read;
@@ -251,12 +309,18 @@ internal sealed class Mp3FrameReader(Stream stream, MediaLimits limits)
 
     private void RequireBudget(int count)
     {
-        if (count > limits.MaxEncodedBytes - _offset)
+        if (count > _limits.MaxEncodedBytes - _offset)
             throw EncodedLimitExceeded();
     }
 
     private MediaException EncodedLimitExceeded() =>
-        new(new MediaError(MediaErrorCode.LimitExceeded, "MP3 encoded byte limit exceeded.", byteOffset: limits.MaxEncodedBytes));
+        new(new MediaError(MediaErrorCode.LimitExceeded, "MP3 encoded byte limit exceeded.", byteOffset: _limits.MaxEncodedBytes));
+
+    private static bool HasMp3Hint(MediaSourceHints hints) =>
+        string.Equals(hints.FileExtension?.TrimStart('.'), "mp3", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/mpeg", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/mp3", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/x-mp3", StringComparison.OrdinalIgnoreCase);
 
     private static MediaException Invalid(string message, long offset) =>
         new(new MediaError(MediaErrorCode.InvalidData, message, byteOffset: offset));

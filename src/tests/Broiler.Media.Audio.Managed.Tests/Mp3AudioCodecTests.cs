@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed.Tests;
 
@@ -115,6 +116,44 @@ internal static class Mp3AudioCodecTests
         for (int i = 0; i < expected.Length; i++)
             Assert.Equal(expected[i], BinaryPrimitives.ReadInt16LittleEndian(pcm16.AsSpan(i * 2)));
         Assert.SequenceEqual(clipping, ReadFloatPcm(Mp3PcmOutput.ConvertSamples(clipping, AudioSampleFormat.Float32Interleaved)));
+    }
+
+    public static async ValueTask PacketRoundTripPreservesGapless()
+    {
+        using ZipArchive vectors = ZipFile.OpenRead(FixturePath("m5-gapless.zip"));
+        byte[] source = ReadEntry(vectors, "xing-22050-stereo.mp3");
+        byte[] tag = [.. "ID3"u8, 4, 0, 0, 0, 0, 0, 17, .. "TIT2"u8, 0, 0, 0, 7, 0, 0, 3, .. "Packet"u8];
+        byte[] tagged = [.. tag, .. source];
+        using var inspect = new MemoryStream(tagged);
+        Mp3Inspection inspection = await Mp3Inspection.ReadAsync(inspect).ConfigureAwait(false);
+        Assert.Equal(0L, inspect.Position);
+        Assert.Equal("Packet", inspection.Id3.Title);
+        Assert.Equal("Xing", inspection.Seek!.Header);
+        Assert.Equal(100, inspection.Seek.XingTable.Length);
+        Assert.True(inspection.Seek.StartTrim > 0 && inspection.Seek.EndTrim > 0);
+
+        using var stream = new ShortStream(tagged);
+        var adapter = await Mp3DemuxReader.OpenAsync(stream).ConfigureAwait(false);
+        using var rebuilt = new MemoryStream();
+        rebuilt.Write(adapter.MetadataFrame!.Bytes.Span);
+        long position = 0;
+        bool usesReservoir = false;
+        while (await adapter.ReadPacketAsync().ConfigureAwait(false) is { } packet)
+        {
+            Assert.Equal<long?>(position, packet.PresentationTimestamp);
+            position += packet.Duration!.Value;
+            Assert.True(Mp3FrameHeader.TryParse(packet.Payload.Span, out Mp3FrameHeader header));
+            usesReservoir |= packet.Payload.Span[header.SideInformationOffset] != 0;
+            rebuilt.Write(packet.Payload.Span);
+        }
+        Assert.True(usesReservoir);
+        rebuilt.Position = 0;
+        var output = new RecordingOutput();
+        var options = new AudioDecodeOptions(AudioSampleFormat.Float32Interleaved, maxFramesPerBuffer: 73);
+        using var input = new MediaInput(rebuilt);
+        await new Mp3AudioCodec().DecodeAsync(input, output, options).ConfigureAwait(false);
+        AssertOutput(output, 22_050, 2, 73, 3087, AudioSampleFormat.Float32Interleaved);
+        AssertPcm(ReadFloatPcm(ReadEntry(vectors, "xing-22050-stereo.f32le")), ReadFloatPcm(OutputBytes(output)), 2);
     }
 
     public static async ValueTask HandlesVbriAndInvalidLameChecksum()

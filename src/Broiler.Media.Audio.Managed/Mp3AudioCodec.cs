@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
@@ -11,23 +12,41 @@ public sealed class Mp3AudioCodec : AudioCodec
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(
         new MediaCodecId("broiler.audio.mp3.managed"), "Broiler managed MPEG Layer III", MediaKind.Audio,
         MediaCodecCapabilities.Decode | MediaCodecCapabilities.Streaming,
-        [new MediaFormatDescriptor("MP3", ["audio/mpeg", "audio/mp3", "audio/x-mp3"], [".mp3"])]);
+        [new MediaFormatDescriptor("MP3", ["audio/mpeg", "audio/mp3", "audio/x-mp3"], [".mp3"], ["mp3"])]);
 
     public Mp3AudioCodec() : base(CodecDescriptor) { }
 
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        ReadOnlySpan<byte> prefix = request.Prefix.Span;
-        MediaProbeResult result = Mp3FrameProbe.Probe(prefix);
-        if (!result.IsMatch && HasMp3Hint(request.Hints) &&
-            Mp3Id3Tag.TryParse(prefix, out Mp3Id3Tag tag) && tag.TotalLength >= prefix.Length)
-        {
-            result = MediaProbeResult.Match(MediaKind.Audio, MediaProbeConfidence.Low, "MP3", "audio/mpeg",
-                Mp3Id3Tag.HeaderSize, "An MP3 hint accompanies an ID3v2 tag covering the probe prefix.");
-        }
+        return ValueTask.FromResult(Mp3FrameReader.Probe(request.Prefix.Span, request.Hints));
+    }
 
-        return ValueTask.FromResult(result);
+    public override MediaTrackSupportResult ProbeTrack(MediaKind kind, string codecId,
+        ReadOnlyMemory<byte> codecConfiguration = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        if (kind != MediaKind.Audio || !string.Equals(codecId, "mp3", StringComparison.OrdinalIgnoreCase))
+            return MediaTrackSupportResult.UnsupportedCodec();
+
+        if (!codecConfiguration.IsEmpty)
+            return MediaTrackSupportResult.UnsupportedConfiguration("MP3 tracks use self-describing frames and do not accept out-of-band configuration.");
+
+        return MediaTrackSupportResult.Supported();
+    }
+
+    public override IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
+        AudioDecodeOptions? options = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        if (!string.Equals(codecId, "mp3", StringComparison.OrdinalIgnoreCase))
+            throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, $"MP3 codec cannot decode track codec '{codecId}'."));
+        if (!codecConfiguration.IsEmpty)
+            throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, "MP3 tracks do not support out-of-band configuration."));
+
+        AudioDecodeOptions effective = options ?? new AudioDecodeOptions();
+        ValidateFormat(effective.OutputSampleFormat);
+        return new Mp3PacketDecoder(effective);
     }
 
     /// <summary>
@@ -208,12 +227,6 @@ public sealed class Mp3AudioCodec : AudioCodec
             throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, $"MP3 decode cannot output {format}."));
     }
 
-    private static bool HasMp3Hint(MediaSourceHints hints) =>
-        string.Equals(hints.FileExtension?.TrimStart('.'), "mp3", StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(hints.MimeType, "audio/mpeg", StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(hints.MimeType, "audio/mp3", StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(hints.MimeType, "audio/x-mp3", StringComparison.OrdinalIgnoreCase);
-
     private static async ValueTask CompleteOutputAsync(IAudioOutput output, CancellationToken cancellationToken)
     {
         try
@@ -245,4 +258,67 @@ public sealed class Mp3AudioCodec : AudioCodec
         error.CodecId is not null ? error : Error(error.Code, error.Message, error.ByteOffset);
 
     private readonly record struct AudioStart(Mp3Frame FirstAudio, Mp3Frame? MetadataFrame, Mp3Metadata Metadata);
+
+    private sealed class Mp3PacketDecoder(AudioDecodeOptions options) : IAudioPacketDecoder
+    {
+        private readonly Mp3PcmDecoder _decoder = new();
+        private Mp3FrameHeader? _firstHeader;
+        private Mp3PcmOutput? _pcmOutput;
+        private long _offset;
+        private bool _disposed;
+
+        public AudioStreamInfo StreamInfo => _firstHeader is { } header
+            ? new AudioStreamInfo(header.SampleRate, header.Channels, options.OutputSampleFormat)
+            : new AudioStreamInfo(44_100, 2, options.OutputSampleFormat);
+
+        public async ValueTask DecodePacketAsync(ReadOnlyMemory<byte> payload, TimeSpan? timestamp, IAudioOutput output,
+            CancellationToken cancellationToken = default)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            ArgumentNullException.ThrowIfNull(output);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (!Mp3FrameHeader.TryParse(payload.Span, out Mp3FrameHeader header))
+                throw new MediaException(Error(MediaErrorCode.InvalidData, "Invalid MP3 packet frame header."));
+
+            int expectedLength = header.FrameLength ?? payload.Length;
+            if (payload.Length != expectedLength || payload.Length < header.MainDataOffset)
+                throw new MediaException(Error(MediaErrorCode.InvalidData, "Invalid MP3 packet frame length."));
+
+            if (_firstHeader is null)
+            {
+                _firstHeader = header;
+                _pcmOutput = new Mp3PcmOutput(output, header, default, options);
+            }
+            else if (header.Channels != _firstHeader.Value.Channels)
+            {
+                throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, "The MP3 output channel count changed within the stream."));
+            }
+
+            var frame = new Mp3Frame(_offset, header, payload.ToArray());
+            _offset += payload.Length;
+            try
+            {
+                float[]? pcm = _decoder.Decode(frame);
+                await _pcmOutput!.AppendAsync(pcm, cancellationToken).ConfigureAwait(false);
+            }
+            catch (MediaException ex) when (ex.Error.CodecId is null)
+            {
+                throw new MediaException(WithCodecId(ex.Error), ex);
+            }
+        }
+
+        public ValueTask CompleteAsync(IAudioOutput output, CancellationToken cancellationToken = default)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            ArgumentNullException.ThrowIfNull(output);
+            return CompleteOutputAsync(output, cancellationToken);
+        }
+
+        public void Dispose()
+        {
+            _disposed = true;
+            _decoder.Reset();
+        }
+    }
 }

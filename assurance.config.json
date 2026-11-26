@@ -3,6 +3,7 @@
   "component": "Broiler.Media",
   "projects": [
     "src/Broiler.Media/Broiler.Media.csproj",
+    "src/Broiler.Media.Containers/Broiler.Media.Containers.csproj",
     "src/Broiler.Media.Audio/Broiler.Media.Audio.csproj",
     "src/Broiler.Media.Audio.Managed/Broiler.Media.Audio.Managed.csproj",
     "src/Broiler.Media.Video/Broiler.Media.Video.csproj",

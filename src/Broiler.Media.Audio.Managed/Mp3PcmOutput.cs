@@ -2,6 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.Threading;
 using System.Threading.Tasks;
+using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 

@@ -1,6 +1,6 @@
 using System;
 
-namespace Broiler.Media.Audio.Managed;
+namespace Broiler.Media.Containers.Mp3;
 
 internal readonly record struct Mp3Id3Tag(int BodyLength, bool HasFooter)
 {

@@ -1,0 +1,94 @@
+{
+  "sourceSha256": "9738e49130e706a93a99385c8e29c885b61bbaac1e7e688a5bd094f31c05a540",
+  "tracks": [
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "kind": "audio",
+      "codecId": "flac",
+      "numerator": 1,
+      "denominator": 48000,
+      "configurationSize": 34,
+      "configurationSha256": "c126dc697d5d0d37e97f764b1a4f5db8a1c5252774c52f396fd4c45f2e4dcc67"
+    }
+  ],
+  "packets": [
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 0,
+      "pts": 0,
+      "duration": 1024,
+      "isSync": true,
+      "size": 743,
+      "sha256": "7c102553b3740566b30fe786b7cf2425835154f52d2dee484611688299c7f632",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 1024,
+      "pts": 1024,
+      "duration": 1024,
+      "isSync": true,
+      "size": 725,
+      "sha256": "567c1f7dc37754cbc5bb9926006dc49f73abf4bd80d2951a1a12fd6211f22665",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 2048,
+      "pts": 2048,
+      "duration": 1024,
+      "isSync": true,
+      "size": 703,
+      "sha256": "4b599cf441f87acf9727ef8b113d2f1b8d3712af94b2c1731fb9d22762bf8ef3",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 3072,
+      "pts": 3072,
+      "duration": 1024,
+      "isSync": true,
+      "size": 713,
+      "sha256": "1ad1d0c53183c755f52df2aee0b01a56d2620c89f700cd99c7c296996d190c7b",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 4096,
+      "pts": 4096,
+      "duration": 1024,
+      "isSync": true,
+      "size": 735,
+      "sha256": "0d1690653222f206555441334e8c93a6da69e83dd8aad5f96d6ac5f48566590f",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 5120,
+      "pts": 5120,
+      "duration": 1024,
+      "isSync": true,
+      "size": 727,
+      "sha256": "a71cd4ee5d39e0f00d5e834e9932904260c3f4ab7a13c005fcce46952f67a65b",
+      "offset": null
+    },
+    {
+      "nativeId": 0,
+      "linkIndex": 0,
+      "dts": 6144,
+      "pts": 6144,
+      "duration": 96,
+      "isSync": true,
+      "size": 168,
+      "sha256": "29fd966d28ab2a15d5a035347bec21e4af587e6663fc235d7234d617d3a5c492",
+      "offset": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Managed, cross-platform media container identification and framing.</Description>
+    <PackageTags>broiler;media;containers;demux</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Broiler.Media\Broiler.Media.csproj" />
+    <InternalsVisibleTo Include="Broiler.Media.Audio.Managed.Tests" />
+    <InternalsVisibleTo Include="Broiler.Media.Tests" />
+    <InternalsVisibleTo Include="Broiler.Media.Audio.Managed" />
+    <InternalsVisibleTo Include="Broiler.Media.Image.Managed" />
+  </ItemGroup>
+</Project>

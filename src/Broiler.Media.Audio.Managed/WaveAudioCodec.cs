@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Broiler.Media.Containers;
 
 namespace Broiler.Media.Audio.Managed;
 
@@ -11,12 +12,15 @@ namespace Broiler.Media.Audio.Managed;
 // Broiler-Human:        PENDING
 public sealed class WaveAudioCodec : AudioCodec
 {
+    private static readonly FourCc Wave = FourCc.FromBytes("WAVE"u8);
+
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(new MediaCodecId("broiler.audio.wave.managed"),
         "Broiler managed RIFF/WAVE PCM", MediaKind.Audio, MediaCodecCapabilities.Decode | MediaCodecCapabilities.Streaming,
         [
             new MediaFormatDescriptor("WAVE",
                 ["audio/wav", "audio/wave", "audio/x-wav"],
-                [".wav", ".wave"]),
+                [".wav", ".wave"],
+                ["pcm"]),
         ]);
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=TBF
@@ -32,13 +36,39 @@ public sealed class WaveAudioCodec : AudioCodec
         cancellationToken.ThrowIfCancellationRequested();
 
         ReadOnlySpan<byte> prefix = request.Prefix.Span;
-        MediaProbeResult result = prefix.Length >= 12
-            && prefix[..4].SequenceEqual("RIFF"u8)
-            && prefix[8..12].SequenceEqual("WAVE"u8)
+        MediaProbeResult result = RiffReader.TryProbeFormType(prefix, out FourCc formType) && formType == Wave
                 ? MediaProbeResult.Match(MediaKind.Audio, MediaProbeConfidence.Certain, "WAVE", "audio/wav", 12)
                 : MediaProbeResult.NoMatch(MediaKind.Audio);
 
         return ValueTask.FromResult(result);
+    }
+
+    public override MediaTrackSupportResult ProbeTrack(MediaKind kind, string codecId,
+        ReadOnlyMemory<byte> codecConfiguration = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        if (kind != MediaKind.Audio || !string.Equals(codecId, "pcm", StringComparison.OrdinalIgnoreCase))
+            return MediaTrackSupportResult.UnsupportedCodec();
+
+        if (!TryParseTrackConfiguration(codecConfiguration.Span, out _, out string? error, out _))
+            return MediaTrackSupportResult.UnsupportedConfiguration(error);
+
+        return MediaTrackSupportResult.Supported();
+    }
+
+    public override IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
+        AudioDecodeOptions? options = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(codecId);
+        if (!string.Equals(codecId, "pcm", StringComparison.OrdinalIgnoreCase))
+            throw Unsupported($"WAVE codec cannot decode track codec '{codecId}'.");
+
+        AudioDecodeOptions effective = options ?? new AudioDecodeOptions();
+        ValidateOutputFormat(effective.OutputSampleFormat);
+        if (!TryParseTrackConfiguration(codecConfiguration.Span, out WaveFormat format, out string? error, out bool unsupported))
+            throw unsupported ? Unsupported(error!) : Invalid(error!);
+
+        return new WavePacketDecoder(format, effective);
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
@@ -50,10 +80,18 @@ public sealed class WaveAudioCodec : AudioCodec
         ArgumentNullException.ThrowIfNull(input);
 
         AudioDecodeOptions effectiveOptions = options ?? new AudioDecodeOptions();
-        var reader = new WaveReader(input.Stream, effectiveOptions.Limits);
-        WaveDataChunk data = await reader.ReadToDataAsync(cancellationToken).ConfigureAwait(false);
-
-        return data.ToStreamInfo();
+        try
+        {
+            WaveDemuxReader reader = await WaveDemuxReader.OpenAsync(input.Stream, effectiveOptions.Limits,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
+            WaveStreamMetadata metadata = reader.Metadata;
+            ValidateInputLimits(metadata, effectiveOptions.Limits);
+            return ToStreamInfo(metadata);
+        }
+        catch (MediaException ex) when (ex.Error.CodecId is null)
+        {
+            throw new MediaException(WithCodecId(ex.Error), ex);
+        }
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=TBF
@@ -70,10 +108,26 @@ public sealed class WaveAudioCodec : AudioCodec
 
         try
         {
-            var reader = new WaveReader(input.Stream, effectiveOptions.Limits);
-            WaveDataChunk data = await reader.ReadToDataAsync(cancellationToken).ConfigureAwait(false);
+            WaveDemuxReader reader = await WaveDemuxReader.OpenAsync(input.Stream, effectiveOptions.Limits,
+                maxFramesPerPacket: effectiveOptions.MaxFramesPerBuffer, cancellationToken: cancellationToken).ConfigureAwait(false);
+            WaveStreamMetadata metadata = reader.Metadata;
+            ValidateInputLimits(metadata, effectiveOptions.Limits);
 
-            await DecodeDataAsync(reader, data, output, effectiveOptions, cancellationToken).ConfigureAwait(false);
+            int outputBytesPerSample = AudioBuffer.BytesPerSample(effectiveOptions.OutputSampleFormat);
+            int outputBytesPerFrame = checked(metadata.Channels * outputBytesPerSample);
+            if (metadata.TotalFrames > effectiveOptions.Limits.MaxDecodedBytes / outputBytesPerFrame)
+                throw Limit("WAVE output exceeds the configured decoded-byte limit.");
+            int maxFrames = Math.Min(effectiveOptions.MaxFramesPerBuffer, int.MaxValue / Math.Max(metadata.BlockAlign, outputBytesPerFrame));
+            if (maxFrames <= 0)
+                throw new MediaException(new MediaError(MediaErrorCode.LimitExceeded, "Audio buffer size would exceed the supported allocation limit."));
+
+            var format = new WaveFormat(metadata.SampleRate, metadata.Channels, metadata.BitsPerSample, metadata.BlockAlign, metadata.ByteRate);
+            while (await reader.ReadPacketAsync(cancellationToken).ConfigureAwait(false) is { } packet)
+            {
+                await WriteConvertedAsync(packet.Payload.Span, format, effectiveOptions, packet.PresentationTimestamp!.Value,
+                    (int)packet.Duration!.Value, output, cancellationToken).ConfigureAwait(false);
+            }
+
             await output.CompleteAsync(cancellationToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
@@ -82,8 +136,12 @@ public sealed class WaveAudioCodec : AudioCodec
         }
         catch (MediaException ex)
         {
-            await SignalFailureAsync(output, ex.Error).ConfigureAwait(false);
-            throw;
+            MediaError error = WithCodecId(ex.Error);
+            await SignalFailureAsync(output, error).ConfigureAwait(false);
+            if (ex.Error.CodecId is not null)
+                throw;
+
+            throw new MediaException(error, ex);
         }
         catch (Exception ex)
         {
@@ -93,38 +151,33 @@ public sealed class WaveAudioCodec : AudioCodec
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=TBF
-    // Broiler-Falsified-If: a data length that is not a multiple of BlockAlign leaves remainingBytes positive with a frame count of 0, so the read loop never ends
-    // Broiler-Human:        PENDING
-    private static async ValueTask DecodeDataAsync(WaveReader reader, WaveDataChunk data, IAudioOutput output,
-        AudioDecodeOptions options, CancellationToken cancellationToken)
+    private static ValueTask WriteConvertedAsync(ReadOnlySpan<byte> payload, WaveFormat format,
+        AudioDecodeOptions options, long frameIndex, int frameCount, IAudioOutput output, CancellationToken cancellationToken)
     {
-        int outputBytesPerSample = AudioBuffer.BytesPerSample(options.OutputSampleFormat);
-        int outputBytesPerFrame = checked(data.Format.Channels * outputBytesPerSample);
-        int maxFrames = Math.Min(options.MaxFramesPerBuffer, int.MaxValue / Math.Max(data.Format.BlockAlign, outputBytesPerFrame));
-        if (maxFrames <= 0)
-            throw new MediaException(new MediaError(MediaErrorCode.LimitExceeded, "Audio buffer size would exceed the supported allocation limit."));
+        byte[] converted = ConvertSamples(payload, format, options.OutputSampleFormat, frameCount);
+        var buffer = new AudioBuffer(converted, options.OutputSampleFormat, format.SampleRate, format.Channels, frameCount,
+            FramesToTime(frameIndex, format.SampleRate), FramesToTime(frameCount, format.SampleRate));
+        return output.WriteAsync(buffer, cancellationToken);
+    }
 
-        byte[] source = new byte[checked(maxFrames * data.Format.BlockAlign)];
-        long remainingBytes = data.DataByteLength;
-        long frameIndex = 0;
+    private static void ValidateInputLimits(WaveStreamMetadata metadata, MediaLimits limits)
+    {
+        if (metadata.DataByteLength > limits.MaxDecodedBytes)
+            throw Limit("WAVE data exceeds the configured decoded-byte limit.");
+        if (metadata.TotalFrames > limits.MaxDecodedSamples / metadata.Channels)
+            throw Limit("WAVE data exceeds the configured decoded-sample limit.");
+    }
 
-        while (remainingBytes > 0)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
+    private static bool TryParseTrackConfiguration(ReadOnlySpan<byte> configuration, out WaveFormat format,
+        out string? error, out bool unsupported)
+    {
+        format = default;
+        if (!WaveDemuxReader.TryParseFormat(configuration, out int sampleRate, out int channels,
+                out int bitsPerSample, out int blockAlign, out int byteRate, out error, out unsupported))
+            return false;
 
-            int frameCount = (int)Math.Min(maxFrames, remainingBytes / data.Format.BlockAlign);
-            int sourceByteCount = checked(frameCount * data.Format.BlockAlign);
-            await reader.ReadExactlyAsync(source.AsMemory(0, sourceByteCount), "WAVE data", cancellationToken).ConfigureAwait(false);
-
-            byte[] converted = ConvertSamples(source.AsSpan(0, sourceByteCount), data.Format, options.OutputSampleFormat, frameCount);
-            var buffer = new AudioBuffer(converted, options.OutputSampleFormat, data.Format.SampleRate, data.Format.Channels, frameCount,
-                FramesToTime(frameIndex, data.Format.SampleRate), FramesToTime(frameCount, data.Format.SampleRate));
-
-            await output.WriteAsync(buffer, cancellationToken).ConfigureAwait(false);
-            frameIndex += frameCount;
-            remainingBytes -= sourceByteCount;
-        }
+        format = new WaveFormat(sampleRate, channels, bitsPerSample, blockAlign, byteRate);
+        return true;
     }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
@@ -201,8 +254,13 @@ public sealed class WaveAudioCodec : AudioCodec
     // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
     // Broiler-Falsified-If: a frame count whose product with TicksPerSecond exceeds the range of long wraps to a negative timestamp instead of throwing OverflowException
     // Broiler-Human:        PENDING
-    private static TimeSpan FramesToTime(long frames, int sampleRate) =>
-        TimeSpan.FromTicks(checked(frames * TimeSpan.TicksPerSecond / sampleRate));
+    private static TimeSpan FramesToTime(long frames, int sampleRate)
+    {
+        Int128 ticks = (Int128)frames * TimeSpan.TicksPerSecond / sampleRate;
+        if (ticks > long.MaxValue)
+            throw Limit("WAVE duration exceeds TimeSpan.");
+        return TimeSpan.FromTicks((long)ticks);
+    }
 
     // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=TBF
     // Broiler-Falsified-If: PcmU8Interleaved, PcmS24Interleaved or PcmS32Interleaved passes as a requested output format
@@ -227,296 +285,112 @@ public sealed class WaveAudioCodec : AudioCodec
         }
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: the exception built here carries an error code other than InvalidData or omits the WAVE codec id
-    // Broiler-Human:        PENDING
-    private static MediaException Invalid(string message, long? byteOffset = null) =>
-        new(new MediaError(MediaErrorCode.InvalidData, message, CodecDescriptor.Id, byteOffset));
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: the exception built here carries an error code other than UnsupportedFormat or omits the WAVE codec id
-    // Broiler-Human:        PENDING
-    private static MediaException Unsupported(string message, long? byteOffset = null) =>
-        new(new MediaError(MediaErrorCode.UnsupportedFormat, message, CodecDescriptor.Id, byteOffset));
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: the exception built here carries an error code other than LimitExceeded or omits the WAVE codec id
-    // Broiler-Human:        PENDING
-    private static MediaException Limit(string message, long? byteOffset = null) =>
-        new(new MediaError(MediaErrorCode.LimitExceeded, message, CodecDescriptor.Id, byteOffset));
-
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
-    // Broiler-Falsified-If: a chunk size field larger than the bytes left in the stream is skipped or read past without InvalidData or LimitExceeded being thrown
-    // Broiler-Human:        PENDING
-    private sealed class WaveReader(Stream stream, MediaLimits limits)
+    private static AudioStreamInfo ToStreamInfo(WaveStreamMetadata metadata)
     {
-        private readonly byte[] _scratch = new byte[16];
-        private long _offset;
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
-        // Broiler-Falsified-If: a chunk whose declared padded size would take the offset past MaxEncodedBytes is skipped or read instead of refused with LimitExceeded
-        // Broiler-Human:        PENDING
-        public async ValueTask<WaveDataChunk> ReadToDataAsync(CancellationToken cancellationToken)
-        {
-            await ReadExactlyAsync(_scratch.AsMemory(0, 12), "RIFF header", cancellationToken).ConfigureAwait(false);
-            ReadOnlySpan<byte> header = _scratch.AsSpan(0, 12);
-            if (!header[..4].SequenceEqual("RIFF"u8) || !header[8..12].SequenceEqual("WAVE"u8))
-                throw Invalid("Input is not a RIFF/WAVE stream.", 0);
-
-            uint riffSize = BinaryPrimitives.ReadUInt32LittleEndian(header[4..8]);
-            if (checked(riffSize + 8L) > limits.MaxEncodedBytes)
-                throw Limit("RIFF payload exceeds the configured encoded-byte limit.", _offset);
-
-            WaveFormat? format = null;
-            while (await TryReadChunkHeaderAsync(cancellationToken).ConfigureAwait(false))
-            {
-                ReadOnlySpan<byte> chunk = _scratch.AsSpan(0, 8);
-                uint chunkSize = BinaryPrimitives.ReadUInt32LittleEndian(chunk[4..8]);
-                long paddedChunkSize = chunkSize + (chunkSize & 1u);
-                EnsureDeclaredEncodedBytes(paddedChunkSize, "WAVE chunk");
-
-                if (chunk[..4].SequenceEqual("fmt "u8))
-                {
-                    format = await ReadFormatAsync(chunkSize, cancellationToken).ConfigureAwait(false);
-                }
-                else if (chunk[..4].SequenceEqual("data"u8))
-                {
-                    if (format is null)
-                        throw Invalid("WAVE data chunk appeared before the fmt chunk.", _offset - 8);
-
-                    return CreateDataChunk(format.Value, chunkSize);
-                }
-                else
-                {
-                    await SkipAsync(paddedChunkSize, cancellationToken).ConfigureAwait(false);
-                }
-            }
-
-            throw Invalid("WAVE stream does not contain a data chunk.", _offset);
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=TBF
-        // Broiler-Falsified-If: a stream that returns 0 before the buffer is full lets the method return normally with a partly filled buffer
-        // Broiler-Human:        PENDING
-        public async ValueTask ReadExactlyAsync(Memory<byte> buffer, string context, CancellationToken cancellationToken)
-        {
-            int total = 0;
-            while (total < buffer.Length)
-            {
-                int read = await stream.ReadAsync(buffer[total..], cancellationToken).ConfigureAwait(false);
-                if (read == 0)
-                    throw Invalid($"Truncated {context}.", _offset);
-
-                total += read;
-                _offset += read;
-                EnsureActualEncodedBytes();
-            }
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
-        // Broiler-Falsified-If: a stream that ends after 1 to 7 bytes of a chunk header returns false as a clean end instead of throwing InvalidData
-        // Broiler-Human:        PENDING
-        private async ValueTask<bool> TryReadChunkHeaderAsync(CancellationToken cancellationToken)
-        {
-            int total = 0;
-            Memory<byte> header = _scratch.AsMemory(0, 8);
-            while (total < 8)
-            {
-                int read = await stream.ReadAsync(header[total..], cancellationToken).ConfigureAwait(false);
-                if (read == 0)
-                {
-                    if (total == 0)
-                        return false;
-
-                    throw Invalid("Truncated WAVE chunk header.", _offset);
-                }
-
-                total += read;
-                _offset += read;
-                EnsureActualEncodedBytes();
-            }
-
-            return true;
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
-        // Broiler-Falsified-If: a fmt chunk whose block alignment differs from the channel count times the bytes per sample is accepted
-        // Broiler-Human:        PENDING
-        private async ValueTask<WaveFormat> ReadFormatAsync(uint chunkSize, CancellationToken cancellationToken)
-        {
-            if (chunkSize < 16)
-                throw Invalid("WAVE fmt chunk is too small.", _offset - 8);
-
-            await ReadExactlyAsync(_scratch.AsMemory(0, 16), "WAVE fmt chunk", cancellationToken).ConfigureAwait(false);
-            ReadOnlySpan<byte> fmt = _scratch.AsSpan(0, 16);
-            ushort formatTag = BinaryPrimitives.ReadUInt16LittleEndian(fmt[0..2]);
-            ushort channels = BinaryPrimitives.ReadUInt16LittleEndian(fmt[2..4]);
-            uint sampleRate = BinaryPrimitives.ReadUInt32LittleEndian(fmt[4..8]);
-            uint byteRate = BinaryPrimitives.ReadUInt32LittleEndian(fmt[8..12]);
-            ushort blockAlign = BinaryPrimitives.ReadUInt16LittleEndian(fmt[12..14]);
-            ushort bitsPerSample = BinaryPrimitives.ReadUInt16LittleEndian(fmt[14..16]);
-
-            long remaining = chunkSize - 16L;
-            if (remaining > 0)
-                await SkipAsync(remaining, cancellationToken).ConfigureAwait(false);
-
-            if ((chunkSize & 1) != 0)
-                await SkipAsync(1, cancellationToken).ConfigureAwait(false);
-
-            if (formatTag != 1)
-                throw Unsupported($"Unsupported WAVE format tag {formatTag}.", _offset);
-
-            if (channels == 0 || channels > 64)
-                throw Invalid("WAVE channel count is invalid.", _offset);
-
-            if (sampleRate == 0 || sampleRate > int.MaxValue)
-                throw Invalid("WAVE sample rate is invalid.", _offset);
-
-            if (bitsPerSample is not (8 or 16 or 24 or 32))
-                throw Unsupported($"Unsupported PCM bit depth {bitsPerSample}.", _offset);
-
-            int sourceBytesPerSample = (bitsPerSample + 7) / 8;
-            int expectedBlockAlign = checked(channels * sourceBytesPerSample);
-            if (blockAlign != expectedBlockAlign)
-                throw Invalid("WAVE block alignment does not match channel count and bit depth.", _offset);
-
-            long expectedByteRate = (long)sampleRate * blockAlign;
-
-            if (expectedByteRate > uint.MaxValue)
-                throw Invalid("WAVE byte rate exceeds the supported range.", _offset);
-
-            if (byteRate != expectedByteRate)
-                throw Invalid("WAVE byte rate does not match sample rate and block alignment.", _offset);
-
-            if (byteRate > int.MaxValue)
-                throw Invalid("WAVE byte rate exceeds the supported range.", _offset);
-
-            return new WaveFormat((int)sampleRate, channels, bitsPerSample, blockAlign, (int)byteRate, sourceBytesPerSample);
-        }
-
-        // Broiler-AI:           Origin=AI; Spec=ADR-0002; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-        // Broiler-Falsified-If: an 8-bit PCM data chunk no larger than MaxDecodedBytes is accepted although its Float32 output is four times MaxDecodedBytes
-        // Broiler-Human:        PENDING
-        private WaveDataChunk CreateDataChunk(WaveFormat format, uint dataByteLength)
-        {
-            if (dataByteLength % format.BlockAlign != 0)
-                throw Invalid("WAVE data chunk contains a partial audio frame.", _offset - 8);
-
-            if (dataByteLength > limits.MaxDecodedBytes)
-                throw Limit("WAVE data exceeds the configured decoded-byte limit.", _offset - 8);
-
-            long totalFrames = dataByteLength / format.BlockAlign;
-            long totalSamples = checked(totalFrames * format.Channels);
-            if (totalSamples > limits.MaxDecodedSamples)
-                throw Limit("WAVE data exceeds the configured decoded-sample limit.", _offset - 8);
-
-            return new WaveDataChunk(format, dataByteLength, totalFrames);
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=TBF
-        // Broiler-Falsified-If: on a seekable stream a skip longer than Length minus Position moves Position past the end instead of throwing InvalidData
-        // Broiler-Human:        PENDING
-        private async ValueTask SkipAsync(long byteCount, CancellationToken cancellationToken)
-        {
-            if (byteCount < 0)
-                throw Invalid("WAVE chunk size overflowed.", _offset);
-
-            if (byteCount == 0)
-                return;
-
-            if (stream.CanSeek)
-            {
-                long available = stream.Length - stream.Position;
-                if (available < byteCount)
-                    throw Invalid("Truncated WAVE chunk payload.", _offset + Math.Max(available, 0));
-
-                stream.Position += byteCount;
-                _offset += byteCount;
-                EnsureActualEncodedBytes();
-                return;
-            }
-
-            byte[] discard = new byte[Math.Min(8192, checked((int)Math.Min(byteCount, int.MaxValue)))];
-            long remaining = byteCount;
-            while (remaining > 0)
-            {
-                int requested = (int)Math.Min(discard.Length, remaining);
-                int read = await stream.ReadAsync(discard.AsMemory(0, requested), cancellationToken).ConfigureAwait(false);
-                if (read == 0)
-                    throw Invalid("Truncated WAVE chunk payload.", _offset);
-
-                remaining -= read;
-                _offset += read;
-                EnsureActualEncodedBytes();
-            }
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-        // Broiler-Falsified-If: an offset of MaxEncodedBytes plus one is allowed through without LimitExceeded
-        // Broiler-Human:        PENDING
-        private void EnsureActualEncodedBytes()
-        {
-            if (_offset > limits.MaxEncodedBytes)
-                throw Limit("WAVE input exceeds the configured encoded-byte limit.", _offset);
-        }
-
-        // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-        // Broiler-Falsified-If: a declared size that puts the current offset plus the size exactly one byte past MaxEncodedBytes is allowed through without LimitExceeded
-        // Broiler-Human:        PENDING
-        private void EnsureDeclaredEncodedBytes(long byteCount, string context)
-        {
-            if (byteCount < 0 || _offset + byteCount > limits.MaxEncodedBytes)
-                throw Limit($"{context} exceeds the configured encoded-byte limit.", _offset);
-        }
-    }
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a 24-bit format reports a source format other than PcmS24Interleaved
-    // Broiler-Human:        PENDING
-    private readonly struct WaveFormat(int sampleRate, int channels, int bitsPerSample,
-        int blockAlign, int byteRate, int sourceBytesPerSample)
-    {
-        public int SampleRate { get; } = sampleRate;
-
-        public int Channels { get; } = channels;
-
-        public int BitsPerSample { get; } = bitsPerSample;
-
-        public int BlockAlign { get; } = blockAlign;
-
-        public int ByteRate { get; } = byteRate;
-
-        public int SourceBytesPerSample { get; } = sourceBytesPerSample;
-
-        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-        // Broiler-Falsified-If: a 24-bit format reports PcmS16Interleaved or PcmS32Interleaved as its source format
-        // Broiler-Human:        PENDING
-        public AudioSampleFormat SourceFormat => BitsPerSample switch
+        AudioSampleFormat sourceFormat = metadata.BitsPerSample switch
         {
             8 => AudioSampleFormat.PcmU8Interleaved,
             16 => AudioSampleFormat.PcmS16Interleaved,
             24 => AudioSampleFormat.PcmS24Interleaved,
             32 => AudioSampleFormat.PcmS32Interleaved,
-            _ => throw Unsupported($"Unsupported PCM bit depth {BitsPerSample}."),
+            _ => throw Unsupported($"Unsupported PCM bit depth {metadata.BitsPerSample}."),
         };
+        return new AudioStreamInfo(metadata.SampleRate, metadata.Channels, sourceFormat,
+            FramesToTime(metadata.TotalFrames, metadata.SampleRate), metadata.TotalFrames,
+            metadata.BitsPerSample, metadata.BlockAlign, metadata.ByteRate);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: the reported stream duration differs from TotalFrames divided by SampleRate seconds by more than one tick
-    // Broiler-Human:        PENDING
-    private readonly struct WaveDataChunk(WaveFormat format, long dataByteLength, long totalFrames)
+    private static MediaException Invalid(string message, long? byteOffset = null) =>
+        new(new MediaError(MediaErrorCode.InvalidData, message, CodecDescriptor.Id, byteOffset));
+
+    private static MediaException Unsupported(string message, long? byteOffset = null) =>
+        new(new MediaError(MediaErrorCode.UnsupportedFormat, message, CodecDescriptor.Id, byteOffset));
+
+    private static MediaException Limit(string message, long? byteOffset = null) =>
+        new(new MediaError(MediaErrorCode.LimitExceeded, message, CodecDescriptor.Id, byteOffset));
+
+    private static MediaError WithCodecId(MediaError error) =>
+        error.CodecId is null ? new MediaError(error.Code, error.Message, CodecDescriptor.Id, error.ByteOffset) : error;
+
+    private readonly struct WaveFormat(int sampleRate, int channels, int bitsPerSample, int blockAlign, int byteRate)
     {
-        public WaveFormat Format { get; } = format;
+        public int SampleRate { get; } = sampleRate;
+        public int Channels { get; } = channels;
+        public int BitsPerSample { get; } = bitsPerSample;
+        public int BlockAlign { get; } = blockAlign;
+        public int ByteRate { get; } = byteRate;
+        public int SourceBytesPerSample => (BitsPerSample + 7) / 8;
+    }
 
-        public long DataByteLength { get; } = dataByteLength;
+    private sealed class WavePacketDecoder : IAudioPacketDecoder
+    {
+        private readonly WaveFormat _format;
+        private readonly AudioDecodeOptions _options;
+        private readonly int _outputBytesPerFrame;
+        private long _decodedFrames;
+        private bool _disposed;
 
-        public long TotalFrames { get; } = totalFrames;
+        public WavePacketDecoder(WaveFormat format, AudioDecodeOptions options)
+        {
+            _format = format;
+            _options = options;
+            _outputBytesPerFrame = checked(format.Channels * AudioBuffer.BytesPerSample(options.OutputSampleFormat));
+            StreamInfo = new AudioStreamInfo(format.SampleRate, format.Channels, options.OutputSampleFormat,
+                bitsPerSample: format.BitsPerSample, blockAlign: format.BlockAlign, byteRate: format.ByteRate);
+        }
 
-        // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-        // Broiler-Falsified-If: the returned info reports a block alignment or byte rate other than the values read from the fmt chunk
-        // Broiler-Human:        PENDING
-        public AudioStreamInfo ToStreamInfo() =>
-            new(Format.SampleRate, Format.Channels, Format.SourceFormat, FramesToTime(TotalFrames, Format.SampleRate), 
-                TotalFrames, Format.BitsPerSample, Format.BlockAlign, Format.ByteRate);
+        public AudioStreamInfo StreamInfo { get; }
+
+        public async ValueTask DecodePacketAsync(ReadOnlyMemory<byte> payload, TimeSpan? timestamp, IAudioOutput output,
+            CancellationToken cancellationToken = default)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            ArgumentNullException.ThrowIfNull(output);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (payload.Length % _format.BlockAlign != 0)
+                throw Invalid("WAVE packet payload is not aligned to a sample frame.");
+
+            int totalFrames = payload.Length / _format.BlockAlign;
+            if (totalFrames > _options.Limits.MaxDecodedSamples / _format.Channels - _decodedFrames ||
+                totalFrames > _options.Limits.MaxDecodedBytes / _outputBytesPerFrame - _decodedFrames)
+            {
+                throw Limit("WAVE output exceeds the configured decoded limits.");
+            }
+
+            TimeSpan baseTime = timestamp ?? FramesToTime(_decodedFrames, _format.SampleRate);
+            int maxChunk = Math.Max(1, Math.Min(_options.MaxFramesPerBuffer, int.MaxValue / Math.Max(_format.BlockAlign, _outputBytesPerFrame)));
+            for (int offset = 0; offset < totalFrames;)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                int count = Math.Min(maxChunk, totalFrames - offset);
+                ReadOnlySpan<byte> slice = payload.Span.Slice(offset * _format.BlockAlign, count * _format.BlockAlign);
+                byte[] converted = ConvertSamples(slice, _format, _options.OutputSampleFormat, count);
+                TimeSpan start = baseTime + FramesToTime(offset, _format.SampleRate);
+                var buffer = new AudioBuffer(converted, _options.OutputSampleFormat, _format.SampleRate, _format.Channels, count,
+                    start, FramesToTime(count, _format.SampleRate));
+                try
+                {
+                    await output.WriteAsync(buffer, cancellationToken).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    throw new MediaException(new MediaError(MediaErrorCode.OutputFailed, "WAVE output write failed.", CodecDescriptor.Id), ex);
+                }
+
+                offset += count;
+            }
+
+            _decodedFrames += totalFrames;
+        }
+
+        public ValueTask CompleteAsync(IAudioOutput output, CancellationToken cancellationToken = default)
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            ArgumentNullException.ThrowIfNull(output);
+            return output.CompleteAsync(cancellationToken);
+        }
+
+        public void Dispose() => _disposed = true;
     }
 }

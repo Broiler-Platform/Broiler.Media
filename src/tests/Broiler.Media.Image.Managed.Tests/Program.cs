@@ -2,6 +2,7 @@ using Broiler.Media.Image.Managed.Jpeg;
 using Broiler.Media.Image.Managed.Png;
 using Broiler.Media.Image.Managed.Webp;
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,7 @@ internal static class Program
             ("Catalog selects concrete managed codecs by signature", CatalogSelectsBySignature),
             ("GIF fixtures decode and roundtrip", GifFixturesDecodeAndRoundTrip),
             ("WebP lossless fixtures decode and roundtrip", WebpLosslessFixturesDecodeAndRoundTrip),
+            ("WebP preserves RIFF padding and ANMF subchunk bounds", WebpPaddingBoundaries),
             ("WebP lossy VP8 fixture decodes through runtime codec", WebpLossyVp8FixtureDecodes),
             ("PNG encode is deterministic and roundtrips", PngEncodeRoundTrips),
             ("BMP encode is deterministic and roundtrips", BmpEncodeRoundTrips),
@@ -191,6 +193,26 @@ internal static class Program
         Assert.Equal(70, decodedAnimation.Frames[1].DelayNumerator, "WebP frame 1 delay ms");
         Assert.BytesEqual(animated.Frames[0].Pixels.Rgba, decodedAnimation.Frames[0].Pixels.Rgba, "WebP frame 0 pixels");
         Assert.BytesEqual(animated.Frames[1].Pixels.Rgba, decodedAnimation.Frames[1].Pixels.Rgba, "WebP frame 1 pixels");
+    }
+
+    private static ValueTask WebpPaddingBoundaries()
+    {
+        ImageBuffer source = FillImage(1, 1, 100, 20, 30, 255);
+        byte[] still = WebpImageCodec.Encode(source);
+        byte[] odd = [.. "JUNK"u8, 1, 0, 0, 0, 9, 0];
+        byte[] top = [.. still, .. odd];
+        BinaryPrimitives.WriteInt32LittleEndian(top.AsSpan(4), top.Length - 9);
+        Assert.BytesEqual(source.Rgba, WebpDecoder.Decode(top).Rgba, "Physical RIFF pad can follow the form payload.");
+        Assert.Throws<FormatException>(() => WebpDecoder.Decode(top.AsSpan(0, top.Length - 1)));
+
+        byte[] nested = [.. "RIFF"u8, 0, 0, 0, 0, .. "WEBPANMF"u8, 0, 0, 0, 0, .. new byte[16],
+            .. still.AsSpan(12), .. odd];
+        BinaryPrimitives.WriteInt32LittleEndian(nested.AsSpan(4), nested.Length - 8);
+        BinaryPrimitives.WriteInt32LittleEndian(nested.AsSpan(16), nested.Length - 20);
+        Assert.BytesEqual(source.Rgba, WebpDecoder.Decode(nested).Rgba, "ANMF payload accepts well-formed odd subchunks.");
+        BinaryPrimitives.WriteInt32LittleEndian(nested.AsSpan(16), nested.Length - 21);
+        Assert.Throws<FormatException>(() => WebpDecoder.Decode(nested));
+        return ValueTask.CompletedTask;
     }
 
     private static async ValueTask WebpLossyVp8FixtureDecodes()

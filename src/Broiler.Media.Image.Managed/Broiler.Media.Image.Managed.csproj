@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Broiler.Media.Image\Broiler.Media.Image.csproj" />
+    <ProjectReference Include="..\Broiler.Media.Containers\Broiler.Media.Containers.csproj" />
   </ItemGroup>
 
   <ItemGroup>

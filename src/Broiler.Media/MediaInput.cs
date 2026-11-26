@@ -30,6 +30,13 @@ public sealed class MediaInput : IDisposable
         return new MediaPrefixReplayStream(prefix, Stream, leaveOpen);
     }
 
+    /// <summary>
+    /// Reads up to <paramref name="maxBytes"/> from the input without advancing its visible position.
+    /// Seekable streams restore their position; non-seekable streams buffer the prefix in a replay stream.
+    /// </summary>
+    public ValueTask<ReadOnlyMemory<byte>> PeekPrefixAsync(int maxBytes, CancellationToken cancellationToken = default) =>
+        ReadProbePrefixAsync(maxBytes, cancellationToken);
+
     internal async ValueTask<ReadOnlyMemory<byte>> ReadProbePrefixAsync(int maxBytes, CancellationToken cancellationToken)
     {
         ThrowIfDisposed();

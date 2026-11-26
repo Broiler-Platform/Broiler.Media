@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <None Update="Fixtures/Mp3/mpeg1-mono-long.mp3;Fixtures/Mp3/mpeg1-mono-long.f32le;Fixtures/Mp3/m4-vectors.zip;Fixtures/Mp3/m5-gapless.zip" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Broiler.Media.Tests/Fixtures/Containers/stereo.flac;../Broiler.Media.Tests/Fixtures/Containers/stereo.s16le;../Broiler.Media.Tests/Fixtures/Containers/stereo-flac.ogg;../Broiler.Media.Tests/Fixtures/Containers/continued-opus.ogg;../Broiler.Media.Tests/Fixtures/Containers/interleaved.webm"
+          Link="Fixtures/Flac/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
