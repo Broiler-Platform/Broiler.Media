@@ -1,0 +1,248 @@
+using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Broiler.Media.Audio.Managed;
+
+/// <summary>Streams MPEG Layer III audio as interleaved signed 16-bit or float32 PCM.</summary>
+public sealed class Mp3AudioCodec : AudioCodec
+{
+    public static MediaCodecDescriptor CodecDescriptor { get; } = new(
+        new MediaCodecId("broiler.audio.mp3.managed"), "Broiler managed MPEG Layer III", MediaKind.Audio,
+        MediaCodecCapabilities.Decode | MediaCodecCapabilities.Streaming,
+        [new MediaFormatDescriptor("MP3", ["audio/mpeg", "audio/mp3", "audio/x-mp3"], [".mp3"])]);
+
+    public Mp3AudioCodec() : base(CodecDescriptor) { }
+
+    public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        ReadOnlySpan<byte> prefix = request.Prefix.Span;
+        MediaProbeResult result = Mp3FrameProbe.Probe(prefix);
+        if (!result.IsMatch && HasMp3Hint(request.Hints) &&
+            Mp3Id3Tag.TryParse(prefix, out Mp3Id3Tag tag) && tag.TotalLength >= prefix.Length)
+        {
+            result = MediaProbeResult.Match(MediaKind.Audio, MediaProbeConfidence.Low, "MP3", "audio/mpeg",
+                Mp3Id3Tag.HeaderSize, "An MP3 hint accompanies an ID3v2 tag covering the probe prefix.");
+        }
+
+        return ValueTask.FromResult(result);
+    }
+
+    /// <summary>
+    /// Reports the requested decoded PCM representation. Seekable inputs are
+    /// rewound after inspection. Forward-only inspection consumes its initial
+    /// lookahead and may leave duration and frame count unknown.
+    /// </summary>
+    public override async ValueTask<AudioStreamInfo> GetInfoAsync(MediaInput input,
+        AudioDecodeOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        cancellationToken.ThrowIfCancellationRequested();
+        AudioDecodeOptions effectiveOptions = options ?? new AudioDecodeOptions();
+        ValidateFormat(effectiveOptions.OutputSampleFormat);
+        Stream stream = input.Stream;
+        long? originalPosition = stream.CanSeek ? stream.Position : null;
+        try
+        {
+            ValidateEncodedLength(stream, originalPosition, effectiveOptions.Limits);
+            var reader = new Mp3FrameReader(stream, effectiveOptions.Limits);
+            AudioStart start = await ReadStartAsync(reader, cancellationToken).ConfigureAwait(false);
+            Mp3FrameHeader header = start.FirstAudio.Header;
+            long? frames;
+            if (originalPosition.HasValue)
+            {
+                frames = await CountDecodedFramesAsync(reader, start, effectiveOptions, cancellationToken).ConfigureAwait(false);
+            }
+            else
+            {
+                Mp3SideInformation side = Mp3SideInformation.Parse(start.FirstAudio);
+                frames = start.MetadataFrame is { } tag && side.MainDataBegin == 0
+                    ? start.Metadata.GetDeclaredSampleFrames(tag, header, effectiveOptions.Limits)
+                    : null;
+                if (frames is long declared)
+                    Mp3PcmOutput.ValidateLimit(declared, header, effectiveOptions);
+            }
+
+            TimeSpan? duration = frames is long known ? Mp3PcmOutput.TimeAt(known, header.SampleRate) : null;
+            return new AudioStreamInfo(header.SampleRate, header.Channels, effectiveOptions.OutputSampleFormat, duration, frames);
+        }
+        catch (MediaException ex) when (ex.Error.CodecId is null)
+        {
+            throw new MediaException(WithCodecId(ex.Error), ex);
+        }
+        catch (IOException ex)
+        {
+            throw new MediaException(Error(MediaErrorCode.InvalidData, "Could not read MP3 input."), ex);
+        }
+        finally
+        {
+            if (originalPosition is long position)
+                stream.Position = position;
+        }
+    }
+
+    public override async ValueTask DecodeAsync(MediaInput input, IAudioOutput output,
+        AudioDecodeOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(output);
+        AudioDecodeOptions effectiveOptions = options ?? new AudioDecodeOptions();
+        ValidateFormat(effectiveOptions.OutputSampleFormat);
+
+        try
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            Stream stream = input.Stream;
+            ValidateEncodedLength(stream, stream.CanSeek ? stream.Position : null, effectiveOptions.Limits);
+            var reader = new Mp3FrameReader(stream, effectiveOptions.Limits);
+            AudioStart start = await ReadStartAsync(reader, cancellationToken).ConfigureAwait(false);
+            var decoder = new Mp3PcmDecoder();
+            var destination = new Mp3PcmOutput(output, start.FirstAudio.Header, start.Metadata, effectiveOptions);
+            long audioFrameCount = 0;
+            bool decoded = false;
+            for (Mp3Frame? frame = start.FirstAudio; frame is not null;
+                frame = await reader.ReadFrameAsync(cancellationToken).ConfigureAwait(false))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                ValidateChannels(frame, start.FirstAudio.Header);
+                float[]? pcm = decoder.Decode(frame);
+                audioFrameCount++;
+                if (pcm is not null)
+                    decoded = true;
+
+                await destination.AppendAsync(pcm, cancellationToken).ConfigureAwait(false);
+            }
+
+            ValidateCompletion(start, audioFrameCount, decoded);
+            await CompleteOutputAsync(output, cancellationToken).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (MediaException ex)
+        {
+            MediaError error = WithCodecId(ex.Error);
+            await SignalFailureAsync(output, error).ConfigureAwait(false);
+            if (ex.Error.CodecId is not null)
+                throw;
+
+            throw new MediaException(error, ex);
+        }
+        catch (IOException ex)
+        {
+            MediaError error = Error(MediaErrorCode.InvalidData, "Could not read MP3 input.");
+            await SignalFailureAsync(output, error).ConfigureAwait(false);
+            throw new MediaException(error, ex);
+        }
+    }
+
+    private static async ValueTask<AudioStart> ReadStartAsync(Mp3FrameReader reader, CancellationToken cancellationToken)
+    {
+        Mp3Frame first = await reader.ReadFrameAsync(cancellationToken).ConfigureAwait(false)
+            ?? throw new MediaException(Error(MediaErrorCode.InvalidData, "No MP3 audio frame found."));
+        Mp3Metadata metadata = Mp3Metadata.Read(first);
+        if (!metadata.IsTagFrame)
+            return new(first, null, metadata);
+
+        Mp3Frame audio = await reader.ReadFrameAsync(cancellationToken).ConfigureAwait(false)
+            ?? throw new MediaException(Error(MediaErrorCode.InvalidData, "MP3 metadata is missing its audio frames.", first.Offset));
+        return new(audio, first, metadata);
+    }
+
+    private static async ValueTask<long> CountDecodedFramesAsync(Mp3FrameReader reader, AudioStart start,
+        AudioDecodeOptions options, CancellationToken cancellationToken)
+    {
+        var decoder = new Mp3MainDataDecoder();
+        Mp3FrameHeader header = start.FirstAudio.Header;
+        long frames = 0, skipped = 0;
+        for (Mp3Frame? frame = start.FirstAudio; frame is not null;
+            frame = await reader.ReadFrameAsync(cancellationToken).ConfigureAwait(false))
+        {
+            ValidateChannels(frame, header);
+            if (decoder.Decode(frame) is null)
+                skipped++;
+
+            frames++;
+            Mp3PcmOutput.ValidateLimit(CountTrimmedFrames(start.Metadata, header, frames, skipped), header, options);
+        }
+
+        ValidateCompletion(start, frames, frames > skipped);
+        return CountTrimmedFrames(start.Metadata, header, frames, skipped);
+    }
+
+    private static long CountTrimmedFrames(Mp3Metadata metadata, Mp3FrameHeader header, long frames, long skipped)
+    {
+        long skippedSamples = skipped * header.SamplesPerFrame;
+        long firstSample = Math.Max(skippedSamples, metadata.StartTrim);
+        return Math.Max(0, frames * header.SamplesPerFrame - firstSample - metadata.EndTrim);
+    }
+
+    private static void ValidateCompletion(AudioStart start, long frames, bool decoded)
+    {
+        if (!decoded)
+            throw new MediaException(Error(MediaErrorCode.InvalidData, "No MP3 frame had enough reservoir data to decode.", start.FirstAudio.Offset));
+
+        if (start.Metadata.StartTrim != 0 && frames != start.Metadata.AudioFrames)
+            throw new MediaException(Error(MediaErrorCode.InvalidData, "MP3 audio frame count differs from its gapless tag.", start.MetadataFrame?.Offset));
+    }
+
+    private static void ValidateChannels(Mp3Frame frame, Mp3FrameHeader first)
+    {
+        if (frame.Header.Channels != first.Channels)
+            throw new MediaException(Error(MediaErrorCode.UnsupportedFormat,
+                "The MP3 output channel count changed within the stream.", frame.Offset));
+    }
+
+    private static void ValidateEncodedLength(Stream stream, long? position, MediaLimits limits)
+    {
+        if (position is long start && stream.Length - start > limits.MaxEncodedBytes)
+            throw new MediaException(Error(MediaErrorCode.LimitExceeded, "MP3 encoded byte limit exceeded.", limits.MaxEncodedBytes));
+    }
+
+    private static void ValidateFormat(AudioSampleFormat format)
+    {
+        if (format is not (AudioSampleFormat.PcmS16Interleaved or AudioSampleFormat.Float32Interleaved))
+            throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, $"MP3 decode cannot output {format}."));
+    }
+
+    private static bool HasMp3Hint(MediaSourceHints hints) =>
+        string.Equals(hints.FileExtension?.TrimStart('.'), "mp3", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/mpeg", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/mp3", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(hints.MimeType, "audio/x-mp3", StringComparison.OrdinalIgnoreCase);
+
+    private static async ValueTask CompleteOutputAsync(IAudioOutput output, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await output.CompleteAsync(cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            throw new MediaException(Error(MediaErrorCode.OutputFailed, "MP3 output completion failed."), ex);
+        }
+    }
+
+    private static async ValueTask SignalFailureAsync(IAudioOutput output, MediaError error)
+    {
+        try
+        {
+            await output.FailAsync(error).ConfigureAwait(false);
+        }
+        catch
+        {
+            // Preserve the original decode or output exception.
+        }
+    }
+
+    internal static MediaError Error(MediaErrorCode code, string message, long? offset = null) =>
+        new(code, message, CodecDescriptor.Id, offset);
+
+    private static MediaError WithCodecId(MediaError error) =>
+        error.CodecId is not null ? error : Error(error.Code, error.Message, error.ByteOffset);
+
+    private readonly record struct AudioStart(Mp3Frame FirstAudio, Mp3Frame? MetadataFrame, Mp3Metadata Metadata);
+}

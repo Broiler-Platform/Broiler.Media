@@ -10,11 +10,14 @@ namespace Broiler.Media.Audio.Managed.Tests;
 
 internal static class Program
 {
-    private static async Task<int> Main()
+    private static async Task<int> Main(string[] args)
     {
+        if (args.Length != 0)
+            return await Mp3ReleaseChecks.RunAsync(args).ConfigureAwait(false);
+
         var tests = new List<(string Name, Func<ValueTask> Body)>
         {
-            ("Managed audio provider exposes WAVE without playback claims", ProviderExposesWave),
+            ("Managed audio provider exposes WAVE and MP3 without playback claims", ProviderExposesCodecs),
             ("Catalog selects WAVE by RIFF signature", CatalogSelectsWave),
             ("WAVE info reports PCM metadata and timing", WaveInfoReportsMetadata),
             ("16-bit PCM decodes in bounded chunks from a non-seekable stream", Decode16BitNonSeekable),
@@ -26,6 +29,40 @@ internal static class Program
             ("Truncated WAVE data fails the output", TruncatedDataFails),
             ("Declared WAVE data size is bounded", DeclaredDataLimitFails),
             ("Declared decoded sample count is bounded", DecodedSampleLimitFails),
+            ("MPEG-1 mono long-block reference matches its fixture manifest", Mp3ReferenceTests.FixtureMatchesManifest),
+            ("MP3 PCM comparator detects shift, gain, and length errors", Mp3ReferenceTests.ComparatorDetectsShiftGainAndWrongLength),
+            ("MP3 PCM comparator detects swapped stereo channels", Mp3ReferenceTests.ComparatorDetectsChannelSwap),
+            ("MP3 Layer III headers report version, rate, and frame layout", Mp3FrameReaderTests.ParsesLayerIIIHeaders),
+            ("MP3 frame reader matches the reference frame offsets", Mp3FrameReaderTests.ReadsReferenceFrameOffsets),
+            ("MP3 synchronization handles false sync, VBR, CRC, and short reads", Mp3FrameReaderTests.ReadsVariableBitrateAfterFalseSync),
+            ("MP3 free-format synchronization infers frame lengths with padding", Mp3FrameReaderTests.InfersFreeFormatPaddingAndRejectsFalseSpacing),
+            ("MP3 probing and frame reading handle ID3 metadata", Mp3FrameReaderTests.HandlesId3AndProbeConfidence),
+            ("MP3 frame reader rejects truncation and invalid frame boundaries", Mp3FrameReaderTests.RejectsTruncationAndInvalidBoundaries),
+            ("MP3 frame reader bounds synchronization and tag reads", Mp3FrameReaderTests.BoundsLookaheadAndTagReads),
+            ("MP3 M0 granules match independent spectral and scalefactor references", Mp3MainDataTests.DecodesReferenceGranules),
+            ("MP3 side-information parsing validates CRC, tables, and regions", Mp3MainDataTests.ValidatesSideInformationAndCrc),
+            ("MP3 bit reservoir spans frames and resets on discontinuity", Mp3MainDataTests.DecodesReservoirAcrossFrames),
+            ("MP3 granule bit budgets isolate Huffman and scalefactor data", Mp3MainDataTests.IsolatesGranuleBitBudgets),
+            ("MP3 MPEG-1 scalefactors decode and reuse long groups", Mp3MainDataTests.DecodesMpeg1ScalefactorsAndReuse),
+            ("MP3 MPEG-2 and MPEG-2.5 scalefactor and intensity partitions decode", Mp3MainDataTests.DecodesAllLsfScalefactorPartitions),
+            ("MP3 Huffman tables decode signs, escape values, and count1 quads", Mp3MainDataTests.DecodesHuffmanSelectorsAndEscapes),
+            ("MP3 long-block scaling and alias reduction follow their coefficients", Mp3SynthesisTests.RequantizesAndReducesAliases),
+            ("MP3 isolated spectral line verifies IMDCT, inversion, and overlap", Mp3SynthesisTests.IsolatedLinePreservesWindowAndOverlap),
+            ("MP3 polyphase synthesis verifies silence, impulse, and history reset", Mp3SynthesisTests.PolyphaseImpulseUsesWindowAndClearsHistory),
+            ("MP3 PCM decoder clears synthesis state at input discontinuities", Mp3SynthesisTests.PcmDecoderResetsAtDiscontinuity),
+            ("MP3 long-block mono synthesis matches the untrimmed reference PCM", Mp3ReferenceTests.DecodesFixtureToUntrimmedPcm),
+            ("MP3 reconstruction matches Layer III PCM references across nine rates", Mp3ReconstructionTests.MatchesLayerIIIReferenceVectors),
+            ("MP3 8 kHz mixed blocks use their band split and subblock gains", Mp3ReconstructionTests.MixedEightKilohertzUsesBandSplitAndWindowGain),
+            ("MP3 short-block intensity tracks windows and implicit top-band positions", Mp3ReconstructionTests.IntensityStereoUsesEachShortWindowAndTopBand),
+            ("MP3 rejects damaged frames and resets the reservoir and filters", Mp3ReconstructionTests.RejectsDamageAndClearsDecoderState),
+            ("MP3 catalog selection preserves seekable and forward-only streams", Mp3AudioCodecTests.SelectsAndStreamsFromSeekableAndForwardOnlyInputs),
+            ("MP3 catalog preserves canceled probes and handles large ID3 tags", Mp3AudioCodecTests.PreservesCancelledProbeAndHandlesLargeId3),
+            ("MP3 gapless PCM matches LAME references in both output formats", Mp3AudioCodecTests.MatchesGaplessLameReferencesAndStereoOrder),
+            ("MP3 reads VBRI and ignores gapless trim with a bad tag checksum", Mp3AudioCodecTests.HandlesVbriAndInvalidLameChecksum),
+            ("MP3 checks exact encoded, decoded-byte, and decoded-sample limits", Mp3AudioCodecTests.EnforcesEncodedAndDecodedLimits),
+            ("MP3 output observes backpressure, cancellation, and failures", Mp3AudioCodecTests.ObservesBackpressureCancellationAndFailures),
+            ("MP3 mixed start and stop preserve normal low-subband windows", Mp3SynthesisTests.MixedStartAndStopKeepTwoNormalWindows),
+            ("MP3 detects a complete missing frame declared by a gapless tag", Mp3AudioCodecTests.RejectsCleanBoundaryTruncationWithValidGaplessTag),
             ("Audio.Managed runtime has no Graphics or HTML dependency", RuntimeHasNoGraphicsOrHtmlReference),
         };
 
@@ -53,15 +90,20 @@ internal static class Program
         return failures.Count;
     }
 
-    private static ValueTask ProviderExposesWave()
+    private static ValueTask ProviderExposesCodecs()
     {
         IReadOnlyList<AudioCodec> codecs = ManagedAudioCodecs.CreateCodecs();
-        Assert.Equal(1, codecs.Count);
+        Assert.Equal(2, codecs.Count);
         Assert.True(codecs[0] is WaveAudioCodec);
         Assert.Equal(new MediaCodecId("broiler.audio.wave.managed"), codecs[0].Id);
-        Assert.True((codecs[0].Descriptor.Capabilities & MediaCodecCapabilities.Decode) != 0);
-        Assert.True((codecs[0].Descriptor.Capabilities & MediaCodecCapabilities.Streaming) != 0);
-        Assert.False((codecs[0].Descriptor.Capabilities & MediaCodecCapabilities.DirectPresentation) != 0);
+        Assert.True(codecs[1] is Mp3AudioCodec);
+        Assert.Equal(new MediaCodecId("broiler.audio.mp3.managed"), codecs[1].Id);
+        foreach (AudioCodec codec in codecs)
+        {
+            Assert.True((codec.Descriptor.Capabilities & MediaCodecCapabilities.Decode) != 0);
+            Assert.True((codec.Descriptor.Capabilities & MediaCodecCapabilities.Streaming) != 0);
+            Assert.False((codec.Descriptor.Capabilities & MediaCodecCapabilities.DirectPresentation) != 0);
+        }
         return ValueTask.CompletedTask;
     }
 
@@ -101,9 +143,11 @@ internal static class Program
         byte[] wave = BuildWave(10_000, 2, 16, PcmBytes(16, samples), includeUnknownChunks: true);
         using var input = new MediaInput(new NonSeekableReadStream(wave));
         var output = new RecordingAudioOutput();
-        var codec = new WaveAudioCodec();
+        var catalog = new MediaCodecCatalog(ManagedAudioCodecs.CreateCodecs());
+        MediaCodecMatch? match = await catalog.SelectAsync(MediaKind.Audio, input).ConfigureAwait(false);
+        Assert.True(match?.Codec is WaveAudioCodec);
 
-        await codec.DecodeAsync(input, output, new AudioDecodeOptions(maxFramesPerBuffer: 2)).ConfigureAwait(false);
+        await ((WaveAudioCodec)match!.Codec).DecodeAsync(input, output, new AudioDecodeOptions(maxFramesPerBuffer: 2)).ConfigureAwait(false);
 
         Assert.True(output.Completed);
         Assert.Equal(3, output.Buffers.Count);

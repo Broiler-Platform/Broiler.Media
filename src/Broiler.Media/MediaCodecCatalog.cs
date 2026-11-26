@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -41,8 +40,8 @@ public sealed class MediaCodecCatalog
         cancellationToken.ThrowIfCancellationRequested();
 
         MediaProbeOptions effectiveOptions = options ?? MediaProbeOptions.Default;
-        byte[] prefix =
-            await ReadPrefixAsync(input.Stream, effectiveOptions.Limits.MaxProbeBytes, cancellationToken).ConfigureAwait(false);
+        ReadOnlyMemory<byte> prefix =
+            await input.ReadProbePrefixAsync(effectiveOptions.Limits.MaxProbeBytes, cancellationToken).ConfigureAwait(false);
         var request = new MediaProbeRequest(prefix, input.Hints, effectiveOptions.Limits);
 
         MediaCodecMatch? best = null;
@@ -67,37 +66,4 @@ public sealed class MediaCodecCatalog
 
         return best;
     }
-
-    private static async ValueTask<byte[]> ReadPrefixAsync(Stream stream, int maxBytes, CancellationToken cancellationToken)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxBytes);
-
-        long? originalPosition = stream.CanSeek ? stream.Position : null;
-        byte[] buffer = new byte[maxBytes];
-        int total = 0;
-
-        try
-        {
-            while (total < maxBytes)
-            {
-                int read = await stream.ReadAsync(buffer.AsMemory(total, maxBytes - total), cancellationToken).ConfigureAwait(false);
-                if (read == 0)
-                    break;
-
-                total += read;
-            }
-        }
-        finally
-        {
-            if (originalPosition.HasValue)
-                stream.Position = originalPosition.Value;
-        }
-
-        if (total == buffer.Length)
-            return buffer;
-
-        Array.Resize(ref buffer, total);
-        return buffer;
-    }
 }
-

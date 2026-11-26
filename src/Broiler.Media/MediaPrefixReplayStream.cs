@@ -7,15 +7,18 @@ namespace Broiler.Media;
 
 public sealed class MediaPrefixReplayStream : Stream
 {
-    private readonly byte[] _prefix;
+    private byte[] _prefix;
     private readonly Stream _tail;
     private readonly bool _leaveOpen;
     private int _prefixOffset;
+    private int _prefixLength;
+    private bool _tailEnded;
     private bool _disposed;
 
     public MediaPrefixReplayStream(ReadOnlyMemory<byte> prefix, Stream tail, bool leaveOpen = true)
     {
         _prefix = prefix.ToArray();
+        _prefixLength = _prefix.Length;
         _tail = tail ?? throw new ArgumentNullException(nameof(tail));
         if (!tail.CanRead)
             throw new ArgumentException("The replay tail stream must be readable.", nameof(tail));
@@ -62,7 +65,7 @@ public sealed class MediaPrefixReplayStream : Stream
     {
         ThrowIfDisposed();
 
-        if (_prefixOffset < _prefix.Length)
+        if (_prefixOffset < _prefixLength)
             return _prefix[_prefixOffset++];
 
         return _tail.ReadByte();
@@ -95,9 +98,48 @@ public sealed class MediaPrefixReplayStream : Stream
         base.Dispose(disposing);
     }
 
+    // Retain a partially read probe even when cancellation or the input
+    // interrupts it. Repeated probes reuse the same prefix and tail stream.
+    internal async ValueTask<ReadOnlyMemory<byte>> PeekAsync(int maxBytes, CancellationToken cancellationToken)
+    {
+        ThrowIfDisposed();
+        cancellationToken.ThrowIfCancellationRequested();
+        int remaining = _prefixLength - _prefixOffset;
+        if (remaining < maxBytes && !_tailEnded)
+        {
+            if (_prefixOffset != 0)
+            {
+                _prefix.AsSpan(_prefixOffset, remaining).CopyTo(_prefix);
+                _prefixOffset = 0;
+                _prefixLength = remaining;
+            }
+
+            if (_prefix.Length < maxBytes)
+                Array.Resize(ref _prefix, maxBytes);
+
+            while (_prefixLength < maxBytes)
+            {
+                int count = await _tail.ReadAsync(_prefix.AsMemory(_prefixLength, maxBytes - _prefixLength), cancellationToken)
+                    .ConfigureAwait(false);
+                if (count == 0)
+                {
+                    _tailEnded = true;
+                    break;
+                }
+
+                _prefixLength += count;
+            }
+
+            remaining = _prefixLength;
+        }
+
+        // A codec can keep its probe request. Future reads may compact this buffer.
+        return _prefix.AsSpan(_prefixOffset, Math.Min(remaining, maxBytes)).ToArray();
+    }
+
     private int ReadPrefix(Span<byte> destination)
     {
-        int remaining = _prefix.Length - _prefixOffset;
+        int remaining = _prefixLength - _prefixOffset;
         if (remaining <= 0 || destination.Length == 0)
             return 0;
 

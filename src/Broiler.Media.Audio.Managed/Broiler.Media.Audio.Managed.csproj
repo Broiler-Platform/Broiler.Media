@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Broiler.Media.Audio.Managed.Tests" />
     <ProjectReference Include="..\Broiler.Media.Audio\Broiler.Media.Audio.csproj" />
   </ItemGroup>
 

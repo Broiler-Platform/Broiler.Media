@@ -1,15 +1,18 @@
 using System;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Broiler.Media;
 
 public sealed class MediaInput : IDisposable
 {
+    private Stream _stream;
     private bool _disposed;
 
     public MediaInput(Stream stream, MediaSourceHints? hints = null, bool leaveOpen = true)
     {
-        Stream = stream ?? throw new ArgumentNullException(nameof(stream));
+        _stream = stream ?? throw new ArgumentNullException(nameof(stream));
         if (!stream.CanRead)
             throw new ArgumentException("Media input streams must be readable.", nameof(stream));
 
@@ -17,16 +20,43 @@ public sealed class MediaInput : IDisposable
         LeaveOpen = leaveOpen;
     }
 
-    public Stream Stream { get; }
-
+    public Stream Stream => _stream;
     public MediaSourceHints Hints { get; }
-
     public bool LeaveOpen { get; }
 
     public MediaPrefixReplayStream CreateReplayStream(ReadOnlyMemory<byte> prefix, bool leaveOpen = true)
     {
         ThrowIfDisposed();
         return new MediaPrefixReplayStream(prefix, Stream, leaveOpen);
+    }
+
+    internal async ValueTask<ReadOnlyMemory<byte>> ReadProbePrefixAsync(int maxBytes, CancellationToken cancellationToken)
+    {
+        ThrowIfDisposed();
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxBytes);
+        if (!_stream.CanSeek)
+        {
+            if (_stream is not MediaPrefixReplayStream replay)
+            {
+                replay = new MediaPrefixReplayStream(ReadOnlyMemory<byte>.Empty, _stream, LeaveOpen);
+                _stream = replay;
+            }
+
+            return await replay.PeekAsync(maxBytes, cancellationToken).ConfigureAwait(false);
+        }
+
+        long position = _stream.Position;
+        var buffer = new byte[maxBytes];
+        try
+        {
+            int count = await _stream.ReadAtLeastAsync(buffer, maxBytes, false, cancellationToken)
+                .ConfigureAwait(false);
+            return buffer.AsMemory(0, count);
+        }
+        finally
+        {
+            _stream.Position = position;
+        }
     }
 
     public void Dispose()
@@ -36,9 +66,8 @@ public sealed class MediaInput : IDisposable
 
         _disposed = true;
         if (!LeaveOpen)
-            Stream.Dispose();
+            _stream.Dispose();
     }
 
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(_disposed, this);
 }
-

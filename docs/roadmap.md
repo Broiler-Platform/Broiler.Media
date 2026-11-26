@@ -1,7 +1,7 @@
 # Broiler.Media Roadmap
 
 **Status:** Active preview. The eight runtime assemblies, managed image codecs,
-WAVE PCM decoder, and Windows Media Foundation video session are implemented.
+WAVE PCM and MP3 decoders, and Windows Media Foundation video session are implemented.
 Only current residual work is listed here.
 
 ## Contract and conformance freeze

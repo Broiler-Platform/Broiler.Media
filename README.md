@@ -54,7 +54,7 @@ Media Foundation video playback requires Windows; its public APIs carry platform
 | --- | --- | --- |
 | `Broiler.Media` | `Broiler.Media` | Shared base: `MediaCodec`, the immutable `MediaCodecCatalog`, format probing, `MediaInput`, `MediaLimits`, error reporting, and output lifecycles. |
 | `Broiler.Media.Audio` | `Broiler.Media.Audio` | Audio abstractions: `AudioCodec`, `AudioBuffer`, `AudioStreamInfo`, `IAudioOutput`. |
-| `Broiler.Media.Audio.Managed` | `Broiler.Media.Audio.Managed` | Managed audio decoders (RIFF/WAVE PCM 8/16/24/32-bit & float). |
+| `Broiler.Media.Audio.Managed` | `Broiler.Media.Audio.Managed` | Managed MP3 and RIFF/WAVE PCM decoders. |
 | `Broiler.Media.Video` | `Broiler.Media.Video` | Video abstractions: `VideoCodec`, `IVideoSession`, `IVideoOutput`, session states and events. |
 | `Broiler.Media.Video.Windows` | `Broiler.Media.Video.Windows` | Borrowed-HWND presentation contracts, including `IHwndVideoOutput`. |
 | `Broiler.Media.Video.MediaFoundation` | `Broiler.Media.Video.MediaFoundation` | Windows-only video playback via `IMFMediaEngine`, presenting directly to a borrowed HWND. |
@@ -92,6 +92,7 @@ The abstraction assemblies (`Broiler.Media`, `Broiler.Media.Audio`, `Broiler.Med
 | **Image** | TIFF | ✅ | — | First image of a classic TIFF with 8-bit interleaved RGB or RGBA strips, uncompressed or using LZW or PackBits, with optional horizontal differencing. | `Broiler.Media.Image.Managed` |
 | **Image** | SVG | ✅ | — | Format probing, raster-size inspection, and decoding through a host-supplied SVG rasterizer. | `Broiler.Media.Image.Managed` |
 | **Audio** | RIFF/WAVE PCM | ✅ | — | Streaming decode for 8, 16, 24, 32-bit integer PCM and 32-bit IEEE float. | `Broiler.Media.Audio.Managed` |
+| **Audio** | MP3 | ✅ | — | MPEG-1, MPEG-2, and MPEG-2.5 Layer III from 8 to 48 kHz. Streaming mono or stereo PCM with gapless playback when valid LAME metadata is present. | `Broiler.Media.Audio.Managed` |
 | **Video** | MP4 (H.264 / AAC) | ✅ | — | Windows-only hardware-accelerated playback via `IMFMediaEngine` presenting to a borrowed HWND. | `Broiler.Media.Video.MediaFoundation` |
 
 ---
@@ -148,8 +149,8 @@ using Broiler.Media.Audio.Managed;
 
 var catalog = new MediaCodecCatalog(ManagedAudioCodecs.CreateCodecs());
 
-await using var audioStream = File.OpenRead("sound.wav");
-using var input = new MediaInput(audioStream, new MediaSourceHints(mimeType: "audio/wav"));
+await using var audioStream = File.OpenRead("sound.mp3");
+using var input = new MediaInput(audioStream, new MediaSourceHints(mimeType: "audio/mpeg"));
 
 MediaCodecMatch? match = await catalog.SelectAsync(MediaKind.Audio, input);
 if (match?.Codec is AudioCodec audioCodec)
@@ -159,6 +160,24 @@ if (match?.Codec is AudioCodec audioCodec)
     await audioCodec.DecodeAsync(input, output);
 }
 ```
+
+The MP3 decoder emits interleaved signed 16-bit PCM by default. Pass
+`new AudioDecodeOptions(AudioSampleFormat.Float32Interleaved)` for float32
+output with headroom. Timestamps start at zero after any gapless trim and
+follow the output sample count. `MaxFramesPerBuffer` limits buffer size.
+The codec awaits each write and signals completion or failure through
+`IAudioOutput`. Cancellation propagates to the caller.
+
+A CRC-validated LAME tag supplies the delay and padding to remove. Untrimmed
+streams include their encoded decoder priming and tail. On seekable inputs
+`GetInfoAsync` restores the original stream position after counting audio
+frames. On forward-only inputs it consumes its initial lookahead and duration
+can be unknown. Catalog selection preserves the prefix so it can be followed
+by decoding on the same input. A channel-count change within one stream
+requires the caller to split it into separate inputs.
+
+The [MP3 verification report](docs/mp3-verification.md) describes measured
+accuracy, supported stream layouts, and failure behavior.
 
 ### 3. Video Playback (Windows Media Foundation)
 

@@ -14,5 +14,9 @@
     <ProjectReference Include="..\..\Broiler.Media.Audio.Managed\Broiler.Media.Audio.Managed.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Fixtures/Mp3/mpeg1-mono-long.mp3;Fixtures/Mp3/mpeg1-mono-long.f32le;Fixtures/Mp3/m4-vectors.zip;Fixtures/Mp3/m5-gapless.zip" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
 
