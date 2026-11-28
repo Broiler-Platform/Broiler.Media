@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           5
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Runtime.Versioning;
 
@@ -26,6 +43,8 @@ namespace Broiler.Media.Video.Windows;
 /// makes the ownership split of ADR 0005 a compile-time guarantee rather than a convention.
 /// </para>
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DE6C8
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public interface IHwndVideoOutput : IVideoOutput
 {
@@ -33,6 +52,8 @@ public interface IHwndVideoOutput : IVideoOutput
     /// Raised by the owner after the borrowed window is resized, shown/hidden, or destroyed.
     /// A borrower must treat <see cref="HwndVideoTargetChangeKind.Destroyed"/> as terminal.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8FB56E
+    // Hairs-Human:        PENDING
     event EventHandler<HwndVideoTargetChangedEventArgs>? TargetChanged;
 
     /// <summary>The borrowed native window handle. Never zero for a live target.</summary>
@@ -54,5 +75,7 @@ public interface IHwndVideoOutput : IVideoOutput
     /// Throws <see cref="ObjectDisposedException"/> if the borrowed window has been destroyed
     /// by its owner. Borrowers call this before attaching to or presenting into the handle.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9DDA26
+    // Hairs-Human:        PENDING
     void ThrowIfUsableTargetRequired();
 }

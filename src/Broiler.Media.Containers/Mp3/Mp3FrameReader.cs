@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   19
+// Annotated:        19/19
+// Exempt:           13
+// Human-reviewed:   0/19
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  2/10 max
+// Unverified:       19
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.IO;
 using System.Threading;
@@ -5,9 +22,9 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers.Mp3;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=ISO/IEC-11172-3,ID3v2.4; Fingerprint=TBF
-// Broiler-Falsified-If: a declared metadata or free-format frame size causes an allocation proportional to unvalidated input
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3,ID3v2.4; IP=Low; Security=High; Resources=2; Fingerprint=D2D9D4
+// Hairs-Falsified-If: a declared metadata or free-format frame size causes an allocation proportional to unvalidated input
+// Hairs-Human:        PENDING
 /// <summary>Reads MPEG Layer III frames and skips leading and trailing ID3 tags.</summary>
 /// <remarks>The caller owns the stream. Complete each operation before starting another.</remarks>
 public sealed class Mp3FrameReader
@@ -29,6 +46,8 @@ public sealed class Mp3FrameReader
     private int? _inspectionMetadataBytes;
     internal Mp3Id3Text Id3Text { get; private set; } = new(null, null, null);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E4FB26
+    // Hairs-Human:        PENDING
     public Mp3FrameReader(Stream stream, MediaLimits? limits = null)
     {
         ArgumentNullException.ThrowIfNull(stream);
@@ -39,10 +58,14 @@ public sealed class Mp3FrameReader
         _limits = limits ?? MediaLimits.Default;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B2382E
+    // Hairs-Human:        PENDING
     internal Mp3FrameReader(Stream stream, MediaLimits? limits, int inspectionMetadataBytes) : this(stream, limits) =>
         _inspectionMetadataBytes = inspectionMetadataBytes;
 
     /// <summary>Probes an encoded prefix for Layer III frame headers, optionally using source hints.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B62E54
+    // Hairs-Human:        PENDING
     public static MediaProbeResult Probe(ReadOnlySpan<byte> prefix, MediaSourceHints? hints = null)
     {
         MediaProbeResult result = Mp3FrameProbe.Probe(prefix);
@@ -56,10 +79,16 @@ public sealed class Mp3FrameReader
         return result;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=59677C
+    // Hairs-Human:        PENDING
     private int Available => _end - _start;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F60BE2
+    // Hairs-Human:        PENDING
     private ReadOnlySpan<byte> Buffered => _buffer.AsSpan(_start, Available);
 
     // Offsets are relative to the beginning of this input, including skipped tags.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8B2085
+    // Hairs-Human:        PENDING
     public async ValueTask<Mp3Frame?> ReadFrameAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -101,6 +130,8 @@ public sealed class Mp3FrameReader
         return frame;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1C1E8A
+    // Hairs-Human:        PENDING
     private async ValueTask<Mp3FrameHeader> FindFirstFrameAsync(CancellationToken cancellationToken)
     {
         long searchStart = _offset;
@@ -148,6 +179,8 @@ public sealed class Mp3FrameReader
         throw Invalid("No complete MP3 frame found.", searchStart);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EC01F6
+    // Hairs-Human:        PENDING
     private async ValueTask<int> FindFreeSpacingAsync(Mp3FrameHeader header, CancellationToken cancellationToken)
     {
         int last = Mp3FrameProbe.MaxFreeBaseLength + header.Padding;
@@ -177,9 +210,13 @@ public sealed class Mp3FrameReader
         return 0;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=37B7ED
+    // Hairs-Human:        PENDING
     private bool IsTerminalAt(int offset) =>
         (_eof && Available == offset) || Mp3Id3Tag.StartsTrailingTag(Buffered[offset..]);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5908C7
+    // Hairs-Human:        PENDING
     private async ValueTask SkipId3v2Async(CancellationToken cancellationToken, bool leading = false)
     {
         long tagOffset = _offset;
@@ -227,6 +264,8 @@ public sealed class Mp3FrameReader
         Consume(Mp3Id3Tag.HeaderSize);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2FE9E
+    // Hairs-Human:        PENDING
     private async ValueTask ReadTrailingTagsAsync(CancellationToken cancellationToken)
     {
         while (await FillAsync(3, cancellationToken).ConfigureAwait(false))
@@ -243,6 +282,8 @@ public sealed class Mp3FrameReader
             throw Invalid("Unexpected data after MP3 trailing tags.", _offset);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9E329
+    // Hairs-Human:        PENDING
     private async ValueTask SkipAsync(int length, string description, CancellationToken cancellationToken)
     {
         RequireBudget(length);
@@ -258,6 +299,8 @@ public sealed class Mp3FrameReader
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2A1DD5
+    // Hairs-Human:        PENDING
     private async ValueTask<bool> FillAsync(int count, CancellationToken cancellationToken)
     {
         if (Available >= count || _eof)
@@ -299,6 +342,8 @@ public sealed class Mp3FrameReader
         return Available >= count;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4782EC
+    // Hairs-Human:        PENDING
     private void Consume(int count)
     {
         _start += count;
@@ -307,21 +352,29 @@ public sealed class Mp3FrameReader
             _start = _end = 0;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8BAED0
+    // Hairs-Human:        PENDING
     private void RequireBudget(int count)
     {
         if (count > _limits.MaxEncodedBytes - _offset)
             throw EncodedLimitExceeded();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F8730
+    // Hairs-Human:        PENDING
     private MediaException EncodedLimitExceeded() =>
         new(new MediaError(MediaErrorCode.LimitExceeded, "MP3 encoded byte limit exceeded.", byteOffset: _limits.MaxEncodedBytes));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=270EA9
+    // Hairs-Human:        PENDING
     private static bool HasMp3Hint(MediaSourceHints hints) =>
         string.Equals(hints.FileExtension?.TrimStart('.'), "mp3", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(hints.MimeType, "audio/mpeg", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(hints.MimeType, "audio/mp3", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(hints.MimeType, "audio/x-mp3", StringComparison.OrdinalIgnoreCase);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2774DE
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(string message, long offset) =>
         new(new MediaError(MediaErrorCode.InvalidData, message, byteOffset: offset));
 }

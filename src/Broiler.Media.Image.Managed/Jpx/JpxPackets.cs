@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   11
+// Annotated:        11/11
+// Exempt:           23
+// Human-reviewed:   0/11
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       11
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 
@@ -6,6 +23,8 @@ namespace Broiler.Media.Image.Managed.Jpx;
 /// <summary>
 /// A tag tree: the quad-tree code JPEG 2000 signals per-code-block values with.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=964B40
+// Hairs-Human:        PENDING
 public sealed class JpxTagTree
 {
     private readonly int[] _value;
@@ -15,6 +34,8 @@ public sealed class JpxTagTree
     private readonly int[] _levelOffset;
     private readonly int _levels;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BCBCC0
+    // Hairs-Human:        PENDING
     public JpxTagTree(int width, int height)
     {
         var widths = new List<int>();
@@ -61,6 +82,8 @@ public sealed class JpxTagTree
     /// inclusion is signalled without coding the value in full.
     /// </param>
     /// <param name="value">The resolved or bounded value.</param>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AADE68
+    // Hairs-Human:        PENDING
     public bool TryDecode(JpxBitReader reader, int x, int y, int threshold, out int value)
     {
         value = 0;
@@ -101,8 +124,12 @@ public sealed class JpxTagTree
     }
 
     /// <summary>Whether the leaf's value has been fully resolved.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=75FC3F
+    // Hairs-Human:        PENDING
     public bool IsKnown(int x, int y) => _known[Index(0, x, y)];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CA8BED
+    // Hairs-Human:        PENDING
     private int Index(int level, int x, int y)
     {
         int shift = level;
@@ -116,6 +143,8 @@ public sealed class JpxTagTree
 /// The bit reader packet headers are coded with, including the bit-stuffing rule
 /// that keeps a header from containing a marker.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BC7245
+// Hairs-Human:        PENDING
 public sealed class JpxBitReader(ReadOnlyMemory<byte> data)
 {
     private readonly ReadOnlyMemory<byte> _data = data;
@@ -125,6 +154,8 @@ public sealed class JpxBitReader(ReadOnlyMemory<byte> data)
 
     public int Position => _position;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=346D01
+    // Hairs-Human:        PENDING
     public bool TryReadBit(out int bit)
     {
         bit = 0;
@@ -146,6 +177,8 @@ public sealed class JpxBitReader(ReadOnlyMemory<byte> data)
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=933F48
+    // Hairs-Human:        PENDING
     public bool TryReadBits(int count, out int value)
     {
         value = 0;
@@ -163,6 +196,8 @@ public sealed class JpxBitReader(ReadOnlyMemory<byte> data)
     /// Ends the header, discarding the partial byte and the stuffed byte that
     /// follows a trailing 0xFF.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F9023
+    // Hairs-Human:        PENDING
     public void AlignToByte()
     {
         if (_current == 0xFF && _bits == 0 && _position < _data.Length && _data.Span[_position] == 0x00)
@@ -174,6 +209,8 @@ public sealed class JpxBitReader(ReadOnlyMemory<byte> data)
 }
 
 /// <summary>One code-block's contribution to one layer.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B83CE4
+// Hairs-Human:        PENDING
 public sealed class JpxBlockContribution
 {
     public int Passes { get; set; }
@@ -187,6 +224,8 @@ public sealed class JpxBlockContribution
 /// The state one code-block accumulates across layers: whether it has been
 /// included yet, how many bit-planes are zero, and the data it has gathered.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A540AC
+// Hairs-Human:        PENDING
 public sealed class JpxCodeBlock
 {
     public int X { get; init; }

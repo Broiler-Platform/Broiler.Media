@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           4
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Numerics;
 using System.Threading;
@@ -5,10 +22,14 @@ using System.Threading;
 namespace Broiler.Media.Containers;
 
 // Read the setup grammar through the mode table. Audio payload after the mode is opaque.
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F34FB3
+// Hairs-Human:        PENDING
 internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] modes)
 {
     private int _previousBlock;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DE7B2D
+    // Hairs-Human:        PENDING
     public int Duration(ReadOnlySpan<byte> packet, long offset)
     {
         var bits = new Bits(packet, offset);
@@ -32,6 +53,9 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         return duration;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=7C8B06
+    // Hairs-Falsified-If: malformed or truncated input to Parse(ReadOnlySpan<byte>, int, int, int, long, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static VorbisPacketTiming Parse(ReadOnlySpan<byte> setup, int channels, int shortBlock, int longBlock,
         long offset, CancellationToken cancellationToken)
     {
@@ -69,6 +93,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         return new VorbisPacketTiming(shortBlock, longBlock, modes);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FC0622
+    // Hairs-Human:        PENDING
     private static void SkipCodebook(ref Bits bits, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -120,6 +146,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         bits.Skip(values * valueBits);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F377DA
+    // Hairs-Human:        PENDING
     private static int LookupValues(int entries, int dimensions)
     {
         int low = 1, high = entries;
@@ -137,6 +165,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         return low;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F0D335
+    // Hairs-Human:        PENDING
     private static void SkipFloor(ref Bits bits)
     {
         int type = bits.Read(16);
@@ -172,6 +202,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
             bits.Skip(sizes[partitions[i]] * rangeBits);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=672DFD
+    // Hairs-Human:        PENDING
     private static void SkipResidue(ref Bits bits)
     {
         if (bits.Read(16) > 2)
@@ -190,6 +222,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         bits.Skip(books * 8);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=549BE1
+    // Hairs-Human:        PENDING
     private static void SkipMapping(ref Bits bits, int channels, int floors, int residues)
     {
         bits.Expect(16, 0);
@@ -221,16 +255,24 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E5407
+    // Hairs-Human:        PENDING
     private static int ILog(int value) => 32 - BitOperations.LeadingZeroCount((uint)value);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=362ACE
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(long offset) => ContainerStream.Invalid("Invalid Vorbis mode or setup data.", offset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E5585E
+    // Hairs-Human:        PENDING
     private ref struct Bits(ReadOnlySpan<byte> data, long offset)
     {
         private readonly ReadOnlySpan<byte> _data = data;
         private long _position;
         public readonly long Offset => offset;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=318E4D
+        // Hairs-Human:        PENDING
         public int Read(int count)
         {
             long start = _position;
@@ -241,6 +283,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
             return value;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C92C41
+        // Hairs-Human:        PENDING
         public void Skip(long count)
         {
             if (count > _data.Length * 8L - _position)
@@ -248,6 +292,8 @@ internal sealed class VorbisPacketTiming(int shortBlock, int longBlock, bool[] m
             _position += count;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EC1833
+        // Hairs-Human:        PENDING
         public void Expect(int count, int expected)
         {
             if (Read(count) != expected)

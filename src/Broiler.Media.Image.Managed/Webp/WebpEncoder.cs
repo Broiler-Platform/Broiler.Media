@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   13
+// Annotated:        13/13
+// Exempt:           2
+// Human-reviewed:   0/13
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  3/10 max
+// Unverified:       13
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -5,17 +22,23 @@ using System.IO;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=36B011
+// Hairs-Human:        PENDING
 internal static class WebpEncoder
 {
     private const byte Vp8xAlphaFlag = 0x10;
     private const byte Vp8xAnimationFlag = 0x02;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F42BF
+    // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {
         ArgumentNullException.ThrowIfNull(buffer);
         return WriteRiff([new RiffChunk("VP8L", WebpLossless.Encode(buffer))]);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D00BF
+    // Hairs-Human:        PENDING
     public static byte[] EncodeAnimation(ImageSequence sequence)
     {
         ArgumentNullException.ThrowIfNull(sequence);
@@ -44,6 +67,8 @@ internal static class WebpEncoder
         return WriteRiff(chunks);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A71481
+    // Hairs-Human:        PENDING
     private static byte[] BuildVp8x(int width, int height, byte flags)
     {
         byte[] payload = new byte[10];
@@ -55,6 +80,8 @@ internal static class WebpEncoder
         return payload;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CEEC3D
+    // Hairs-Human:        PENDING
     private static byte[] BuildAnim(int loopCount)
     {
         byte[] payload = new byte[6];
@@ -62,6 +89,8 @@ internal static class WebpEncoder
         return payload;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B8E6F7
+    // Hairs-Human:        PENDING
     private static byte[] BuildAnmf(ImageFrame frame, int width, int height)
     {
         using var output = new MemoryStream();
@@ -78,6 +107,9 @@ internal static class WebpEncoder
         return output.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6ADDCC
+    // Hairs-Falsified-If: malformed or truncated input to WriteRiff(IReadOnlyList<RiffChunk>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static byte[] WriteRiff(IReadOnlyList<RiffChunk> chunks)
     {
         using var body = new MemoryStream();
@@ -99,6 +131,9 @@ internal static class WebpEncoder
         return output.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=41C541
+    // Hairs-Falsified-If: malformed or truncated input to WriteChunk(Stream, string, ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static void WriteChunk(Stream output, string fourCc, ReadOnlySpan<byte> payload)
     {
         WriteAscii(output, fourCc);
@@ -112,12 +147,16 @@ internal static class WebpEncoder
             output.WriteByte(0);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1F4C65
+    // Hairs-Human:        PENDING
     private static void WriteAscii(Stream output, string value)
     {
         foreach (char ch in value)
             output.WriteByte((byte)ch);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3B8136
+    // Hairs-Human:        PENDING
     private static void WriteUInt24(Span<byte> destination, int value)
     {
         if (value < 0 || value > 0xFFFFFF)
@@ -128,12 +167,16 @@ internal static class WebpEncoder
         destination[2] = (byte)(value >> 16);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=757F31
+    // Hairs-Human:        PENDING
     private static int DelayMilliseconds(ImageFrame frame)
     {
         double milliseconds = Math.Round(frame.Duration.TotalMilliseconds, MidpointRounding.AwayFromZero);
         return (int)Math.Clamp(milliseconds, 0, 0xFFFFFF);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B82407
+    // Hairs-Human:        PENDING
     private static bool HasAlpha(ImageSequence sequence)
     {
         foreach (ImageFrame frame in sequence.Frames)
@@ -149,5 +192,7 @@ internal static class WebpEncoder
         return false;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DA6E0
+    // Hairs-Human:        PENDING
     private readonly record struct RiffChunk(string FourCc, byte[] Payload);
 }

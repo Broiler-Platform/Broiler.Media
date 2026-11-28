@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           5
+// Human-reviewed:   0/12
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       12
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.IO;
@@ -7,17 +24,31 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>A top-level box. Null payload length indicates a box extending to EOF on forward-only input.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E44ED3
+// Hairs-Human:        PENDING
 public readonly record struct IsoBmffBox(FourCc Type, long HeaderOffset, long PayloadOffset, long? PayloadLength,
     Guid? UserType);
 
 /// <summary>Reads top-level ISO Base Media File Format boxes from the stream's current position.</summary>
 /// <remarks>The caller owns the stream. Offsets start at zero. Complete each operation before starting another.</remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7CB74E
+// Hairs-Human:        PENDING
 public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=10CC62
+    // Hairs-Human:        PENDING
     private static readonly FourCc Uuid = FourCc.FromBytes("uuid"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DC97E
+    // Hairs-Human:        PENDING
     private static readonly FourCc FileType = FourCc.FromBytes("ftyp"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB0AFA
+    // Hairs-Human:        PENDING
     private static readonly FourCc Free = FourCc.FromBytes("free"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F98365
+    // Hairs-Human:        PENDING
     private static readonly FourCc Skip = FourCc.FromBytes("skip"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=803EE1
+    // Hairs-Human:        PENDING
     private static readonly FourCc Wide = FourCc.FromBytes("wide"u8);
     private readonly ContainerStream _input = new(stream, limits);
     private readonly byte[] _header = new byte[16];
@@ -26,6 +57,8 @@ public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
 
     internal long Offset => _input.Offset;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C0C699
+    // Hairs-Human:        PENDING
     internal ValueTask SkipPayloadAsync(long length, CancellationToken cancellationToken)
     {
         IsoBmffBox box = _current ?? throw new InvalidOperationException("Read an ISO BMFF box header first.");
@@ -36,6 +69,8 @@ public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
 
     /// <summary>Identifies ISO BMFF from a file-type box and reports its major brand.</summary>
     /// <remarks>A bounded prefix may end before the minor version or compatible-brands list.</remarks>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=270BDF
+    // Hairs-Human:        PENDING
     public static bool TryProbeFileType(ReadOnlySpan<byte> prefix, out FourCc majorBrand, out int bytesExamined)
     {
         majorBrand = default;
@@ -78,6 +113,8 @@ public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
     }
 
     /// <summary>Skips unread box data and reads the next header. Returns null at EOF.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7A1FF0
+    // Hairs-Human:        PENDING
     public async ValueTask<IsoBmffBox?> ReadBoxAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -137,6 +174,8 @@ public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
     }
 
     /// <summary>Reads up to the buffer size and returns zero at the current box's payload boundary.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EDF117
+    // Hairs-Human:        PENDING
     public async ValueTask<int> ReadPayloadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
         IsoBmffBox box = _current ?? throw new InvalidOperationException("Read an ISO BMFF box header first.");
@@ -148,5 +187,7 @@ public sealed class IsoBmffReader(Stream stream, MediaLimits? limits = null)
         return length;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BF1E03
+    // Hairs-Human:        PENDING
     private long Remaining(IsoBmffBox box) => box.PayloadLength!.Value - (_input.Offset - box.PayloadOffset);
 }

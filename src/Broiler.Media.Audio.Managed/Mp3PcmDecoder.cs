@@ -1,11 +1,27 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   6
+// Annotated:        6/6
+// Exempt:           5
+// Human-reviewed:   0/6
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       6
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=ISO/IEC-11172-3,ISO/IEC-13818-3; Fingerprint=TBF
-// Broiler-Falsified-If: frame boundaries insert samples, discard overlap, or mix synthesis history between channels
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3,ISO/IEC-13818-3; IP=Low; Security=Medium; Resources=2; Fingerprint=6D6D32
+// Hairs-Human:        PENDING
 internal sealed class Mp3PcmDecoder
 {
     private readonly Mp3MainDataDecoder _mainData = new();
@@ -15,6 +31,8 @@ internal sealed class Mp3PcmDecoder
     private long? _nextOffset;
     private Mp3FrameHeader _previousHeader;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F21347
+    // Hairs-Human:        PENDING
     public void Reset()
     {
         _mainData.Reset();
@@ -24,6 +42,9 @@ internal sealed class Mp3PcmDecoder
     }
 
     // Returns one untrimmed interleaved PCM frame, or null while the reservoir is priming.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6A8DCB
+    // Hairs-Falsified-If: malformed or truncated input to Decode(Mp3Frame) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public float[]? Decode(Mp3Frame frame)
     {
         Mp3FrameHeader header = frame.Header;
@@ -73,6 +94,8 @@ internal sealed class Mp3PcmDecoder
         return pcm;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EB8378
+    // Hairs-Human:        PENDING
     private void SynthesizeChannel(Mp3FrameHeader header, Mp3SpectralGranule granule,
         Span<double> spectrum, Span<float> output, int channel)
     {
@@ -86,12 +109,16 @@ internal sealed class Mp3PcmDecoder
         _polyphase[channel].Synthesize(spectrum, output, header.Channels);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C1965
+    // Hairs-Human:        PENDING
     private void ResetChannel(int channel)
     {
         _hybrid[channel].Reset();
         _polyphase[channel].Reset();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C65BD9
+    // Hairs-Human:        PENDING
     private static void ValidateJointStereoBlocks(Mp3SpectralFrame spectral, long offset)
     {
         for (int index = 0; index < spectral.GranuleCount; index++)

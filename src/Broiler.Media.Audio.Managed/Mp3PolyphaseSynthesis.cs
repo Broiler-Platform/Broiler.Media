@@ -1,8 +1,27 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           6
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Audio.Managed;
 
 // ISO/IEC 11172-3 Annex A.2 synthesis uses one 64-value row per time slot.
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EA7466
+// Hairs-Human:        PENDING
 internal sealed class Mp3PolyphaseSynthesis
 {
     private const int Bands = Mp3HybridSynthesis.SubbandCount;
@@ -10,18 +29,27 @@ internal sealed class Mp3PolyphaseSynthesis
     private const int WindowLength = 512;
     private const int HistoryLength = 1024;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=897FCD
+    // Hairs-Human:        PENDING
     private static readonly double[] Matrix = CreateMatrix();
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BE3539
+    // Hairs-Human:        PENDING
     private static readonly double[] Window = CreateWindow();
 
     private readonly double[] _history = new double[HistoryLength];
     private int _head;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A23EDE
+    // Hairs-Human:        PENDING
     public void Reset()
     {
         Array.Clear(_history);
         _head = 0;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=416808
+    // Hairs-Falsified-If: malformed or truncated input to Synthesize(ReadOnlySpan<double>, Span<float>, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public void Synthesize(ReadOnlySpan<double> subbandSamples, Span<float> pcm, int stride = 1)
     {
         Span<double> slot = stackalloc double[Bands];
@@ -34,6 +62,8 @@ internal sealed class Mp3PolyphaseSynthesis
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FC1204
+    // Hairs-Human:        PENDING
     private void SynthesizeSlot(ReadOnlySpan<double> slot, Span<float> pcm, int stride)
     {
         _head = (_head - MatrixRows) & (HistoryLength - 1);
@@ -63,6 +93,8 @@ internal sealed class Mp3PolyphaseSynthesis
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BD4C3C
+    // Hairs-Human:        PENDING
     private static double[] CreateMatrix()
     {
         var matrix = new double[MatrixRows * Bands];
@@ -76,6 +108,8 @@ internal sealed class Mp3PolyphaseSynthesis
         return matrix;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=06D9BC
+    // Hairs-Human:        PENDING
     private static double[] CreateWindow()
     {
         // ISO/IEC 11172-3 Table B.3, first half in units of 1/65536.

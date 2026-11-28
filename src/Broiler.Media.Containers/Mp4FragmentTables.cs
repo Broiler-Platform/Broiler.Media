@@ -1,13 +1,40 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           0
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System.Collections.Generic;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CF0BBA
+// Hairs-Human:        PENDING
 internal sealed record Mp4Initialization(List<Mp4Track> Tracks, Dictionary<uint, Mp4FragmentDefaults>? FragmentDefaults);
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3833A0
+// Hairs-Human:        PENDING
 internal readonly record struct Mp4FragmentDefaults(uint Description, uint Duration, uint Size, uint Flags);
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4A513D
+// Hairs-Human:        PENDING
 internal readonly record struct Mp4FragmentSample(uint TrackId, Mp4Sample Sample);
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=20883C
+// Hairs-Human:        PENDING
 internal sealed partial class Mp4SampleTables
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30D8AA
+    // Hairs-Human:        PENDING
     private Dictionary<uint, Mp4FragmentDefaults> ReadFragmentDefaults(Mp4Box extends, HashSet<uint> tracks)
     {
         var defaults = new Dictionary<uint, Mp4FragmentDefaults>();
@@ -28,6 +55,8 @@ internal sealed partial class Mp4SampleTables
         return defaults;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EAF16C
+    // Hairs-Human:        PENDING
     public List<Mp4FragmentSample> ReadFragment(Mp4Box fragment, long headerOffset,
         Dictionary<uint, Mp4FragmentDefaults> defaults, Dictionary<uint, long> shifts, Dictionary<uint, long> nextDecodeTimes)
     {
@@ -111,6 +140,8 @@ internal sealed partial class Mp4SampleTables
         return output;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1E1EB4
+    // Hairs-Human:        PENDING
     private void ReadFragmentRun(Mp4Box run, uint trackId, Mp4FragmentDefaults defaults, long shift, long dataBase,
         ref long position, ref long dts, List<Mp4FragmentSample> output)
     {
@@ -153,6 +184,8 @@ internal sealed partial class Mp4SampleTables
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0FAAD0
+    // Hairs-Human:        PENDING
     private static uint ReadField(Mp4Box box, ref int offset)
     {
         uint value = U32(box, offset);
@@ -160,6 +193,8 @@ internal sealed partial class Mp4SampleTables
         return value;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C5520F
+    // Hairs-Human:        PENDING
     private static int Flags(Mp4Box box, int allowed)
     {
         int flags = (int)(U32(box, 0) & 0xffffff);
@@ -168,6 +203,8 @@ internal sealed partial class Mp4SampleTables
         return flags;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A219BA
+    // Hairs-Human:        PENDING
     private static long ReadUnsignedOffset(Mp4Box box, int offset)
     {
         ulong value = U64(box, offset);

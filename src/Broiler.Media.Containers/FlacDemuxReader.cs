@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           12
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,6 +23,8 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DCD9B
+// Hairs-Human:        PENDING
 internal sealed class FlacFrameTimeline(FlacStreamInfo streamInfo, bool allowNonzeroStart)
 {
     private bool? _variable;
@@ -13,6 +32,8 @@ internal sealed class FlacFrameTimeline(FlacStreamInfo streamInfo, bool allowNon
     private bool _shortBlock;
     public long NextSample { get; private set; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EAA2DF
+    // Hairs-Human:        PENDING
     public long Accept(FlacFrameLayout frame, long offset)
     {
         bool first = _variable is null;
@@ -34,6 +55,8 @@ internal sealed class FlacFrameTimeline(FlacStreamInfo streamInfo, bool allowNon
         return start;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6A0B8A
+    // Hairs-Human:        PENDING
     public void ValidateEnd(long offset)
     {
         if (streamInfo.TotalSamples != 0 && NextSample != streamInfo.TotalSamples)
@@ -41,6 +64,8 @@ internal sealed class FlacFrameTimeline(FlacStreamInfo streamInfo, bool allowNon
     }
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A4D9D6
+// Hairs-Human:        PENDING
 internal sealed class FlacDemuxReader : IDemuxReader
 {
     private readonly ContainerStream _input;
@@ -50,6 +75,8 @@ internal sealed class FlacDemuxReader : IDemuxReader
     private int _start, _count;
     private bool _eof;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F7C8F1
+    // Hairs-Human:        PENDING
     private FlacDemuxReader(ContainerStream input, FlacStreamMetadata metadata, byte[] configuration, DemuxLimits limits)
     {
         _input = input;
@@ -66,6 +93,8 @@ internal sealed class FlacDemuxReader : IDemuxReader
     public FlacStreamMetadata Metadata { get; }
     public IReadOnlyList<DemuxTrack> Tracks { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=99DD5C
+    // Hairs-Human:        PENDING
     public static async ValueTask<FlacDemuxReader> OpenAsync(Stream stream, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -75,6 +104,8 @@ internal sealed class FlacDemuxReader : IDemuxReader
         return new FlacDemuxReader(reader.Input, result.Metadata, result.Configuration, limits);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=258077
+    // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -109,6 +140,8 @@ internal sealed class FlacDemuxReader : IDemuxReader
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1D1653
+    // Hairs-Human:        PENDING
     private async ValueTask FillAsync(int target, CancellationToken cancellationToken)
     {
         if (_count >= target || _eof)

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           9
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -37,18 +54,26 @@ public enum TrackDecoderStatus
 }
 
 /// <summary>Decoder selection outcome for a single demuxed track.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28717B
+// Hairs-Human:        PENDING
 public sealed record TrackDecoderSelection(DemuxTrack Track, TrackDecoderStatus Status,
     MediaCodec? Decoder, string? Diagnostic = null);
 
 /// <summary>Capability report separating container recognition, demuxing, seeking, and per-track decoders.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A522FB
+// Hairs-Human:        PENDING
 public sealed record ContainerCapabilityReport(MediaContainerFormat ContainerFormat,
     ContainerRecognitionStatus ContainerStatus, bool CanSeek,
     IReadOnlyList<TrackDecoderSelection> Tracks, string? Diagnostic = null);
 
 /// <summary>Opens demux readers and evaluates container and decoder capabilities.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E94A4D
+// Hairs-Human:        PENDING
 public static class MediaDemuxer
 {
     /// <summary>Probes <paramref name="input"/> and opens a matching demux reader.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C840CD
+    // Hairs-Human:        PENDING
     public static async ValueTask<IDemuxReader> OpenAsync(MediaInput input, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -59,6 +84,8 @@ public static class MediaDemuxer
     }
 
     /// <summary>Opens a demux reader for a known <paramref name="format"/> starting at the stream's current position.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=36874D
+    // Hairs-Human:        PENDING
     public static async ValueTask<IDemuxReader> OpenAsync(Stream stream, MediaContainerFormat format,
         MediaLimits? mediaLimits = null, DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -82,6 +109,8 @@ public static class MediaDemuxer
     }
 
     /// <summary>Matches a single demuxed track against decoders registered in <paramref name="catalog"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BE75D0
+    // Hairs-Human:        PENDING
     public static TrackDecoderSelection SelectDecoder(MediaCodecCatalog? catalog, DemuxTrack track)
     {
         ArgumentNullException.ThrowIfNull(track);
@@ -103,6 +132,9 @@ public static class MediaDemuxer
     }
 
     /// <summary>Evaluates container recognition, demuxing, seeking, and per-track decoder availability for an already-open reader.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=9234B6
+    // Hairs-Falsified-If: malformed or truncated input to InspectCapabilities(MediaContainerFormat, IDemuxReader, MediaCodecCatalog?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static ContainerCapabilityReport InspectCapabilities(MediaContainerFormat format, IDemuxReader reader,
         MediaCodecCatalog? catalog = null)
     {
@@ -120,6 +152,8 @@ public static class MediaDemuxer
     /// Inspects container recognition, demux support, and per-track decoder availability.
     /// Seekable streams are restored to their starting position.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A5CBF0
+    // Hairs-Human:        PENDING
     public static async ValueTask<ContainerCapabilityReport> InspectCapabilitiesAsync(MediaInput input,
         MediaCodecCatalog? catalog = null, MediaLimits? mediaLimits = null, DemuxLimits? demuxLimits = null,
         CancellationToken cancellationToken = default)

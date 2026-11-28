@@ -1,15 +1,37 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           3
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  3/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Native.Windows;
 using Broiler.Native.Windows.MediaFoundation;
 using System;
 
 namespace Broiler.Media.Video.MediaFoundation;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FD1E2C
+// Hairs-Human:        PENDING
 internal sealed class MediaFoundationPlatformScope : IDisposable
 {
     private readonly bool _shouldUninitializeCom;
     private bool _mediaFoundationStarted;
     private bool _disposed;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6A7DC7
+    // Hairs-Falsified-If: COM or MFStartup initialization fails without balancing CoUninitialize on exception
+    // Hairs-Human:        PENDING
     public MediaFoundationPlatformScope()
     {
         int comResult = ComNative.CoInitializeEx(IntPtr.Zero, ComNative.COINIT_MULTITHREADED);
@@ -33,6 +55,9 @@ internal sealed class MediaFoundationPlatformScope : IDisposable
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CA2CA5
+    // Hairs-Falsified-If: MFShutdown or CoUninitialize is skipped or invoked twice on repeated Dispose calls
+    // Hairs-Human:        PENDING
     public void Dispose()
     {
         if (_disposed)
@@ -48,17 +73,25 @@ internal sealed class MediaFoundationPlatformScope : IDisposable
     }
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3FF7EA
+// Hairs-Human:        PENDING
 internal static class MediaFoundationFaults
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1F6F0A
+    // Hairs-Human:        PENDING
     public static MediaException CreateException(int hresult, string message, string nativeFacility = "MediaFoundation") =>
         new(new MediaError(Map(hresult), FormatNativeFailureMessage(message, hresult, nativeFacility)));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B4DD86
+    // Hairs-Human:        PENDING
     public static void ThrowIfFailed(int hresult, string message, string nativeFacility = "MediaFoundation")
     {
         if (hresult < 0)
             throw CreateException(hresult, message, nativeFacility);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B373D
+    // Hairs-Human:        PENDING
     private static MediaErrorCode Map(int hresult) => hresult switch
     {
         ComNative.E_ACCESSDENIED => MediaErrorCode.NativeFailure,
@@ -70,6 +103,8 @@ internal static class MediaFoundationFaults
         _ => MediaErrorCode.NativeFailure,
     };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5198B7
+    // Hairs-Human:        PENDING
     private static string FormatNativeFailureMessage(string message, int hresult, string nativeFacility)
     {
         string formattedCode = "0x" + unchecked((uint)hresult).ToString("X8");
@@ -81,6 +116,8 @@ internal static class MediaFoundationFaults
         return message + " Native error: " + suffix + ".";
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30577B
+    // Hairs-Human:        PENDING
     private static string? GetNativeErrorName(int hresult) => hresult switch
     {
         ComNative.E_ACCESSDENIED => "E_ACCESSDENIED",

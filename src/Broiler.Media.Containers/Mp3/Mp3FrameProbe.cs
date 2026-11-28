@@ -1,16 +1,35 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   6
+// Annotated:        6/6
+// Exempt:           2
+// Human-reviewed:   0/6
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  2/10 max
+// Unverified:       6
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Containers.Mp3;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C309B
+// Hairs-Human:        PENDING
 internal static class Mp3FrameProbe
 {
     // Covers free-format Layer III frames up through 640 kbit/s at the MPEG-1 rates.
     public const int MaxFreeBaseLength = 4096;
     public const int MaxLookahead = 2 * (MaxFreeBaseLength + 1) + Mp3FrameHeader.Size;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=ISO/IEC-11172-3; Fingerprint=TBF
-    // Broiler-Falsified-If: an ID3 tag without an audio header identifies the source as MP3
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3; IP=Low; Security=High; Resources=0; Fingerprint=4B9F43
+    // Hairs-Falsified-If: an ID3 tag without an audio header identifies the source as MP3
+    // Hairs-Human:        PENDING
     public static MediaProbeResult Probe(ReadOnlySpan<byte> prefix)
     {
         int start = 0;
@@ -82,9 +101,13 @@ internal static class Mp3FrameProbe
         return best;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=72EF74
+    // Hairs-Human:        PENDING
     public static bool TryGetCompatibleHeader(ReadOnlySpan<byte> bytes, Mp3FrameHeader first, out Mp3FrameHeader next) =>
         Mp3FrameHeader.TryParse(bytes, out next) && first.IsCompatibleWith(next);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=992FC0
+    // Hairs-Human:        PENDING
     public static bool TryGetFreeSpacing(Mp3FrameHeader first, ReadOnlySpan<byte> bytes, int distance, out int third)
     {
         third = 0;
@@ -100,9 +123,13 @@ internal static class Mp3FrameProbe
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F3E640
+    // Hairs-Human:        PENDING
     public static bool IsFreeFrameAt(ReadOnlySpan<byte> bytes, Mp3FrameHeader first, int baseLength) =>
         TryGetCompatibleHeader(bytes, first, out Mp3FrameHeader next) && baseLength + next.Padding >= next.MainDataOffset;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9EEF35
+    // Hairs-Human:        PENDING
     private static MediaProbeResult Match(MediaProbeConfidence confidence, int bytes) =>
         MediaProbeResult.Match(MediaKind.Audio, confidence, "MP3", "audio/mpeg", bytes);
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           7
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image.Managed.Jpeg;
@@ -7,6 +24,8 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// (Annex C). Exposes the decode lookup structures (min/max code and value
 /// pointers per length, Annex F) and the encode lookup (code and size per symbol).
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B35680
+// Hairs-Human:        PENDING
 internal sealed class JpegHuffmanTable
 {
     // Decode structures, indexed by code length 1..16.
@@ -23,6 +42,9 @@ internal sealed class JpegHuffmanTable
 
     /// <param name="bits">16 entries; <c>bits[i]</c> is the count of codes of length <c>i+1</c>.</param>
     /// <param name="values">The symbols, ordered by increasing code length.</param>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=701B0F
+    // Hairs-Falsified-If: malformed or truncated input to Build(ReadOnlySpan<byte>, ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static JpegHuffmanTable Build(ReadOnlySpan<byte> bits, ReadOnlySpan<byte> values)
     {
         if (bits.Length != 16)
@@ -84,15 +106,21 @@ internal sealed class JpegHuffmanTable
     }
 
     /// <summary>Code length in bits for <paramref name="symbol"/> (0 if the symbol is not in the table).</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF8D13
+    // Hairs-Human:        PENDING
     public int SizeOf(int symbol) => _encodeSize[symbol];
 
     /// <summary>Canonical code for <paramref name="symbol"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=88A1CF
+    // Hairs-Human:        PENDING
     public int CodeOf(int symbol) => _encodeCode[symbol];
 
     /// <summary>
     /// Decodes one symbol by reading bits from <paramref name="reader"/>. Returns
     /// the symbol, or -1 if the stream ended / hit a marker before a code completed.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=871264
+    // Hairs-Human:        PENDING
     public int Decode(JpegBitReader reader)
     {
         int code = 0;

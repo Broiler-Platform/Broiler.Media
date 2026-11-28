@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   2
+// Annotated:        2/2
+// Exempt:           3
+// Human-reviewed:   0/2
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  4/10 max
+// Unverified:       2
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 
@@ -9,27 +26,16 @@ namespace Broiler.Media.Image.Managed.Bmp;
 /// alpha channel is preserved, so a BMP written here round-trips losslessly
 /// through <see cref="BmpDecoder"/>.
 /// </summary>
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=TBF
-// Broiler-Falsified-If: an ImageBuffer whose Stride exceeds Width times 4 is encoded from the wrong byte offsets, so each row after the first starts inside the previous row
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=063040
+// Hairs-Human:        PENDING
 internal static class BmpEncoder
 {
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a value other than 14 makes the info header and pixel offset written by Encode disagree with where the decoder reads them
-    // Broiler-Human:        PENDING
     private const int FileHeaderSize = 14;
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a value other than 40 makes the header-size field written by Encode fail the decoder check for a BITMAPINFOHEADER
-    // Broiler-Human:        PENDING
     private const int InfoHeaderSize = 40;
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: the pixel-data offset written at bytes 10 to 13 differs from the offset the first encoded pixel row is written at
-    // Broiler-Human:        PENDING
     private const int PixelOffset = FileHeaderSize + InfoHeaderSize;
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=TBF
-    // Broiler-Falsified-If: an ImageBuffer whose Stride exceeds Width times 4 is encoded from the wrong byte offsets, so each row after the first starts inside the previous row
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=B58637
+    // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {
         ArgumentNullException.ThrowIfNull(buffer);

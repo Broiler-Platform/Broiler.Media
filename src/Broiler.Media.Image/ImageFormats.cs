@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           0
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image;
@@ -5,9 +22,13 @@ namespace Broiler.Media.Image;
 /// <summary>
 /// Image signatures, MIME media types, and file extensions.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=307397
+// Hairs-Human:        PENDING
 public static class ImageFormats
 {
     /// <summary>The media type for a recognized image file extension, or null.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D96678
+    // Hairs-Human:        PENDING
     public static string? ContentTypeForExtension(string? extension)
     {
         if (string.IsNullOrEmpty(extension))
@@ -35,6 +56,8 @@ public static class ImageFormats
     /// <summary>
     /// The media type implied by the file header, including a bounded XML root check for SVG.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=79E0F5
+    // Hairs-Human:        PENDING
     public static string? ContentTypeForSignature(ReadOnlySpan<byte> data)
     {
         if (StartsWith(data, [0x89, (byte)'P', (byte)'N', (byte)'G', 0x0D, 0x0A, 0x1A, 0x0A]))
@@ -65,6 +88,8 @@ public static class ImageFormats
     }
 
     /// <summary>The standard file extension for <paramref name="contentType"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=62D49B
+    // Hairs-Human:        PENDING
     public static string ExtensionForContentType(string? contentType) =>
         contentType?.ToLowerInvariant() switch
         {
@@ -83,6 +108,8 @@ public static class ImageFormats
             _ => "png",
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8BD7BE
+    // Hairs-Human:        PENDING
     private static bool StartsWith(ReadOnlySpan<byte> data, ReadOnlySpan<byte> prefix) =>
         data.Length >= prefix.Length && data[..prefix.Length].SequenceEqual(prefix);
 }

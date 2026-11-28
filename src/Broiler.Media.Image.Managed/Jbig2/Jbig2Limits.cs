@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   1
+// Annotated:        1/1
+// Exempt:           4
+// Human-reviewed:   0/1
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  0/10 max
+// Unverified:       1
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Media.Image.Managed.Jbig2;
 
 /// <summary>
@@ -12,32 +29,20 @@ namespace Broiler.Media.Image.Managed.Jbig2;
 /// numbers below are chosen to be far above any real scanned page and far below
 /// anything that costs the process its memory.
 /// </remarks>
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=TBF
-// Broiler-Falsified-If: a limit here admits more than its consumer can index, as when MaxSymbols needs more identifier bits than MaxSymbolCodeLength allows
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=56B1F2
+// Hairs-Falsified-If: a limit here admits more than its consumer can index, as when MaxSymbols needs more identifier bits than MaxSymbolCodeLength allows
+// Hairs-Human:        PENDING
 public static class Jbig2Limits
 {
     /// <summary>Symbols one dictionary may define, and one region may refer to.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a symbol dictionary whose new symbols together with its inputs exceed 100,000 is decoded instead of refused
-    // Broiler-Human:        PENDING
     public const int MaxSymbols = 100_000;
 
     /// <summary>Bits in a symbol identifier, which bounds the ID decoder's contexts.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: the value is below the 17 bits CodeLength gives for MaxSymbols, so the identifier decoder's constructor throws for a symbol count MaxSymbols admits
-    // Broiler-Human:        PENDING
     public const int MaxSymbolCodeLength = 17;
 
     /// <summary>Rows or columns in one symbol.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a symbol or a refined text-region instance wider or taller than 8192 pixels is decoded instead of refused
-    // Broiler-Human:        PENDING
     public const int MaxSymbolExtent = 8192;
 
     /// <summary>Symbol instances one text region may place.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a text region declaring more than 1,000,000 symbol instances is decoded instead of refused
-    // Broiler-Human:        PENDING
     public const int MaxInstances = 1_000_000;
 }

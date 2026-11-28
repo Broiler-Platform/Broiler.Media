@@ -1,9 +1,30 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           6
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=418527
+// Hairs-Human:        PENDING
 public sealed class MediaProbeResult
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=13A1D3
+    // Hairs-Human:        PENDING
     private MediaProbeResult(MediaKind kind, MediaProbeConfidence confidence, string? formatName,
         string? mimeType, long? bytesConsumed, string? diagnostic)
     {
@@ -33,11 +54,17 @@ public sealed class MediaProbeResult
 
     public string? Diagnostic { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6AA838
+    // Hairs-Human:        PENDING
     public bool IsMatch => Confidence != MediaProbeConfidence.None;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5FC717
+    // Hairs-Human:        PENDING
     public static MediaProbeResult NoMatch(MediaKind kind, string? diagnostic = null) =>
         new(kind, MediaProbeConfidence.None, null, null, null, diagnostic);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=29E1A1
+    // Hairs-Human:        PENDING
     public static MediaProbeResult Match(MediaKind kind, MediaProbeConfidence confidence, string formatName, 
         string? mimeType = null, long? bytesConsumed = null, string? diagnostic = null)
     {

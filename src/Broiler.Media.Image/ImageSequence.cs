@@ -1,11 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   7
+// Annotated:        7/7
+// Exempt:           4
+// Human-reviewed:   0/7
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       7
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Broiler.Media.Image;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EE3725
+// Hairs-Human:        PENDING
 public sealed class ImageSequence
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C27A92
+    // Hairs-Human:        PENDING
     public ImageSequence(IEnumerable<ImageFrame> frames, int width, int height, int loopCount)
     {
         ArgumentNullException.ThrowIfNull(frames);
@@ -31,8 +52,12 @@ public sealed class ImageSequence
 
     public int LoopCount { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9D5D70
+    // Hairs-Human:        PENDING
     public bool IsAnimated => Frames.Count > 1;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6FACAE
+    // Hairs-Human:        PENDING
     public ImageBuffer FirstFrame => Frames[0].Pixels;
 
     /// <summary>
@@ -47,6 +72,8 @@ public sealed class ImageSequence
     /// the last frame, which is where a still render taken long after the end lands.
     /// A time at or before the start selects the first frame.
     /// </remarks>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ED9C51
+    // Hairs-Human:        PENDING
     public int FrameIndexAt(TimeSpan presentationTime)
     {
         if (Frames.Count == 1 || presentationTime <= TimeSpan.Zero)
@@ -78,8 +105,12 @@ public sealed class ImageSequence
     /// <summary>
     /// The frame this sequence's own timeline is showing at <paramref name="presentationTime"/>.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5535C
+    // Hairs-Human:        PENDING
     public ImageFrame FrameAt(TimeSpan presentationTime) => Frames[FrameIndexAt(presentationTime)];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4941C4
+    // Hairs-Human:        PENDING
     public static ImageSequence Static(ImageBuffer pixels)
     {
         ArgumentNullException.ThrowIfNull(pixels);

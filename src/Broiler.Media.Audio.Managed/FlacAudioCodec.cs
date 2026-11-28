@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           6
+// Human-reviewed:   0/20
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       20
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.IO;
@@ -8,14 +25,20 @@ using Broiler.Media.Containers;
 namespace Broiler.Media.Audio.Managed;
 
 /// <summary>Streams native FLAC audio as interleaved PCM with frame CRC validation.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=431605
+// Hairs-Human:        PENDING
 public sealed class FlacAudioCodec : AudioCodec
 {
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(new MediaCodecId("broiler.audio.flac.managed"),
         "Broiler managed native FLAC", MediaKind.Audio, MediaCodecCapabilities.Decode | MediaCodecCapabilities.Streaming,
         [new MediaFormatDescriptor("FLAC", ["audio/flac", "audio/x-flac"], [".flac"], ["flac"])]);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DD89FF
+    // Hairs-Human:        PENDING
     public FlacAudioCodec() : base(CodecDescriptor) { }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CD4B1A
+    // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -24,6 +47,8 @@ public sealed class FlacAudioCodec : AudioCodec
             : MediaProbeResult.NoMatch(MediaKind.Audio));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DBB3F4
+    // Hairs-Human:        PENDING
     public override MediaTrackSupportResult ProbeTrack(MediaKind kind, string codecId,
         ReadOnlyMemory<byte> codecConfiguration = default)
     {
@@ -45,6 +70,8 @@ public sealed class FlacAudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=9B905B
+    // Hairs-Human:        PENDING
     public override IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
         AudioDecodeOptions? options = null)
     {
@@ -66,6 +93,8 @@ public sealed class FlacAudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=63F013
+    // Hairs-Human:        PENDING
     public override async ValueTask<AudioStreamInfo> GetInfoAsync(MediaInput input, AudioDecodeOptions? options = null,
         CancellationToken cancellationToken = default)
     {
@@ -94,6 +123,8 @@ public sealed class FlacAudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=929BE6
+    // Hairs-Human:        PENDING
     public override async ValueTask DecodeAsync(MediaInput input, IAudioOutput output, AudioDecodeOptions? options = null,
         CancellationToken cancellationToken = default)
     {
@@ -131,6 +162,8 @@ public sealed class FlacAudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A3575D
+    // Hairs-Human:        PENDING
     private static byte[] OutputBytes(long[][] samples, FlacStreamInfo info, AudioSampleFormat format, int offset, int count)
     {
         int size = AudioBuffer.BytesPerSample(format);
@@ -153,12 +186,16 @@ public sealed class FlacAudioCodec : AudioCodec
         return bytes;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DCC491
+    // Hairs-Human:        PENDING
     private static void ValidateFormat(AudioDecodeOptions options)
     {
         if (options.OutputSampleFormat is not (AudioSampleFormat.PcmS16Interleaved or AudioSampleFormat.Float32Interleaved))
             throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, "FLAC output requires signed 16-bit or float32 PCM."));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D792F4
+    // Hairs-Human:        PENDING
     private static void ValidateLimit(long frames, int channels, AudioDecodeOptions options)
     {
         if (frames > options.Limits.MaxDecodedSamples / channels ||
@@ -166,6 +203,8 @@ public sealed class FlacAudioCodec : AudioCodec
             throw new MediaException(Error(MediaErrorCode.LimitExceeded, "FLAC decoded audio exceeds the configured limit."));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=628F45
+    // Hairs-Human:        PENDING
     private static TimeSpan TimeAt(long sample, int rate)
     {
         Int128 ticks = (Int128)sample * TimeSpan.TicksPerSecond / rate;
@@ -174,16 +213,24 @@ public sealed class FlacAudioCodec : AudioCodec
         return TimeSpan.FromTicks((long)ticks);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9255C9
+    // Hairs-Human:        PENDING
     private static MediaError Error(MediaErrorCode code, string message) => new(code, message, CodecDescriptor.Id);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1ECB36
+    // Hairs-Human:        PENDING
     private static MediaError WithCodec(MediaError error) => error.CodecId is not null ? error :
         new MediaError(error.Code, error.Message, CodecDescriptor.Id, error.ByteOffset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB55B4
+    // Hairs-Human:        PENDING
     private static async ValueTask SignalFailureAsync(IAudioOutput output, MediaError error)
     {
         try { await output.FailAsync(error).ConfigureAwait(false); }
         catch { }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=35CAB1
+    // Hairs-Human:        PENDING
     private sealed class FlacPacketDecoder : IAudioPacketDecoder
     {
         private readonly FlacStreamInfo _info;
@@ -191,6 +238,8 @@ public sealed class FlacAudioCodec : AudioCodec
         private long _decodedSamples;
         private bool _disposed;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=9EBC1B
+        // Hairs-Human:        PENDING
         public FlacPacketDecoder(FlacStreamInfo info, AudioDecodeOptions options)
         {
             _info = info;
@@ -202,6 +251,8 @@ public sealed class FlacAudioCodec : AudioCodec
 
         public AudioStreamInfo StreamInfo { get; }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F55549
+        // Hairs-Human:        PENDING
         public ValueTask DecodePacketAsync(ReadOnlyMemory<byte> payload, TimeSpan? timestamp, IAudioOutput output,
             CancellationToken cancellationToken = default)
         {
@@ -227,6 +278,9 @@ public sealed class FlacAudioCodec : AudioCodec
             }
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=D876C2
+        // Hairs-Falsified-If: malformed or truncated input to DecodeFrameAsync(ReadOnlyMemory<byte>, long, IAudioOutput, CancellationToken, int?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+        // Hairs-Human:        PENDING
         internal async ValueTask DecodeFrameAsync(ReadOnlyMemory<byte> payload, long startSample, IAudioOutput output,
             CancellationToken cancellationToken, int? knownFrames = null)
         {
@@ -259,6 +313,8 @@ public sealed class FlacAudioCodec : AudioCodec
             }
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8FE777
+        // Hairs-Human:        PENDING
         public async ValueTask CompleteAsync(IAudioOutput output, CancellationToken cancellationToken = default)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
@@ -273,6 +329,8 @@ public sealed class FlacAudioCodec : AudioCodec
             }
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A8E0A
+        // Hairs-Human:        PENDING
         public void Dispose() => _disposed = true;
     }
 }

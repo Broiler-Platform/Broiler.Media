@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           15
+// Human-reviewed:   0/20
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         5/5
+// Resource impact:  6/10 max
+// Unverified:       20
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 
@@ -15,12 +32,18 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// scan has been parsed. Baseline is treated as a single full-spectrum scan.
 /// </para>
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E32569
+// Hairs-Human:        PENDING
 internal static class JpegDecoder
 {
     /// <summary>True if <paramref name="data"/> begins with the JPEG SOI + marker prefix.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F3FD08
+    // Hairs-Human:        PENDING
     public static bool IsJpeg(ReadOnlySpan<byte> data) =>
         data.Length >= 3 && data[0] == 0xFF && data[1] == JpegTables.MarkerSoi && data[2] == 0xFF;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=06575C
+    // Hairs-Human:        PENDING
     private sealed class Component
     {
         public int Id;
@@ -42,6 +65,9 @@ internal static class JpegDecoder
         public int Pred; // DC predictor (transient, per scan)
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=2978BF
+    // Hairs-Falsified-If: malformed or truncated input to Decode(ReadOnlySpan<byte>, JpegColorTransform, MediaLimits?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data,
         JpegColorTransform transform = JpegColorTransform.YCbCr, MediaLimits? limits = null)
     {
@@ -163,6 +189,8 @@ internal static class JpegDecoder
 
     // ---- Geometry -------------------------------------------------------
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=16CED4
+    // Hairs-Human:        PENDING
     private static void SetupComponents(Component[] components, int width, int height, MediaLimits limits)
     {
         // Dimensions first, and separately from the pixel count: the product is
@@ -226,10 +254,14 @@ internal static class JpegDecoder
     }
 
     /// <summary>A limit refusal, in the shape the rest of Media reports one.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F3A613
+    // Hairs-Human:        PENDING
     private static MediaException Exceeded(string message) => new(new MediaError(MediaErrorCode.LimitExceeded, message));
 
     // ---- Scan decoding (baseline + progressive) -------------------------
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=84B1E6
+    // Hairs-Human:        PENDING
     private static void DecodeScan(byte[] bytes, int scanStart, Component[] all, Component[] scan,
         JpegHuffmanTable[] dc, JpegHuffmanTable[] ac, int width, int height, int restartInterval, int ss, int se, int ah, int al)
     {
@@ -452,6 +484,9 @@ internal static class JpegDecoder
     /// produced.
     /// </para>
     /// </remarks>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=F68B99
+    // Hairs-Falsified-If: malformed or truncated input to Reconstruct(Component[], int[][]) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static void Reconstruct(Component[] components, int[][] quant)
     {
         foreach (Component c in components)
@@ -488,6 +523,8 @@ internal static class JpegDecoder
     /// wide component is far more work than one of a narrow chroma plane, and the split should
     /// follow the work rather than the row count.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92ADAE
+    // Hairs-Human:        PENDING
     private static int BlockRowsPerBand(int blocksPerLine) => Math.Max(1, MinimumPixelsPerBand / Math.Max(1, blocksPerLine * 64));
 
     /// <summary>
@@ -496,6 +533,8 @@ internal static class JpegDecoder
     /// </summary>
     private const int MinimumPixelsPerBand = 32 * 1024;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FFB4E5
+    // Hairs-Human:        PENDING
     private static void StoreBlock(Component c, double[] block, int x0, int y0)
     {
         for (int y = 0; y < 8; y++)
@@ -509,6 +548,8 @@ internal static class JpegDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E03502
+    // Hairs-Human:        PENDING
     private static ImageBuffer AssembleRgba(Component[] components, int width, int height, JpegColorTransform transform)
     {
         int hMax = 0, vMax = 0;
@@ -592,6 +633,8 @@ internal static class JpegDecoder
         return new ImageBuffer(width, height, rgba);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E9011
+    // Hairs-Human:        PENDING
     private static int Sample(Component c, int px, int py, int hMax, int vMax)
     {
         int sx = px * c.H / hMax;
@@ -601,6 +644,9 @@ internal static class JpegDecoder
 
     // ---- Header parsing -------------------------------------------------
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B9F2FB
+    // Hairs-Falsified-If: malformed or truncated input to ReadQuantTables(ReadOnlySpan<byte>, int[][]) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static void ReadQuantTables(ReadOnlySpan<byte> seg, int[][] quant)
     {
         int i = 0;
@@ -631,6 +677,8 @@ internal static class JpegDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=122D48
+    // Hairs-Human:        PENDING
     private static void ReadHuffmanTables(ReadOnlySpan<byte> seg, JpegHuffmanTable[] dc, JpegHuffmanTable[] ac)
     {
         int i = 0;
@@ -658,6 +706,9 @@ internal static class JpegDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1F7DFF
+    // Hairs-Falsified-If: malformed or truncated input to ReadFrameHeader(ReadOnlySpan<byte>, out int, out int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static Component[] ReadFrameHeader(ReadOnlySpan<byte> seg, out int width, out int height)
     {
         int precision = seg[0];
@@ -691,6 +742,9 @@ internal static class JpegDecoder
         return components;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B5ACBE
+    // Hairs-Falsified-If: malformed or truncated input to ReadScanHeader(ReadOnlySpan<byte>, Component[], bool, out int, out int, out int, out int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static Component[] ReadScanHeader(ReadOnlySpan<byte> seg, Component[] components, bool progressive,
         out int ss, out int se, out int ah, out int al)
     {
@@ -722,6 +776,8 @@ internal static class JpegDecoder
         return scan;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=47BC36
+    // Hairs-Human:        PENDING
     private static Component FindComponent(Component[] components, int id)
     {
         foreach (Component c in components)
@@ -732,6 +788,8 @@ internal static class JpegDecoder
     }
 
     /// <summary>Finds the next real marker (skipping entropy data, stuffed bytes and RSTn).</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BDC4AE
+    // Hairs-Human:        PENDING
     private static int FindNextMarker(byte[] bytes, int start)
     {
         int i = start;
@@ -762,6 +820,8 @@ internal static class JpegDecoder
     /// by declared segment lengths, never enters entropy-coded data, and never
     /// allocates in proportion to the input.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2A8668
+    // Hairs-Human:        PENDING
     public static bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {
         info = null;
@@ -825,6 +885,8 @@ internal static class JpegDecoder
     /// <summary>
     /// Reads a JPEG's marker segments far enough to describe its frame, including Adobe APP14.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=15E03E
+    // Hairs-Human:        PENDING
     public static bool TryReadFrameHeader(ReadOnlySpan<byte> data, out JpegFrameInfo frame, out string? error)
     {
         frame = default;

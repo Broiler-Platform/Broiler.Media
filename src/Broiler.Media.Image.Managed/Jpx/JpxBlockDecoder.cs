@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           11
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using Broiler.Media.Image.Managed.Entropy;
 
@@ -16,6 +33,8 @@ public enum JpxSubband
 /// EBCOT tier-1: decodes one code-block's coefficients from its MQ-coded
 /// bit-planes.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=210E23
+// Hairs-Human:        PENDING
 public static class JpxBlockDecoder
 {
     private const int RunLengthContext = 17;
@@ -29,6 +48,9 @@ public static class JpxBlockDecoder
     /// <summary>
     /// Decodes a code-block into signed coefficient magnitudes.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=6C0886
+    // Hairs-Falsified-If: malformed or truncated input to Decode(ReadOnlyMemory<byte>, int, int, int, int, int, JpxSubband) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static int[]? Decode(
         ReadOnlyMemory<byte> data,
         int width,
@@ -95,6 +117,8 @@ public static class JpxBlockDecoder
         return result;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE91E2
+    // Hairs-Human:        PENDING
     private static void InitialiseContexts(MqContexts contexts)
     {
         for (int i = 0; i < ContextCount; i++)
@@ -108,12 +132,16 @@ public static class JpxBlockDecoder
         contexts.State(UniformContext) = 46;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F485E5
+    // Hairs-Human:        PENDING
     private static void ClearVisited(byte[] flags)
     {
         for (int i = 0; i < flags.Length; i++)
             flags[i] &= unchecked((byte)~VisitedThisPass);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=21B82E
+    // Hairs-Human:        PENDING
     private static void SignificancePropagation(
         MqDecoder decoder,
         MqContexts contexts,
@@ -149,6 +177,8 @@ public static class JpxBlockDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=83CA20
+    // Hairs-Human:        PENDING
     private static void MagnitudeRefinement(
         MqDecoder decoder,
         MqContexts contexts,
@@ -185,6 +215,8 @@ public static class JpxBlockDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E8517D
+    // Hairs-Human:        PENDING
     private static void Cleanup(
         MqDecoder decoder,
         MqContexts contexts,
@@ -246,6 +278,8 @@ public static class JpxBlockDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F89D26
+    // Hairs-Human:        PENDING
     private static bool ColumnIsClean(byte[] flags, int width, int height, int x, int y0)
     {
         for (int dy = 0; dy < 4; dy++)
@@ -263,6 +297,8 @@ public static class JpxBlockDecoder
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2F6780
+    // Hairs-Human:        PENDING
     private static int SignificanceContext(int h, int v, int d, JpxSubband subband)
     {
         if (subband == JpxSubband.Hl)
@@ -291,6 +327,8 @@ public static class JpxBlockDecoder
         return d >= 2 ? 2 : d == 1 ? 1 : 0;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E54095
+    // Hairs-Human:        PENDING
     private static int DecodeSign(
         MqDecoder decoder,
         MqContexts contexts,
@@ -331,6 +369,8 @@ public static class JpxBlockDecoder
         return decoder.Decode(contexts, context) ^ prediction;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=90298A
+    // Hairs-Human:        PENDING
     private static int SignContribution(byte[] flags, byte[] signs, int width, int height, int x, int y)
     {
         if (x < 0 || x >= width || y < 0 || y >= height)
@@ -343,6 +383,8 @@ public static class JpxBlockDecoder
         return signs[index] != 0 ? -1 : 1;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=74FAF8
+    // Hairs-Human:        PENDING
     private static (int H, int V, int D) Neighbours(byte[] flags, int width, int height, int x, int y)
     {
         int h = Sig(flags, width, height, x - 1, y) + Sig(flags, width, height, x + 1, y);
@@ -353,9 +395,13 @@ public static class JpxBlockDecoder
         return (h, v, d);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=08591B
+    // Hairs-Human:        PENDING
     private static int Sig(byte[] flags, int width, int height, int x, int y) =>
         x >= 0 && x < width && y >= 0 && y < height && (flags[(y * width) + x] & Significant) != 0 ? 1 : 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1D0269
+    // Hairs-Human:        PENDING
     private static System.Collections.Generic.IEnumerable<int> Stripes(int width, int height)
     {
         for (int y0 = 0; y0 < height; y0 += 4)

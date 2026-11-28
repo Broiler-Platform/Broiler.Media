@@ -1,12 +1,33 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           0
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=453EC4
+// Hairs-Human:        PENDING
 internal static class Mp3ScalefactorBands
 {
     // Long-block widths from the MPEG Layer III scalefactor-band boundaries.
     // The MPEG-2.5 extension reuses the 16 kHz layout at 11.025 and 12 kHz.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=80877B
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> GetLongWidths(Mp3FrameHeader header) => header.SampleRate switch
     {
         44_100 => [4, 4, 4, 4, 4, 4, 6, 6, 8, 8, 10, 12, 16, 20, 24, 28, 34, 42, 50, 54, 76, 158],
@@ -18,6 +39,8 @@ internal static class Mp3ScalefactorBands
     };
 
     // Short-block widths count lines in a single window.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CADFB4
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> GetShortWidths(Mp3FrameHeader header) => header.SampleRate switch
     {
         44_100 => [4, 4, 4, 4, 6, 8, 10, 12, 14, 18, 22, 30, 56],
@@ -29,6 +52,8 @@ internal static class Mp3ScalefactorBands
         _ => [4, 4, 4, 6, 8, 10, 12, 14, 18, 24, 30, 40, 18],
     };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8AC26E
+    // Hairs-Human:        PENDING
     public static int Sum(ReadOnlySpan<byte> widths, int bands)
     {
         int lines = 0;

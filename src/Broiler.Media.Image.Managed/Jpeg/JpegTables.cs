@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   16
+// Annotated:        16/16
+// Exempt:           11
+// Human-reviewed:   0/16
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       16
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image.Managed.Jpeg;
@@ -8,6 +25,8 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// quality scaling, the standard Huffman table specifications, and the magnitude
 /// helpers used by the entropy coder.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1D2AEE
+// Hairs-Human:        PENDING
 internal static class JpegTables
 {
     // Marker bytes (the byte following 0xFF).
@@ -24,6 +43,8 @@ internal static class JpegTables
     public const byte MarkerRst7 = 0xD7;
 
     /// <summary>Zig-zag scan order: maps a scan position 0..63 to a natural (row-major) index.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=78FDE4
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> ZigZag =>
     [
          0,  1,  8, 16,  9,  2,  3, 10,
@@ -37,6 +58,8 @@ internal static class JpegTables
     ];
 
     /// <summary>Standard luminance quantization base table (Annex K.1), natural order.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C03AC0
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> LuminanceQuant =>
     [
         16, 11, 10, 16, 24, 40, 51, 61,
@@ -50,6 +73,8 @@ internal static class JpegTables
     ];
 
     /// <summary>Standard chrominance quantization base table (Annex K.2), natural order.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A92388
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> ChrominanceQuant =>
     [
         17, 18, 24, 47, 99, 99, 99, 99,
@@ -65,14 +90,26 @@ internal static class JpegTables
     // Standard Huffman tables (Annex K.3). Each "bits" array has 16 entries:
     // bits[i] is the number of codes of length (i+1).
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F4E509
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> DcLuminanceBits => [0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0];
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8E6703
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> DcLuminanceValues => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=44F458
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> DcChrominanceBits => [0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0];
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2FBBAE
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> DcChrominanceValues => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=10BCA1
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> AcLuminanceBits => [0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 0x7D];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C46CB6
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> AcLuminanceValues =>
     [
         0x01, 0x02, 0x03, 0x00, 0x04, 0x11, 0x05, 0x12,
@@ -98,8 +135,12 @@ internal static class JpegTables
         0xF9, 0xFA,
     ];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F61366
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> AcChrominanceBits => [0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 0x77];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8AABA7
+    // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> AcChrominanceValues =>
     [
         0x00, 0x01, 0x02, 0x03, 0x11, 0x04, 0x05, 0x21,
@@ -126,6 +167,9 @@ internal static class JpegTables
     ];
 
     /// <summary>Builds a quantization table scaled for <paramref name="quality"/> (1..100), natural order.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EB1B10
+    // Hairs-Falsified-If: malformed or truncated input to BuildQuantTable(ReadOnlySpan<byte>, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static int[] BuildQuantTable(ReadOnlySpan<byte> baseTable, int quality)
     {
         quality = Math.Clamp(quality, 1, 100);
@@ -138,6 +182,8 @@ internal static class JpegTables
     }
 
     /// <summary>Number of bits needed to represent <c>abs(value)</c> (the JPEG "magnitude category").</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E7A02F
+    // Hairs-Human:        PENDING
     public static int Magnitude(int value)
     {
         int a = Math.Abs(value);
@@ -151,6 +197,8 @@ internal static class JpegTables
     }
 
     /// <summary>Encodes a signed coefficient into its <paramref name="size"/>-bit JPEG representation.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=65F3F8
+    // Hairs-Human:        PENDING
     public static int ToBitPattern(int value, int size)
     {
         int code = value < 0 ? value + (1 << size) - 1 : value;
@@ -158,6 +206,8 @@ internal static class JpegTables
     }
 
     /// <summary>Sign-extends a received <paramref name="size"/>-bit value back into a signed coefficient.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DEF6B
+    // Hairs-Human:        PENDING
     public static int Extend(int value, int size)
     {
         if (size == 0)

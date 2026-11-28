@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           6
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image;
@@ -28,8 +45,12 @@ namespace Broiler.Media.Image;
 /// the dimensions and pixel format of their default raster output.
 /// </para>
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=385B72
+// Hairs-Human:        PENDING
 public sealed class ImageInfo
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92E885
+    // Hairs-Human:        PENDING
     public ImageInfo(int width, int height, int components, int bitDepth, string formatName, string mediaType)
     {
         if (width <= 0)
@@ -85,8 +106,12 @@ public sealed class ImageInfo
     /// Pixels the image would decode to, as a 64-bit count so a hostile header
     /// declaring 65535x65535 is compared rather than overflowed.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C3F7A1
+    // Hairs-Human:        PENDING
     public long PixelCount => (long)Width * Height;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=539901
+    // Hairs-Human:        PENDING
     public override string ToString() =>
         $"{Width}x{Height} {FormatName}, {Components} component{(Components == 1 ? string.Empty : "s")} at {BitDepth}-bit";
 }

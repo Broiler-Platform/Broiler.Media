@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   17
+// Annotated:        17/17
+// Exempt:           7
+// Human-reviewed:   0/17
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       17
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Concurrent;
 using System.Threading;
@@ -8,6 +25,8 @@ namespace Broiler.Media.Video.MediaFoundation;
 
 // The native engine and its COM/MF scope never leave this thread. Native event
 // subscribers must only enqueue work: shutdown may wait for a callback to return.
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B87430
+// Hairs-Human:        PENDING
 internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
 {
     private readonly BlockingCollection<Action> _commands = new();
@@ -18,6 +37,8 @@ internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
     private IMediaFoundationMediaEngine? _engine;
     private bool _disposing;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=504450
+    // Hairs-Human:        PENDING
     internal MediaFoundationEngineThread(Func<IDisposable> createPlatform, Func<IMediaFoundationMediaEngine> createEngine)
     {
         _thread = new Thread(() => Run(createPlatform, createEngine))
@@ -35,18 +56,40 @@ internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=107020
+    // Hairs-Human:        PENDING
     public event EventHandler<MediaFoundationMediaEngineEvent>? EventReceived;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=772051
+    // Hairs-Human:        PENDING
     public TimeSpan Position => Invoke(engine => engine.Position);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A01B8E
+    // Hairs-Human:        PENDING
     public void SetSource(string sourceUri) => Invoke(engine => engine.SetSource(sourceUri));
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=85FEC3
+    // Hairs-Human:        PENDING
     public void Load() => Invoke(engine => engine.Load());
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5DD4D9
+    // Hairs-Human:        PENDING
     public void Play() => Invoke(engine => engine.Play());
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=405141
+    // Hairs-Human:        PENDING
     public void Pause() => Invoke(engine => engine.Pause());
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=080E5C
+    // Hairs-Human:        PENDING
     public void Seek(TimeSpan position) => Invoke(engine => engine.Seek(position));
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=703308
+    // Hairs-Human:        PENDING
     public VideoStreamInfo GetStreamInfo() => Invoke(engine => engine.GetStreamInfo());
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6A3580
+    // Hairs-Human:        PENDING
     public void OnTargetChanged(IHwndVideoOutput target) => Invoke(engine => engine.OnTargetChanged(target));
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=12E4A4
+    // Hairs-Human:        PENDING
     public void Shutdown() => Invoke(engine => engine.Shutdown());
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C6565E
+    // Hairs-Human:        PENDING
     public void Dispose()
     {
         lock (_gate)
@@ -60,8 +103,12 @@ internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
         _stopped.Task.GetAwaiter().GetResult();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=148C12
+    // Hairs-Human:        PENDING
     private void Invoke(Action<IMediaFoundationMediaEngine> action) => Invoke(engine => { action(engine); return true; });
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7A4C42
+    // Hairs-Human:        PENDING
     private T Invoke<T>(Func<IMediaFoundationMediaEngine, T> action)
     {
         var result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -77,6 +124,8 @@ internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
         return result.Task.GetAwaiter().GetResult();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=562B80
+    // Hairs-Human:        PENDING
     private void Run(Func<IDisposable> createPlatform, Func<IMediaFoundationMediaEngine> createEngine)
     {
         try
@@ -105,5 +154,7 @@ internal sealed class MediaFoundationEngineThread : IMediaFoundationMediaEngine
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9E3133
+    // Hairs-Human:        PENDING
     private void ForwardEvent(object? sender, MediaFoundationMediaEngineEvent e) => EventReceived?.Invoke(this, e);
 }

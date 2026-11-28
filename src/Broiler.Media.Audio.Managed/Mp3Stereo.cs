@@ -1,12 +1,34 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           1
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AFD067
+// Hairs-Human:        PENDING
 internal static class Mp3Stereo
 {
     private const double InverseSqrt2 = 0.7071067811865475244;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E7593D
+    // Hairs-Falsified-If: malformed or truncated input to Reconstruct(Mp3FrameHeader, Mp3SpectralGranule, Span<double>, Span<double>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static void Reconstruct(Mp3FrameHeader header, Mp3SpectralGranule rightGranule,
         Span<double> left, Span<double> right)
     {
@@ -75,9 +97,13 @@ internal static class Mp3Stereo
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=518090
+    // Hairs-Human:        PENDING
     private static byte TopPosition(byte previous, ReadOnlySpan<double> previousRight, bool mpeg1) =>
         previousRight.IndexOfAnyExcept(0d) < 0 ? previous : (byte)(mpeg1 ? 3 : 0);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8D0A58
+    // Hairs-Human:        PENDING
     private static void ReconstructBand(Span<double> left, Span<double> right, byte position,
         bool mpeg1, double intensityStep, bool midSide, ref bool rightHasHigherValues)
     {
@@ -118,6 +144,8 @@ internal static class Mp3Stereo
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C6C5EB
+    // Hairs-Human:        PENDING
     private static void ApplyMidSide(Span<double> left, Span<double> right)
     {
         for (int i = 0; i < left.Length; i++)

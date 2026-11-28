@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           12
+// Human-reviewed:   0/12
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  2/10 max
+// Unverified:       12
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using Broiler.Media.Containers.Mp3;
@@ -12,6 +29,8 @@ internal enum Mp3BlockType
     Stop,
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=31A713
+// Hairs-Human:        PENDING
 internal readonly record struct Mp3GranuleInfo(
     int Part23Length, int BigValues, int GlobalGain, int ScalefactorCompress,
     Mp3BlockType BlockType, bool MixedBlock, int Table0, int Table1, int Table2,
@@ -19,10 +38,16 @@ internal readonly record struct Mp3GranuleInfo(
     int SubblockGain2, bool Preflag, bool ScalefactorScale, bool Count1TableB)
 {
     public const int SpectralLines = 576;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=530D51
+    // Hairs-Human:        PENDING
     public bool IsMixedShort => BlockType == Mp3BlockType.Short && MixedBlock;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=644E40
+    // Hairs-Human:        PENDING
     public int GetTable(int line) => line < Region1Start ? Table0 : line < Region2Start ? Table1 : Table2;
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C28EDC
+// Hairs-Human:        PENDING
 internal sealed class Mp3SideInformation
 {
     private readonly Mp3GranuleInfo[] _granules;
@@ -40,13 +65,19 @@ internal sealed class Mp3SideInformation
 
     public int MainDataBegin { get; }
     public int MainDataBits { get; }
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7C8053
+    // Hairs-Human:        PENDING
     public int GranuleCount => _granules.Length / _channels;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=06BC2C
+    // Hairs-Human:        PENDING
     public int GetScfsi(int channel) => (_scfsi >> (4 * (_channels - 1 - channel))) & 15;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=26B04C
+    // Hairs-Human:        PENDING
     public Mp3GranuleInfo GetGranule(int granule, int channel) => _granules[granule * _channels + channel];
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=ISO/IEC-11172-3,ISO/IEC-13818-3; Fingerprint=TBF
-    // Broiler-Falsified-If: a bad protection word, reserved Huffman selector or impossible spectral pair count yields usable side information
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3,ISO/IEC-13818-3; IP=Low; Security=High; Resources=1; Fingerprint=60B95E
+    // Hairs-Falsified-If: a bad protection word, reserved Huffman selector or impossible spectral pair count yields usable side information
+    // Hairs-Human:        PENDING
     public static Mp3SideInformation Parse(Mp3Frame frame)
     {
         Mp3FrameHeader header = frame.Header;
@@ -72,6 +103,8 @@ internal sealed class Mp3SideInformation
         return new(mainDataBegin, channels, scfsi, granules, mainDataBits);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5E04D5
+    // Hairs-Human:        PENDING
     private static Mp3GranuleInfo ReadGranule(ref Mp3BitReader bits, Mp3FrameHeader header, long offset)
     {
         int length = bits.Read(12);
@@ -131,6 +164,8 @@ internal sealed class Mp3SideInformation
             region1Start, region2Start, subGain0, subGain1, subGain2, preflag, scale, count1TableB);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=989B55
+    // Hairs-Human:        PENDING
     private static void ValidateCrc(Mp3Frame frame)
     {
         ReadOnlySpan<byte> bytes = frame.Bytes.Span;
@@ -141,6 +176,8 @@ internal sealed class Mp3SideInformation
             throw Invalid("MP3 frame CRC mismatch.", frame.Offset);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E92D5F
+    // Hairs-Human:        PENDING
     private static ushort UpdateCrc(ushort crc, ReadOnlySpan<byte> bytes)
     {
         foreach (byte value in bytes)
@@ -153,6 +190,8 @@ internal sealed class Mp3SideInformation
         return crc;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2774DE
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(string message, long offset) =>
         new(new MediaError(MediaErrorCode.InvalidData, message, byteOffset: offset));
 }

@@ -1,9 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   25
+// Annotated:        25/25
+// Exempt:           35
+// Human-reviewed:   0/25
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         3/3
+// Resource impact:  6/10 max
+// Unverified:       25
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 
 namespace Broiler.Media.Image.Managed.Jpx;
 
 /// <summary>What a decode produced, or why it did not.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=256DEE
+// Hairs-Human:        PENDING
 public sealed class JpxDecodeResult
 {
     private JpxDecodeResult(byte[]? samples, int width, int height, int components, string? refusal)
@@ -27,11 +46,17 @@ public sealed class JpxDecodeResult
     /// <summary>Null on success; otherwise a phrase naming the construct refused.</summary>
     public string? Refusal { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF565C
+    // Hairs-Human:        PENDING
     public static JpxDecodeResult Decoded(byte[] samples, int width, int height, int components) =>
         new(samples, width, height, components, null);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=86E1B9
+    // Hairs-Human:        PENDING
     public static JpxDecodeResult Refused(string refusal) => new(null, 0, 0, 0, refusal);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82AE56
+    // Hairs-Human:        PENDING
     public ImageBuffer? ToImageBuffer() =>
         Samples is not null ? new ImageBuffer(Width, Height, Samples) : null;
 }
@@ -39,6 +64,8 @@ public sealed class JpxDecodeResult
 /// <summary>
 /// Decodes a JPEG 2000 Part 1 codestream into 8-bit RGBA samples.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A4918D
+// Hairs-Human:        PENDING
 public static class JpxImageDecoder
 {
     private const int MarkerSoc = 0xFF4F;
@@ -55,6 +82,8 @@ public static class JpxImageDecoder
     private const int MarkerSod = 0xFF93;
     private const int MarkerEoc = 0xFFD9;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=401D29
+    // Hairs-Human:        PENDING
     public static JpxDecodeResult Decode(ReadOnlySpan<byte> data, long maxSamples = 64 * 1024 * 1024)
     {
         int start = -1;
@@ -149,6 +178,9 @@ public static class JpxImageDecoder
         return Reconstruct(image, data[tileDataStart..tileDataEnd], maxSamples);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D1F26F
+    // Hairs-Falsified-If: malformed or truncated input to ReadSiz(ReadOnlySpan<byte>, Image) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static string? ReadSiz(ReadOnlySpan<byte> body, Image image)
     {
         if (body.Length < 36)
@@ -191,6 +223,8 @@ public static class JpxImageDecoder
         return null;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B1F625
+    // Hairs-Human:        PENDING
     private static string? ReadCod(ReadOnlySpan<byte> body, Image image)
     {
         if (body.Length < 10)
@@ -222,6 +256,8 @@ public static class JpxImageDecoder
         return null;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6FBDAD
+    // Hairs-Human:        PENDING
     private static void ReadQcd(ReadOnlySpan<byte> body, Image image)
     {
         if (body.Length < 1)
@@ -256,6 +292,9 @@ public static class JpxImageDecoder
         image.Mantissas = [.. mantissas];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=42BB47
+    // Hairs-Falsified-If: malformed or truncated input to Reconstruct(Image, ReadOnlySpan<byte>, long) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static JpxDecodeResult Reconstruct(Image image, ReadOnlySpan<byte> tileData, long maxSamples)
     {
         int width = image.Width;
@@ -345,6 +384,8 @@ public static class JpxImageDecoder
         return JpxDecodeResult.Decoded(samples, width, height, colour ? 3 : 1);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=38AFF6
+    // Hairs-Human:        PENDING
     private static byte Sample(float[] plane, int index, int depth)
     {
         int shift = 1 << (depth - 1);
@@ -353,6 +394,9 @@ public static class JpxImageDecoder
         return value <= 0 ? (byte)0 : value >= 255 ? (byte)255 : (byte)(value + 0.5f);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=FA1FF0
+    // Hairs-Falsified-If: malformed or truncated input to Concatenate(ReadOnlySpan<byte>, List<JpxBlockContribution>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static byte[] Concatenate(ReadOnlySpan<byte> tileData, List<JpxBlockContribution> contributions)
     {
         int total = 0;
@@ -373,12 +417,16 @@ public static class JpxImageDecoder
         return data;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F36939
+    // Hairs-Human:        PENDING
     private static int Exponent(Image image, int level, int band)
     {
         int index = level == 0 ? 0 : (3 * (level - 1)) + band + 1;
         return image.Exponents.Length > index ? image.Exponents[index] : 8;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8E3469
+    // Hairs-Human:        PENDING
     private static void Place(
         float[] coefficients,
         int width,
@@ -413,8 +461,12 @@ public static class JpxImageDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=187BCA
+    // Hairs-Human:        PENDING
     private static int CeilShift(int value, int shift) => (value + (1 << shift) - 1) >> shift;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7EFA37
+    // Hairs-Human:        PENDING
     private static List<Resolution> BuildResolutions(Image image)
     {
         var resolutions = new List<Resolution>();
@@ -446,6 +498,8 @@ public static class JpxImageDecoder
         return resolutions;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=011882
+    // Hairs-Human:        PENDING
     private static Band MakeBand(Image image, int index, JpxSubband subband, int x, int y, int width, int height)
     {
         var blocks = new List<(int, JpxCodeBlock)>();
@@ -472,6 +526,8 @@ public static class JpxImageDecoder
         return new Band(index, subband, x, y, width, height, across, down, blocks);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E9F625
+    // Hairs-Human:        PENDING
     private static bool ReadPackets(
         Image image,
         List<Resolution> resolutions,
@@ -608,6 +664,8 @@ public static class JpxImageDecoder
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2171C
+    // Hairs-Human:        PENDING
     private static bool TryReadPassCount(JpxBitReader reader, out int passes)
     {
         passes = 0;
@@ -650,6 +708,8 @@ public static class JpxImageDecoder
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5C5A33
+    // Hairs-Human:        PENDING
     private static bool Skip(JpxBitReader reader, int target)
     {
         while (reader.Position < target)
@@ -661,14 +721,20 @@ public static class JpxImageDecoder
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B4613C
+    // Hairs-Human:        PENDING
     private static int Read16(ReadOnlySpan<byte> data, int at) =>
         at + 1 < data.Length ? (data[at] << 8) | data[at + 1] : 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4C24A7
+    // Hairs-Human:        PENDING
     private static uint Read32(ReadOnlySpan<byte> data, int at) =>
         at + 3 < data.Length
             ? ((uint)data[at] << 24) | ((uint)data[at + 1] << 16) | ((uint)data[at + 2] << 8) | data[at + 3]
             : 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3219EB
+    // Hairs-Human:        PENDING
     private sealed class Image
     {
         public int Width;
@@ -689,8 +755,12 @@ public static class JpxImageDecoder
         public int[] Mantissas = [];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9DD2BF
+    // Hairs-Human:        PENDING
     private sealed record Resolution(int Level, List<Band> Bands);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=752854
+    // Hairs-Human:        PENDING
     private sealed record Band(
         int Index,
         JpxSubband Subband,

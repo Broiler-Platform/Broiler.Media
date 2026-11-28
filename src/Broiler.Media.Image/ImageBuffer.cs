@@ -1,14 +1,37 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           7
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CD53E6
+// Hairs-Human:        PENDING
 public sealed class ImageBuffer
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1374D9
+    // Hairs-Human:        PENDING
     public ImageBuffer(int width, int height, byte[] rgba)
         : this(width, height, ImagePixelFormat.Rgba8, ImageAlphaMode.Straight, checked(width * BytesPerPixel(ImagePixelFormat.Rgba8)), rgba)
     {
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F15D8
+    // Hairs-Human:        PENDING
     public ImageBuffer(int width, int height, ImagePixelFormat pixelFormat, ImageAlphaMode alphaMode, int stride, ReadOnlyMemory<byte> pixels)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
@@ -46,6 +69,8 @@ public sealed class ImageBuffer
 
     public byte[] Rgba { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=501DA8
+    // Hairs-Human:        PENDING
     public static int BytesPerPixel(ImagePixelFormat pixelFormat) => pixelFormat switch
     {
         ImagePixelFormat.Rgba8 => 4,

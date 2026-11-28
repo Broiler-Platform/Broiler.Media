@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           10
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  6/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -8,10 +25,14 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>A top-level RIFF chunk with offsets relative to the start of the reader's input.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=03225C
+// Hairs-Human:        PENDING
 public readonly record struct RiffChunk(FourCc Type, long HeaderOffset, long PayloadOffset, long PayloadLength);
 
 /// <summary>Reads little-endian RIFF and RF64/WAVE forms from seekable or forward-only input.</summary>
 /// <remarks>The caller owns the stream. Complete each operation before starting another.</remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CE749A
+// Hairs-Human:        PENDING
 public sealed class RiffReader
 {
     private readonly ContainerStream _input;
@@ -20,6 +41,8 @@ public sealed class RiffReader
     private RiffChunk? _current;
     private long? _rf64DataSize;
     private Dictionary<FourCc, Queue<long>>? _rf64Sizes;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F6D4E
+    // Hairs-Human:        PENDING
     private static readonly FourCc Data = FourCc.FromBytes("data"u8);
 
     private RiffReader(ContainerStream input, byte[] header, FourCc formType, long end)
@@ -36,6 +59,8 @@ public sealed class RiffReader
     public long? DeclaredSampleFrames { get; private set; }
 
     /// <summary>Identifies a RIFF form from its prefix. The payload is validated by the reader.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FE13EC
+    // Hairs-Human:        PENDING
     public static bool TryProbeFormType(ReadOnlySpan<byte> prefix, out FourCc formType)
     {
         formType = default;
@@ -50,6 +75,9 @@ public sealed class RiffReader
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=9767A9
+    // Hairs-Falsified-If: malformed or truncated input to OpenAsync(Stream, MediaLimits?, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static async ValueTask<RiffReader> OpenAsync(Stream stream, MediaLimits? limits = null,
         CancellationToken cancellationToken = default)
     {
@@ -68,6 +96,8 @@ public sealed class RiffReader
     }
 
     /// <summary>Skips the previous chunk's unread payload and padding, then reads the next header.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E7276A
+    // Hairs-Human:        PENDING
     public async ValueTask<RiffChunk?> ReadChunkAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -96,6 +126,8 @@ public sealed class RiffReader
         return chunk;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE9E2C
+    // Hairs-Human:        PENDING
     private long ResolveSize(FourCc type, uint size, long offset)
     {
         if (_rf64Sizes is null)
@@ -114,6 +146,9 @@ public sealed class RiffReader
         throw ContainerStream.Invalid("Missing RF64 ds64 chunk size.", offset);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=D2E03E
+    // Hairs-Falsified-If: malformed or truncated input to OpenRf64Async(ContainerStream, byte[], FourCc, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static async ValueTask<RiffReader> OpenRf64Async(ContainerStream input, byte[] header, FourCc form,
         CancellationToken ct)
     {
@@ -154,6 +189,8 @@ public sealed class RiffReader
         };
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=76BDEA
+    // Hairs-Human:        PENDING
     private static long ReadRf64Size(ReadOnlySpan<byte> data)
     {
         ulong value = BinaryPrimitives.ReadUInt64LittleEndian(data);
@@ -161,6 +198,8 @@ public sealed class RiffReader
     }
 
     /// <summary>Reads exactly the requested bytes within the current chunk's unpadded payload.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2B8A50
+    // Hairs-Human:        PENDING
     public ValueTask ReadPayloadExactlyAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
         RiffChunk chunk = _current ?? throw new InvalidOperationException("Read a RIFF chunk header first.");

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           21
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -11,21 +28,31 @@ namespace Broiler.Media.Containers;
 /// serialize operations on the writer. Call <see cref="CompleteAsync"/> to finalize the
 /// container before disposing.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=356CEF
+// Hairs-Human:        PENDING
 public interface IMuxWriter : IAsyncDisposable
 {
     /// <summary>The tracks configured for the output container.</summary>
     IReadOnlyList<MuxTrackDefinition> Tracks { get; }
 
     /// <summary>Writes one encoded packet to the container.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AF089A
+    // Hairs-Human:        PENDING
     ValueTask WritePacketAsync(DemuxPacket packet, CancellationToken cancellationToken = default);
 
     /// <summary>Finalizes pending clusters, seek indexes, and container sizes.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=31DBDC
+    // Hairs-Human:        PENDING
     ValueTask CompleteAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>Track configuration used to initialize a container writer.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=21A775
+// Hairs-Human:        PENDING
 public sealed record MuxTrackDefinition
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B10807
+    // Hairs-Human:        PENDING
     public MuxTrackDefinition(DemuxTrackId id, MediaKind kind, string codecId, DemuxTimeBase timeBase,
         ReadOnlyMemory<byte> codecConfiguration = default, long codecDelayNanoseconds = 0,
         long seekPreRollNanoseconds = 0, long defaultDurationNanoseconds = 0,
@@ -74,6 +101,8 @@ public sealed record MuxTrackDefinition
     public int? Channels { get; }
 
     /// <summary>Creates a mux track definition from a demuxed track, inferring Opus pre-skip delay when present.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BCD3F1
+    // Hairs-Human:        PENDING
     public static MuxTrackDefinition FromDemuxTrack(DemuxTrack track, long? codecDelayNanoseconds = null,
         long? seekPreRollNanoseconds = null, long defaultDurationNanoseconds = 0)
     {
@@ -93,10 +122,14 @@ public sealed record MuxTrackDefinition
 }
 
 /// <summary>Configuration for container writers.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1779A6
+// Hairs-Human:        PENDING
 public sealed class MuxOptions
 {
     public static MuxOptions Default { get; } = new();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D7DD72
+    // Hairs-Human:        PENDING
     public MuxOptions(MediaContainerFormat format = MediaContainerFormat.Matroska, bool leaveOpen = true,
         long timestampScaleNanoseconds = 1_000_000, long maxClusterDurationNanoseconds = 5_000_000_000,
         int maxClusterBytes = 4 * 1024 * 1024, bool writeCuesOnSeekableStream = true, DemuxLimits? limits = null)

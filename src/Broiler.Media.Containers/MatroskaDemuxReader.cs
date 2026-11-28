@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           15
+// Human-reviewed:   0/12
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       12
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,6 +25,8 @@ using static Broiler.Media.Containers.MatroskaMetadata;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=303C57
+// Hairs-Human:        PENDING
 internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits limits, bool webm, MatroskaElement segment,
     bool collectCues, int initialMetadataBytes) : IDemuxReader
 {
@@ -26,10 +45,16 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
     private int _packetIndex;
 
     public IReadOnlyList<DemuxTrack> Tracks { get; private set; } = [];
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B5B5F4
+    // Hairs-Human:        PENDING
     internal Dictionary<uint, MatroskaTrack> TrackMap => _tracks!;
     internal List<MatroskaCue> CueEntries { get; } = [];
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DD3D34
+    // Hairs-Human:        PENDING
     internal long TimestampScale => _scale;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6C7457
+    // Hairs-Human:        PENDING
     public static async ValueTask<IDemuxReader> OpenAsync(Stream stream, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -62,6 +87,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         return await IndexedMatroskaReader.OpenAsync(stream, origin, reader, limits, cancellationToken).ConfigureAwait(false);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3F8D52
+    // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {
         if (await ReadPacketIndexAsync(cancellationToken).ConfigureAwait(false) is not { } packet)
@@ -70,6 +97,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         return packet.ToPacket(TrackMap[packet.Track], _block.AsMemory((int)(packet.Offset - _blockPayload), packet.Size));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=29D61A
+    // Hairs-Human:        PENDING
     internal async ValueTask<MatroskaPacket?> ReadPacketIndexAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -83,6 +112,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         return _packetIndex != _packets.Length ? _packets[_packetIndex++] : null;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=425507
+    // Hairs-Human:        PENDING
     private async ValueTask AdvanceAsync(CancellationToken ct)
     {
         MatroskaElement? next = _pendingElement ??
@@ -144,6 +175,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4EB0AE
+    // Hairs-Human:        PENDING
     private async ValueTask ReadClusterChildAsync(MatroskaElement element, MatroskaElement cluster, CancellationToken ct)
     {
         RequireDepth(3, element.Offset);
@@ -178,6 +211,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BFF1D5
+    // Hairs-Human:        PENDING
     private async ValueTask ReadBlockGroupAsync(MatroskaElement group, MatroskaElement cluster, CancellationToken ct)
     {
         long end = group.End ?? throw Invalid("Matroska BlockGroup requires a finite size.", group.Offset);
@@ -220,6 +255,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         LoadBlock(bytes, block, cluster, group.Offset, sync, duration, padding ?? 0);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ED9F8F
+    // Hairs-Human:        PENDING
     private void LoadBlock(byte[] bytes, MatroskaElement element, MatroskaElement cluster, long blockOffset,
         bool? sync, long? duration, long padding)
     {
@@ -229,6 +266,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
             _clusterTime!.Value, _scale, TrackMap, sync, duration, padding);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2EA3D2
+    // Hairs-Human:        PENDING
     private async ValueTask<byte[]> ReadMetadataAsync(MatroskaElement element, CancellationToken ct)
     {
         byte[] bytes = await input.ReadPayloadAsync(element, limits.MaxMetadataBytes - _metadataBytes, ct).ConfigureAwait(false);
@@ -236,6 +275,8 @@ internal sealed class MatroskaDemuxReader(MatroskaEbmlReader input, DemuxLimits 
         return bytes;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=770092
+    // Hairs-Human:        PENDING
     private void RequireDepth(int depth, long offset)
     {
         if (depth > limits.MaxNestingDepth)

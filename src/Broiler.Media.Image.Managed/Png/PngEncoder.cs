@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   11
+// Annotated:        11/11
+// Exempt:           0
+// Human-reviewed:   0/11
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       11
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -12,10 +29,16 @@ namespace Broiler.Media.Image.Managed.Png;
 /// the standard minimum-sum-of-absolute-values heuristic before being
 /// DEFLATE-compressed by the in-box <see cref="ZLibStream"/>.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5666BF
+// Hairs-Human:        PENDING
 internal static class PngEncoder
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=617000
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<byte> Signature => [137, 80, 78, 71, 13, 10, 26, 10];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1B5A2E
+    // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {
         ArgumentNullException.ThrowIfNull(buffer);
@@ -38,6 +61,8 @@ internal static class PngEncoder
     /// self-contained. The first frame's pixels are stored in <c>IDAT</c> and so
     /// double as the still image seen by non-APNG decoders.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3CDF47
+    // Hairs-Human:        PENDING
     public static byte[] EncodeAnimation(ImageSequence sequence)
     {
         ArgumentNullException.ThrowIfNull(sequence);
@@ -85,6 +110,8 @@ internal static class PngEncoder
         return ms.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=92E711
+    // Hairs-Human:        PENDING
     private static void WriteIhdr(Stream s, int width, int height)
     {
         Span<byte> ihdr = stackalloc byte[13];
@@ -100,6 +127,8 @@ internal static class PngEncoder
         WriteChunk(s, "IHDR", ihdr);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D67A1D
+    // Hairs-Human:        PENDING
     private static byte[] BuildFctl(uint sequenceNumber, int width, int height, int delayNum, int delayDen)
     {
         byte[] fctl = new byte[26];
@@ -117,6 +146,8 @@ internal static class PngEncoder
         return fctl;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DF5D42
+    // Hairs-Human:        PENDING
     private static byte[] CompressScanlines(byte[] rgba, int width, int height)
     {
         const int bpp = 4;
@@ -170,6 +201,8 @@ internal static class PngEncoder
         return output.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=11E56A
+    // Hairs-Human:        PENDING
     private static void ApplyFilter(int filter, byte[] cur, byte[] prev, byte[] dst, int bpp, int stride)
     {
         for (int x = 0; x < stride; x++)
@@ -192,6 +225,8 @@ internal static class PngEncoder
     }
 
     /// <summary>Sum of absolute signed-byte values — the standard PNG filter-selection heuristic.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=72519F
+    // Hairs-Human:        PENDING
     private static long Score(byte[] line, int stride)
     {
         long sum = 0;
@@ -203,6 +238,8 @@ internal static class PngEncoder
         return sum;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=074605
+    // Hairs-Human:        PENDING
     private static int Paeth(int a, int b, int c)
     {
         int p = a + b - c;
@@ -213,6 +250,9 @@ internal static class PngEncoder
         return pb <= pc ? b : c;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=5EDCA5
+    // Hairs-Falsified-If: malformed or truncated input to WriteChunk(Stream, string, ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static void WriteChunk(Stream stream, string type, ReadOnlySpan<byte> data)
     {
         Span<byte> lengthAndType = stackalloc byte[8];

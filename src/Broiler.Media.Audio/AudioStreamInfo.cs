@@ -1,15 +1,30 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   2
+// Annotated:        2/2
+// Exempt:           8
+// Human-reviewed:   0/2
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       2
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Audio;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
-// Broiler-Falsified-If: a negative duration or a negative total frame count is accepted
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=86A54E
+// Hairs-Human:        PENDING
 public sealed class AudioStreamInfo
 {
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: a negative duration or a negative total frame count is accepted
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E6A7C0
+    // Hairs-Human:        PENDING
     public AudioStreamInfo(int sampleRate, int channels, AudioSampleFormat sourceFormat, TimeSpan? duration = null, 
         long? totalFrames = null, int bitsPerSample = 0, int blockAlign = 0, int byteRate = 0)
     {

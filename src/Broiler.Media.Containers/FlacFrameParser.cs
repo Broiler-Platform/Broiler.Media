@@ -1,16 +1,41 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   23
+// Annotated:        23/23
+// Exempt:           2
+// Human-reviewed:   0/23
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       23
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Threading;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=58A278
+// Hairs-Human:        PENDING
 internal readonly record struct FlacFrameLayout(long Number, bool VariableBlockSize, int Samples, int Length);
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=957792
+// Hairs-Human:        PENDING
 internal sealed class FlacIncompleteException : Exception;
 
 // RFC 9639 frame grammar. Walking the subframes locates the footer without
 // treating sync-shaped bytes in residuals as the start of another frame.
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F8DBA3
+// Hairs-Human:        PENDING
 internal static class FlacFrameParser
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=74F976
+    // Hairs-Human:        PENDING
     public static FlacFrameLayout Parse(ReadOnlySpan<byte> data, FlacStreamInfo stream, long offset, CancellationToken ct,
         long[][]? samples = null)
     {
@@ -72,6 +97,8 @@ internal static class FlacFrameParser
         return new FlacFrameLayout(number, variable, block, length);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=215968
+    // Hairs-Human:        PENDING
     public static FlacFrameLayout ParsePacket(ReadOnlySpan<byte> data, FlacStreamInfo stream, long offset,
         CancellationToken ct, long[][]? samples = null)
     {
@@ -88,6 +115,8 @@ internal static class FlacFrameParser
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB62C6
+    // Hairs-Human:        PENDING
     private static long ReadNumber(ref FrameBits bits, bool variable)
     {
         int first = (int)bits.Read(8);
@@ -112,6 +141,9 @@ internal static class FlacFrameParser
         return value;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=595AC4
+    // Hairs-Falsified-If: malformed or truncated input to ReadSubframe(ref FrameBits, int, int, long[]?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static void ReadSubframe(ref FrameBits bits, int block, int depth, long[]? output)
     {
         if (bits.Read(1) != 0)
@@ -183,6 +215,8 @@ internal static class FlacFrameParser
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=20E9A9
+    // Hairs-Human:        PENDING
     private static void ReadResidual(ref FrameBits bits, int block, int order, scoped ReadOnlySpan<int> coefficients,
         int shift, int depth, long[]? output)
     {
@@ -232,6 +266,8 @@ internal static class FlacFrameParser
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6B6D93
+    // Hairs-Human:        PENDING
     private static void Decorrelate(long[][] samples, int block, int assignment, int depth, long offset, CancellationToken ct)
     {
         for (int i = 0; i < block; i++)
@@ -257,6 +293,8 @@ internal static class FlacFrameParser
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=02D846
+    // Hairs-Human:        PENDING
     private static void RequireDepth(long value, int depth, long offset)
     {
         long bound = 1L << (depth - 1);
@@ -264,6 +302,8 @@ internal static class FlacFrameParser
             throw Invalid("FLAC reconstructed sample exceeds its bit depth.", offset);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5EB26D
+    // Hairs-Human:        PENDING
     private static uint Crc(ReadOnlySpan<byte> data, int width, uint polynomial, CancellationToken ct)
     {
         uint crc = 0, high = 1u << (width - 1), mask = (high << 1) - 1;
@@ -278,18 +318,32 @@ internal static class FlacFrameParser
         return crc;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9929F0
+    // Hairs-Human:        PENDING
     internal static MediaException Invalid(string message, long offset) => ContainerStream.Invalid(message, offset);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3F431
+    // Hairs-Human:        PENDING
     internal static MediaException Limit(string message, long offset) =>
         new(new MediaError(MediaErrorCode.LimitExceeded, message, byteOffset: offset));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=790649
+    // Hairs-Human:        PENDING
     private ref struct FrameBits(ReadOnlySpan<byte> data, long start, long offset, CancellationToken ct)
     {
         private readonly ReadOnlySpan<byte> _data = data;
         private long _position = start;
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5FB446
+        // Hairs-Human:        PENDING
         public readonly int BytePosition => (int)(_position / 8);
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9C94C8
+        // Hairs-Human:        PENDING
         public readonly long Offset => offset + BytePosition;
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE666C
+        // Hairs-Human:        PENDING
         public readonly void CheckCancellation() => ct.ThrowIfCancellationRequested();
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F222EC
+        // Hairs-Human:        PENDING
         public ulong Read(int count)
         {
             Require(count);
@@ -306,6 +360,8 @@ internal static class FlacFrameParser
             return result;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=821DE8
+        // Hairs-Human:        PENDING
         public long Signed(int count)
         {
             if (count == 0)
@@ -314,6 +370,8 @@ internal static class FlacFrameParser
             return (long)(value ^ sign) - (long)sign;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=029211
+        // Hairs-Human:        PENDING
         public ulong Unary(uint maximum)
         {
             ulong zeros = 0;
@@ -339,12 +397,16 @@ internal static class FlacFrameParser
             return zeros <= maximum ? zeros : throw Invalid("FLAC unary code exceeds its range.", Offset);
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=51C847
+        // Hairs-Human:        PENDING
         public void Skip(long count)
         {
             Require(count);
             _position += count;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=90E3C9
+        // Hairs-Human:        PENDING
         public void Align()
         {
             int padding = (int)((8 - (_position & 7)) & 7);
@@ -352,6 +414,8 @@ internal static class FlacFrameParser
                 throw Invalid("Invalid FLAC frame padding.", Offset);
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4E13B6
+        // Hairs-Human:        PENDING
         private readonly void Require(long count)
         {
             if (count > _data.Length * 8L - _position)

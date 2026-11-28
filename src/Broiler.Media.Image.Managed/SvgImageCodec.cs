@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           2
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Drawing;
 using System.Globalization;
@@ -9,6 +26,8 @@ using System.Xml;
 namespace Broiler.Media.Image.Managed;
 
 /// <summary>Decodes SVG images through a rasterizer supplied by the host.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F65E50
+// Hairs-Human:        PENDING
 public sealed class SvgImageCodec : ImageCodec
 {
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(
@@ -22,12 +41,16 @@ public sealed class SvgImageCodec : ImageCodec
     /// The renderer must treat scripts and external resources as inert. A renderer shared between
     /// callers must support concurrent decodes.
     /// </param>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D06895
+    // Hairs-Human:        PENDING
     public SvgImageCodec(Func<string, int, int, ImageBuffer> rasterize) : base(CodecDescriptor)
     {
         ArgumentNullException.ThrowIfNull(rasterize);
         _rasterize = rasterize;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E14055
+    // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -37,6 +60,8 @@ public sealed class SvgImageCodec : ImageCodec
     }
 
     /// <summary>Reports the default raster size and RGBA8 output without rendering the image.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4A3E1B
+    // Hairs-Human:        PENDING
     public override bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {
         info = null;
@@ -56,6 +81,9 @@ public sealed class SvgImageCodec : ImageCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=8E788F
+    // Hairs-Falsified-If: malformed or truncated input to DecodeCore(ReadOnlySpan<byte>, ImageDecodeOptions) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options)
     {
         Size size;
@@ -95,6 +123,8 @@ public sealed class SvgImageCodec : ImageCodec
         return ImageSequence.Static(buffer);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=235062
+    // Hairs-Human:        PENDING
     private void CheckOutputSize(Size size, MediaLimits limits)
     {
         long pixels = (long)size.Width * size.Height;
@@ -105,9 +135,13 @@ public sealed class SvgImageCodec : ImageCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2A753F
+    // Hairs-Human:        PENDING
     private MediaException LimitExceeded() =>
         new(new MediaError(MediaErrorCode.LimitExceeded, "SVG raster dimensions exceed the image limits.", Id));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD7B72
+    // Hairs-Human:        PENDING
     private static bool TryGetSize(XmlReader root, out Size size, out bool empty)
     {
         const double defaultWidth = 300;
@@ -151,6 +185,8 @@ public sealed class SvgImageCodec : ImageCodec
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2266E1
+    // Hairs-Human:        PENDING
     private static double? ReadAbsoluteLength(string? text)
     {
         ReadOnlySpan<char> value = text.AsSpan().Trim();

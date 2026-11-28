@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           4
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,8 +25,12 @@ namespace Broiler.Media.Containers.Mp3;
 
 // Seeking is intentionally absent. The Layer III reservoir and decoder history
 // must be rebuilt before exposing random access from Xing/VBRI hints.
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BBF0F7
+// Hairs-Human:        PENDING
 internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3Frame? metadata) : IDemuxReader
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=47F163
+    // Hairs-Human:        PENDING
     private static readonly DemuxTrackId TrackId = new(1);
     private Mp3Frame? _first = first;
     private long _position;
@@ -21,6 +42,8 @@ internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3F
             ReadOnlyMemory<byte>.Empty),
     });
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=61DA1C
+    // Hairs-Human:        PENDING
     public static async ValueTask<Mp3DemuxReader> OpenAsync(Stream stream, MediaLimits? limits = null,
         CancellationToken cancellationToken = default)
     {
@@ -34,6 +57,8 @@ internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3F
         return new Mp3DemuxReader(reader, audio, first);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97E9F3
+    // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

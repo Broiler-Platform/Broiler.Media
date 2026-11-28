@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           0
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 
@@ -12,10 +29,15 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// all-ones codeword. The resulting spec is consumed by
 /// <see cref="JpegHuffmanTable.Build"/>.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2B787D
+// Hairs-Human:        PENDING
 internal static class JpegOptimalHuffman
 {
     /// <param name="frequency">Per-symbol counts, indexed 0..255.</param>
     /// <returns>A 16-entry <c>BITS</c> array and the <c>HUFFVAL</c> symbol list.</returns>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=35D702
+    // Hairs-Falsified-If: malformed or truncated input to Generate(ReadOnlySpan<int>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static (byte[] Bits, byte[] Values) Generate(ReadOnlySpan<int> frequency)
     {
         if (frequency.Length != 256)
@@ -102,6 +124,8 @@ internal static class JpegOptimalHuffman
     }
 
     /// <summary>Finds the nonzero-frequency symbol with the least count (ties resolve to the highest index).</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=52865C
+    // Hairs-Human:        PENDING
     private static int FindLeast(long[] freq, int exclude)
     {
         int found = -1;

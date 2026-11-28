@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           0
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Globalization;
 
@@ -6,6 +23,8 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// <summary>
 /// What a JPEG's own headers declare about the frame, read without decoding it.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=39FBDF
+// Hairs-Human:        PENDING
 public readonly record struct JpegFrameInfo(
     byte FrameMarker,
     int Precision,
@@ -16,6 +35,8 @@ public readonly record struct JpegFrameInfo(
     int AdobeTransform)
 {
     /// <summary>The frame process and entropy mode, named as the standard names them.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=66A9B2
+    // Hairs-Human:        PENDING
     public string DescribeProcess() => FrameMarker switch
     {
         0xC0 => "baseline sequential DCT, Huffman (SOF0)",
@@ -35,6 +56,8 @@ public readonly record struct JpegFrameInfo(
     };
 
     /// <summary>The whole tuple as one phrase, for a diagnostic.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=71BB9E
+    // Hairs-Human:        PENDING
     public string Describe() => string.Create(
         CultureInfo.InvariantCulture,
         $"{Width}x{Height}, {Precision}-bit, {Components} component{(Components == 1 ? string.Empty : "s")}, {DescribeProcess()}");

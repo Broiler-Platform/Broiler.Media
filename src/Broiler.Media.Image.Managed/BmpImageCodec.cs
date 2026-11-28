@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           1
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         5/5
+// Resource impact:  8/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Media.Image.Managed.Bmp;
 using System;
 using System.IO;
@@ -6,23 +23,22 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Image.Managed;
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=TBF
-// Broiler-Falsified-If: a BMP whose width times height exceeds options.Limits.MaxImagePixels is decoded instead of refused with LimitExceeded
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=2637BE
+// Hairs-Falsified-If: a BMP whose width times height exceeds options.Limits.MaxImagePixels is decoded instead of refused with LimitExceeded
+// Hairs-Human:        PENDING
 public sealed class BmpImageCodec : ImageCodec
 {
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(new MediaCodecId("broiler.image.bmp.managed"),
         "Broiler managed BMP", MediaKind.Image, MediaCodecCapabilities.Decode | MediaCodecCapabilities.Encode,
         [new MediaFormatDescriptor("BMP", ["image/bmp", "image/x-ms-bmp"], [".bmp"])]);
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=TBF
-    // Broiler-Falsified-If: the codec registers under a descriptor other than CodecDescriptor, so catalog selection by id or MIME type misses it
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=AD94B8
+    // Hairs-Human:        PENDING
     public BmpImageCodec() : base(CodecDescriptor) { }
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: a prefix that does not begin with the bytes BM is reported as a certain BMP match
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=4D9CDF
+    // Hairs-Falsified-If: a prefix that does not begin with the bytes BM is reported as a certain BMP match
+    // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -34,25 +50,23 @@ public sealed class BmpImageCodec : ImageCodec
         return ValueTask.FromResult(result);
     }
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=8; Fingerprint=TBF
-    // Broiler-Falsified-If: the returned ImageBuffer has a width or height other than the header width and absolute height
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=8; Fingerprint=0A4C2E
+    // Hairs-Falsified-If: the returned ImageBuffer has a width or height other than the header width and absolute height
+    // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data) => BmpDecoder.Decode(data);
 
-    // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=TBF
-    // Broiler-Falsified-If: the returned bytes do not begin with BM followed by a file-size field equal to their own length
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=4; Fingerprint=583AA4
+    // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer) => BmpEncoder.Encode(buffer);
 
     /// <summary>The CPU half; both public paths reach the image through this.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=8; Fingerprint=TBF
-    // Broiler-Falsified-If: a BMP whose width times height exceeds options.Limits.MaxImagePixels is decoded instead of refused with LimitExceeded
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=8; Fingerprint=EF97E6
+    // Hairs-Falsified-If: a BMP whose width times height exceeds options.Limits.MaxImagePixels is decoded instead of refused with LimitExceeded
+    // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options) => ImageSequence.Static(Decode(data));
 
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=TBF
-    // Broiler-Falsified-If: an animated sequence, or options naming a format other than Bmp, writes bytes to the output stream instead of throwing NotSupportedException
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=99DA49
+    // Hairs-Human:        PENDING
     public override async ValueTask EncodeAsync(ImageSequence sequence, Stream output,
         ImageEncodeOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -74,9 +88,9 @@ public sealed class BmpImageCodec : ImageCodec
     }
 
     /// <summary>Reads what the BMP header declares, decoding nothing.</summary>
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=TBF
-    // Broiler-Falsified-If: a BMP whose DIB header size is below 40 yields image info instead of false
-    // Broiler-Human:        PENDING
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=FAC0AB
+    // Hairs-Falsified-If: a BMP whose DIB header size is below 40 yields image info instead of false
+    // Hairs-Human:        PENDING
     public override bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info) => BmpDecoder.TryInspect(data, out info);
 }
 

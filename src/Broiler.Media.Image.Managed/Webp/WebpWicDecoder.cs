@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           0
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         8/8
+// Resource impact:  6/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
@@ -6,6 +23,8 @@ using Broiler.Native.Windows.Wic;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BD2D49
+// Hairs-Human:        PENDING
 internal static class WebpWicDecoder
 {
     // WIC failures that mean "there is no usable WebP decoder on this machine"
@@ -16,6 +35,8 @@ internal static class WebpWicDecoder
     // None of these say anything about the bytes, so they must not surface as a
     // FormatException claiming the input was malformed.
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=945054
+    // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> webpData)
     {
         if (!OperatingSystem.IsWindows())
@@ -52,8 +73,13 @@ internal static class WebpWicDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4895FB
+    // Hairs-Human:        PENDING
     public static ImageBuffer DecodeVp8Payload(ReadOnlySpan<byte> vp8Payload) => Decode(WrapVp8Payload(vp8Payload));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=98D224
+    // Hairs-Falsified-If: COM/WIC interfaces or CoInitializeEx/CoUninitialize balance is leaked on an error or early-return path
+    // Hairs-Human:        PENDING
     private static ImageBuffer DecodeWindows(ReadOnlySpan<byte> webpData)
     {
         bool uninitializeCom = InitializeComForCurrentThread();
@@ -96,6 +122,9 @@ internal static class WebpWicDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=C25FD8
+    // Hairs-Falsified-If: malformed or truncated input to TryConvertAndCopy(WicNative.IWICFormatConverter, WicNative.IWICBitmapFrameDecode, Guid, Guid, bool) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static ImageBuffer? TryConvertAndCopy(WicNative.IWICFormatConverter converter, WicNative.IWICBitmapFrameDecode source,
         Guid sourceFormat, Guid destinationFormat, bool swizzleBgraToRgba)
     {
@@ -125,6 +154,9 @@ internal static class WebpWicDecoder
         return new ImageBuffer(width, height, rgba);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=16E1BB
+    // Hairs-Falsified-If: Marshal.AllocHGlobal buffer size mismatches pixels.Length or Marshal.FreeHGlobal is skipped on CopyPixels failure
+    // Hairs-Human:        PENDING
     private static void CopyPixels(WicNative.IWICFormatConverter converter, int stride, byte[] pixels)
     {
         IntPtr buffer = Marshal.AllocHGlobal(pixels.Length);
@@ -139,6 +171,9 @@ internal static class WebpWicDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=3915C1
+    // Hairs-Falsified-If: malformed or truncated input to WrapVp8Payload(ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static byte[] WrapVp8Payload(ReadOnlySpan<byte> vp8Payload)
     {
         int paddedPayloadLength = checked(vp8Payload.Length + (vp8Payload.Length & 1));
@@ -155,6 +190,9 @@ internal static class WebpWicDecoder
         return webp;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=87B25F
+    // Hairs-Falsified-If: CoUninitialize is called when CoInitializeEx returned RPC_E_CHANGED_MODE or failed
+    // Hairs-Human:        PENDING
     private static bool InitializeComForCurrentThread()
     {
         int hr = ComNative.CoInitializeEx(IntPtr.Zero, ComNative.COINIT_MULTITHREADED);
@@ -169,6 +207,9 @@ internal static class WebpWicDecoder
         return false;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B48951
+    // Hairs-Falsified-If: CreateFactory() leaks a native/COM handle or accesses an unvalidated pointer/buffer length
+    // Hairs-Human:        PENDING
     private static WicNative.IWICImagingFactory CreateFactory()
     {
         Guid clsid = WicNative.ClsidWicImagingFactory;
@@ -177,6 +218,9 @@ internal static class WebpWicDecoder
         return factory;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=7601DD
+    // Hairs-Falsified-If: Marshal.AllocHGlobal buffer is leaked if CreateStreamOnHGlobal fails or fDeleteOnRelease ownership is mishandled
+    // Hairs-Human:        PENDING
     private static IStream CreateComStream(ReadOnlySpan<byte> data)
     {
         IntPtr hglobal = Marshal.AllocHGlobal(data.Length);
@@ -194,12 +238,16 @@ internal static class WebpWicDecoder
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=66A134
+    // Hairs-Human:        PENDING
     private static void SwizzleBgraToRgba(byte[] pixels)
     {
         for (int i = 0; i < pixels.Length; i += 4)
             (pixels[i], pixels[i + 2]) = (pixels[i + 2], pixels[i]);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E98807
+    // Hairs-Human:        PENDING
     private static void WriteFourCc(Span<byte> destination, string fourCc)
     {
         destination[0] = (byte)fourCc[0];
@@ -208,12 +256,17 @@ internal static class WebpWicDecoder
         destination[3] = (byte)fourCc[3];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A37A10
+    // Hairs-Human:        PENDING
     private static void ThrowIfFailed(int hr)
     {
         if (hr < 0)
             Marshal.ThrowExceptionForHR(hr);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1AB17E
+    // Hairs-Falsified-If: Release(object?) leaks a native/COM handle or accesses an unvalidated pointer/buffer length
+    // Hairs-Human:        PENDING
     private static void Release(object? comObject)
     {
         if (OperatingSystem.IsWindows())

@@ -1,12 +1,35 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           0
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Numerics;
 
 namespace Broiler.Media.Audio.Managed;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CBDE14
+// Hairs-Human:        PENDING
 internal static class Mp3Huffman
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2945FE
+    // Hairs-Human:        PENDING
     public static bool IsPairTable(int table) => table is >= 0 and < 32 and not (4 or 14);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AE5AA6
+    // Hairs-Human:        PENDING
     public static void ReadPair(ref Mp3BitReader bits, int table, out short x, out short y)
     {
         if (table == 0)
@@ -31,6 +54,8 @@ internal static class Mp3Huffman
         y = ReadSignedMagnitude(ref bits, (entry >> 4) & 15, escapeBits);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=241921
+    // Hairs-Human:        PENDING
     private static short ReadSignedMagnitude(ref Mp3BitReader bits, int magnitude, int escapeBits)
     {
         if (magnitude == 15)
@@ -39,6 +64,8 @@ internal static class Mp3Huffman
         return (short)(magnitude != 0 && bits.Read(1) != 0 ? -magnitude : magnitude);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=41FB8D
+    // Hairs-Human:        PENDING
     public static bool TryReadQuad(ref Mp3BitReader bits, bool tableB, scoped Span<short> values)
     {
         int prefix = bits.PeekPadded(4);
@@ -78,24 +105,32 @@ internal static class Mp3Huffman
     // The pair books encode the Layer III codewords from ISO/IEC 11172-3
     // Table B.7. A negative entry gives a subtable offset and lookahead
     // width. A leaf gives the remaining code length and two magnitudes.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=18667F
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<byte> QuadA =>
     [
         130, 162, 193, 209, 44, 28, 76, 140, 9, 9, 9, 9, 9, 9, 9, 9,
         190, 254, 222, 238, 126, 94, 157, 157, 109, 61, 173, 205,
     ];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BF9ACF
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<short> PairOffsets =>
     [
         0, 32, 64, 98, 0, 132, 180, 218, 292, 364, 426, 538, 648, 746, 0, 1126,
         1460, 1460, 1460, 1460, 1460, 1460, 1460, 1460, 1842, 1842, 1842, 1842, 1842, 1842, 1842, 1842,
     ];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=155B91
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<byte> EscapeBits =>
     [
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         1, 2, 3, 4, 6, 8, 10, 13, 4, 5, 6, 7, 8, 9, 11, 13,
     ];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9C092C
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<short> PairEntries =>
     [
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

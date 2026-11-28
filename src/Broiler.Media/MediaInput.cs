@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   6
+// Annotated:        6/6
+// Exempt:           6
+// Human-reviewed:   0/6
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       6
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.IO;
 using System.Threading;
@@ -5,11 +22,15 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=25525E
+// Hairs-Human:        PENDING
 public sealed class MediaInput : IDisposable
 {
     private Stream _stream;
     private bool _disposed;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=718A88
+    // Hairs-Human:        PENDING
     public MediaInput(Stream stream, MediaSourceHints? hints = null, bool leaveOpen = true)
     {
         _stream = stream ?? throw new ArgumentNullException(nameof(stream));
@@ -24,6 +45,8 @@ public sealed class MediaInput : IDisposable
     public MediaSourceHints Hints { get; }
     public bool LeaveOpen { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5CEE9B
+    // Hairs-Human:        PENDING
     public MediaPrefixReplayStream CreateReplayStream(ReadOnlyMemory<byte> prefix, bool leaveOpen = true)
     {
         ThrowIfDisposed();
@@ -37,6 +60,9 @@ public sealed class MediaInput : IDisposable
     public ValueTask<ReadOnlyMemory<byte>> PeekPrefixAsync(int maxBytes, CancellationToken cancellationToken = default) =>
         ReadProbePrefixAsync(maxBytes, cancellationToken);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=D962CE
+    // Hairs-Falsified-If: malformed or truncated input to ReadProbePrefixAsync(int, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     internal async ValueTask<ReadOnlyMemory<byte>> ReadProbePrefixAsync(int maxBytes, CancellationToken cancellationToken)
     {
         ThrowIfDisposed();
@@ -66,6 +92,8 @@ public sealed class MediaInput : IDisposable
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1C3447
+    // Hairs-Human:        PENDING
     public void Dispose()
     {
         if (_disposed)
@@ -76,5 +104,7 @@ public sealed class MediaInput : IDisposable
             _stream.Dispose();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0A45A6
+    // Hairs-Human:        PENDING
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(_disposed, this);
 }

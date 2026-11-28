@@ -1,7 +1,26 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   2
+// Annotated:        2/2
+// Exempt:           29
+// Human-reviewed:   0/2
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       2
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AEDD07
+// Hairs-Human:        PENDING
 public sealed class MediaLimits
 {
     public const int DefaultMaxProbeBytes = 4096;
@@ -42,6 +61,8 @@ public sealed class MediaLimits
 
     public static MediaLimits Default { get; } = new();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DCD9A5
+    // Hairs-Human:        PENDING
     public MediaLimits(
         int maxProbeBytes = DefaultMaxProbeBytes,
         long maxEncodedBytes = DefaultMaxEncodedBytes,

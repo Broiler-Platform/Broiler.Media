@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           4
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  6/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,15 +23,25 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3CE0F6
+// Hairs-Human:        PENDING
 internal sealed partial class Mp4DemuxReader : ISeekableDemuxReader
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C979DD
+    // Hairs-Human:        PENDING
     internal static readonly FourCc Movie = FourCc.FromBytes("moov"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A5C2B8
+    // Hairs-Human:        PENDING
     internal static readonly FourCc MediaData = FourCc.FromBytes("mdat"u8);
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3C4E4A
+    // Hairs-Human:        PENDING
     internal static readonly FourCc Fragment = FourCc.FromBytes("moof"u8);
     private readonly Stream _stream;
     private readonly long _origin;
     private readonly PriorityQueue<TrackCursor, (long Offset, int Order)> _ready = new();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=954E1C
+    // Hairs-Human:        PENDING
     private Mp4DemuxReader(Stream stream, long origin, List<Mp4Track> tracks, Mp4SampleTables parser,
         CancellationToken cancellationToken)
     {
@@ -35,6 +62,8 @@ internal sealed partial class Mp4DemuxReader : ISeekableDemuxReader
 
     public IReadOnlyList<DemuxTrack> Tracks { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EABB08
+    // Hairs-Human:        PENDING
     public static async ValueTask<IDemuxReader> OpenAsync(Stream stream, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -101,6 +130,9 @@ internal sealed partial class Mp4DemuxReader : ISeekableDemuxReader
         return new Mp4DemuxReader(stream, origin, tracks, parser, cancellationToken);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=01F867
+    // Hairs-Falsified-If: malformed or truncated input to ReadMetadataAsync(IsoBmffReader, IsoBmffBox, DemuxLimits, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     internal static async ValueTask<Mp4Box> ReadMetadataAsync(IsoBmffReader reader, IsoBmffBox box,
         DemuxLimits limits, CancellationToken cancellationToken)
     {
@@ -113,6 +145,9 @@ internal sealed partial class Mp4DemuxReader : ISeekableDemuxReader
         return new Mp4Box(box.Type, bytes, box.PayloadOffset, 1);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=E31664
+    // Hairs-Falsified-If: malformed or truncated input to ReadPacketAsync(CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -137,8 +172,12 @@ internal sealed partial class Mp4DemuxReader : ISeekableDemuxReader
         return new DemuxPacket(cursor.Track.Descriptor.Id, sample.Dts, sample.Pts, sample.Duration, sample.IsSync, bytes);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=69CA77
+    // Hairs-Human:        PENDING
     internal static MediaException Unsupported(string message) =>
         new(new MediaError(MediaErrorCode.UnsupportedFormat, message));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=467A14
+    // Hairs-Human:        PENDING
     private readonly record struct TrackCursor(Mp4Track Track, int Order, int Index);
 }

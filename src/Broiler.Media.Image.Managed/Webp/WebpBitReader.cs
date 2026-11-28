@@ -1,7 +1,26 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   2
+// Annotated:        2/2
+// Exempt:           3
+// Human-reviewed:   0/2
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       2
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F28C5B
+// Hairs-Human:        PENDING
 internal ref struct WebpBitReader
 {
     private readonly ReadOnlySpan<byte> _data;
@@ -9,6 +28,8 @@ internal ref struct WebpBitReader
 
     public WebpBitReader(ReadOnlySpan<byte> data) => _data = data;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=448DFC
+    // Hairs-Human:        PENDING
     public int ReadBits(int bitCount)
     {
         if (bitCount < 0 || bitCount > 24)

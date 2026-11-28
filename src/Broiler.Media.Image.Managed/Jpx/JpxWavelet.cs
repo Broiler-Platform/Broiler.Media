@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           5
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Media.Image.Managed.Jpx;
@@ -6,6 +23,8 @@ namespace Broiler.Media.Image.Managed.Jpx;
 /// The inverse discrete wavelet transforms JPEG 2000 Part 1 defines: the
 /// reversible 5/3 integer filter and the irreversible 9/7 float filter.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82F9DD
+// Hairs-Human:        PENDING
 public static class JpxWavelet
 {
     private const float Alpha = -1.586134342059924f;
@@ -24,6 +43,8 @@ public static class JpxWavelet
     /// <param name="lowWidth">Low-pass width.</param>
     /// <param name="lowHeight">Low-pass height.</param>
     /// <param name="reversible">True for the 5/3 filter, false for 9/7.</param>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F7694C
+    // Hairs-Human:        PENDING
     public static void InverseLevel(
         float[] coefficients,
         int width,
@@ -49,6 +70,8 @@ public static class JpxWavelet
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4D42AE
+    // Hairs-Human:        PENDING
     private static void Interleave(float[] source, float[] line, int offset, int stride, int length, int lowLength)
     {
         for (int i = 0; i < lowLength; i++)
@@ -58,12 +81,16 @@ public static class JpxWavelet
             line[(2 * i) + 1] = source[offset + ((lowLength + i) * stride)];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B8FDC6
+    // Hairs-Human:        PENDING
     private static void Scatter(float[] line, float[] destination, int offset, int stride, int length)
     {
         for (int i = 0; i < length; i++)
             destination[offset + (i * stride)] = line[i];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82A752
+    // Hairs-Human:        PENDING
     private static void Inverse1D(float[] line, int length, bool reversible)
     {
         if (length == 1)
@@ -103,6 +130,8 @@ public static class JpxWavelet
             line[i] -= Alpha * (At(line, length, i - 1) + At(line, length, i + 1));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=27A73B
+    // Hairs-Human:        PENDING
     private static float At(float[] line, int length, int index)
     {
         if (index < 0)
@@ -117,9 +146,13 @@ public static class JpxWavelet
 /// <summary>
 /// The multiple component transforms: reversible (RCT) and irreversible (ICT).
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=55AE69
+// Hairs-Human:        PENDING
 public static class JpxComponentTransform
 {
     /// <summary>Undoes the reversible colour transform, T.800 G.2.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A5AD75
+    // Hairs-Human:        PENDING
     public static void InverseReversible(float[] c0, float[] c1, float[] c2)
     {
         for (int i = 0; i < c0.Length; i++)
@@ -136,6 +169,8 @@ public static class JpxComponentTransform
     }
 
     /// <summary>Undoes the irreversible colour transform, T.800 G.3.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DF9BD
+    // Hairs-Human:        PENDING
     public static void InverseIrreversible(float[] c0, float[] c1, float[] c2)
     {
         for (int i = 0; i < c0.Length; i++)

@@ -1,14 +1,36 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   39
+// Annotated:        39/39
+// Exempt:           12
+// Human-reviewed:   0/39
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  6/10 max
+// Unverified:       39
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2F6217
+// Hairs-Human:        PENDING
 internal static class WebpLossless
 {
     private const int LiteralAlphabetSize = 256;
     private const int LengthCodeCount = 24;
     private const int DistanceAlphabetSize = 40;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=E28465
+    // Hairs-Falsified-If: malformed or truncated input to Decode(ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> payload)
     {
         if (payload.Length == 0 || payload[0] != 0x2F)
@@ -90,6 +112,8 @@ internal static class WebpLossless
         return new ImageBuffer(width, height, rgba);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=63A14F
+    // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {
         ArgumentNullException.ThrowIfNull(buffer);
@@ -126,6 +150,9 @@ internal static class WebpLossless
         return output.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=772CB2
+    // Hairs-Falsified-If: malformed or truncated input to DecodeImageData(ref WebpBitReader, int, int, bool) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static uint[] DecodeImageData(ref WebpBitReader reader, int width, int height, bool allowMetaPrefix)
     {
         int colorCacheBits = 0;
@@ -202,6 +229,8 @@ internal static class WebpLossless
         return pixels;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC7315
+    // Hairs-Human:        PENDING
     private static int PrefixCodeToValue(int prefixCode, ref WebpBitReader reader)
     {
         if (prefixCode < 4)
@@ -212,6 +241,8 @@ internal static class WebpLossless
         return offset + reader.ReadBits(extraBits) + 1;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=923C93
+    // Hairs-Human:        PENDING
     private static int DistanceToPlaneCode(int distanceCode, int width)
     {
         if (distanceCode > 120)
@@ -241,6 +272,8 @@ internal static class WebpLossless
         return distance < 1 ? 1 : distance;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8A5DF7
+    // Hairs-Human:        PENDING
     private static void WriteFullLiteralCode(WebpBitWriter writer, int alphabetSize)
     {
         writer.WriteBits(0, 1); // normal code
@@ -255,6 +288,8 @@ internal static class WebpLossless
             writer.WriteBits(i < 256 ? 1 : 0, 1); // code-length symbol 8 or 0
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A8A8B3
+    // Hairs-Human:        PENDING
     private static void WriteSimpleSingleSymbolCode(WebpBitWriter writer, int symbol)
     {
         writer.WriteBits(1, 1); // simple code
@@ -263,9 +298,13 @@ internal static class WebpLossless
         writer.WriteBits(symbol, symbol > 1 ? 8 : 1);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BB20A3
+    // Hairs-Human:        PENDING
     private static void WriteEightBitLiteral(WebpBitWriter writer, byte value) =>
         writer.WriteBits(WebpHuffmanCode.ReverseBits(value, 8), 8);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FF636F
+    // Hairs-Human:        PENDING
     private static bool HasAlpha(ImageBuffer buffer)
     {
         for (int i = 3; i < buffer.Rgba.Length; i += 4)
@@ -277,6 +316,8 @@ internal static class WebpLossless
         return false;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=66CA42
+    // Hairs-Human:        PENDING
     private static void InsertColorCache(uint[]? colorCache, int colorCacheBits, uint pixel)
     {
         if (colorCache is null)
@@ -286,11 +327,17 @@ internal static class WebpLossless
         colorCache[key] = pixel;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A698FD
+    // Hairs-Human:        PENDING
     private static uint Pack(byte alpha, byte red, byte green, byte blue) =>
         ((uint)alpha << 24) | ((uint)red << 16) | ((uint)green << 8) | blue;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D7FACD
+    // Hairs-Human:        PENDING
     private static int DivRoundUp(int value, int divisor) => (value + divisor - 1) / divisor;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82E400
+    // Hairs-Human:        PENDING
     private static uint AddArgb(uint a, uint b) =>
         Pack(
             (byte)(((a >> 24) + (b >> 24)) & 0xFF),
@@ -298,14 +345,24 @@ internal static class WebpLossless
             (byte)(((a >> 8) + (b >> 8)) & 0xFF),
             (byte)((a + b) & 0xFF));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A25AEF
+    // Hairs-Human:        PENDING
     private static byte A(uint pixel) => (byte)(pixel >> 24);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=05E0CC
+    // Hairs-Human:        PENDING
     private static byte R(uint pixel) => (byte)(pixel >> 16);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01607A
+    // Hairs-Human:        PENDING
     private static byte G(uint pixel) => (byte)(pixel >> 8);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4AAB6C
+    // Hairs-Human:        PENDING
     private static byte B(uint pixel) => (byte)pixel;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=96E67A
+    // Hairs-Human:        PENDING
     private readonly struct PrefixCodeGroup(WebpHuffmanCode green, WebpHuffmanCode red, WebpHuffmanCode blue, 
         WebpHuffmanCode alpha, WebpHuffmanCode distance)
     {
@@ -316,13 +373,21 @@ internal static class WebpLossless
         public readonly WebpHuffmanCode Distance = distance;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=05B74A
+    // Hairs-Human:        PENDING
     private abstract class WebpTransform
     {
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DCF7D1
+        // Hairs-Human:        PENDING
         public abstract uint[] Apply(uint[] pixels, ref int width, int height);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9F4AED
+    // Hairs-Human:        PENDING
     private sealed class PredictorTransform(int sizeBits, int transformWidth, uint[] modes) : WebpTransform
     {
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4151DE
+        // Hairs-Human:        PENDING
         public override uint[] Apply(uint[] pixels, ref int width, int height)
         {
             uint[] output = new uint[pixels.Length];
@@ -344,6 +409,8 @@ internal static class WebpLossless
             return output;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2F6BF2
+        // Hairs-Human:        PENDING
         private static uint BorderPredictor(uint[] output, int width, int height, int x, int y)
         {
             _ = height;
@@ -360,6 +427,8 @@ internal static class WebpLossless
             return 0;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E962F3
+        // Hairs-Human:        PENDING
         private static uint Predict(uint[] output, int width, int height, int x, int y, int mode)
         {
             int index = y * width + x;
@@ -388,6 +457,8 @@ internal static class WebpLossless
             };
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2666BA
+        // Hairs-Human:        PENDING
         private static uint Average(uint x, uint y) =>
             Pack(
                 (byte)((A(x) + A(y)) >> 1),
@@ -395,6 +466,8 @@ internal static class WebpLossless
                 (byte)((G(x) + G(y)) >> 1),
                 (byte)((B(x) + B(y)) >> 1));
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=17C7FD
+        // Hairs-Human:        PENDING
         private static uint Select(uint left, uint top, uint topLeft)
         {
             int pA = A(left) + A(top) - A(topLeft);
@@ -406,6 +479,8 @@ internal static class WebpLossless
             return pLeft < pTop ? left : top;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CD4625
+        // Hairs-Human:        PENDING
         private static uint ClampAddSubtractFull(uint left, uint top, uint topLeft) =>
             Pack(
                 Clamp(A(left) + A(top) - A(topLeft)),
@@ -413,6 +488,8 @@ internal static class WebpLossless
                 Clamp(G(left) + G(top) - G(topLeft)),
                 Clamp(B(left) + B(top) - B(topLeft)));
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=147D05
+        // Hairs-Human:        PENDING
         private static uint ClampAddSubtractHalf(uint average, uint topLeft) =>
             Pack(
                 Clamp(A(average) + ((A(average) - A(topLeft)) / 2)),
@@ -420,11 +497,17 @@ internal static class WebpLossless
                 Clamp(G(average) + ((G(average) - G(topLeft)) / 2)),
                 Clamp(B(average) + ((B(average) - B(topLeft)) / 2)));
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=33EE80
+        // Hairs-Human:        PENDING
         private static byte Clamp(int value) => (byte)Math.Clamp(value, 0, 255);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6BE26A
+    // Hairs-Human:        PENDING
     private sealed class ColorTransform(int sizeBits, int transformWidth, uint[] elements) : WebpTransform
     {
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0A3E96
+        // Hairs-Human:        PENDING
         public override uint[] Apply(uint[] pixels, ref int width, int height)
         {
             uint[] output = new uint[pixels.Length];
@@ -447,14 +530,20 @@ internal static class WebpLossless
             return output;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9842B6
+        // Hairs-Human:        PENDING
         private static int ColorTransformDelta(byte transform, byte color) =>
             (unchecked((sbyte)transform) * unchecked((sbyte)color)) >> 5;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C39222
+    // Hairs-Human:        PENDING
     private sealed class SubtractGreenTransform : WebpTransform
     {
         public static SubtractGreenTransform Instance { get; } = new();
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=36B741
+        // Hairs-Human:        PENDING
         public override uint[] Apply(uint[] pixels, ref int width, int height)
         {
             uint[] output = new uint[pixels.Length];
@@ -469,12 +558,16 @@ internal static class WebpLossless
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=90C193
+    // Hairs-Human:        PENDING
     private sealed class ColorIndexingTransform : WebpTransform
     {
         private readonly uint[] _colorTable;
         private readonly int _widthBits;
         private readonly int _outputWidth;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DBCCF9
+        // Hairs-Human:        PENDING
         public ColorIndexingTransform(uint[] colorTable, int widthBits, int outputWidth)
         {
             _colorTable = AccumulateColorTable(colorTable);
@@ -482,6 +575,8 @@ internal static class WebpLossless
             _outputWidth = outputWidth;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CEE895
+        // Hairs-Human:        PENDING
         public override uint[] Apply(uint[] pixels, ref int width, int height)
         {
             uint[] output = new uint[checked(_outputWidth * height)];
@@ -504,6 +599,8 @@ internal static class WebpLossless
             return output;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DA5027
+        // Hairs-Human:        PENDING
         private static uint[] AccumulateColorTable(uint[] colorTable)
         {
             uint[] accumulated = new uint[colorTable.Length];

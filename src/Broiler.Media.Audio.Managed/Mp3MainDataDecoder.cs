@@ -1,8 +1,27 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           11
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         3/3
+// Resource impact:  3/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=840CC7
+// Hairs-Human:        PENDING
 internal sealed class Mp3SpectralGranule(Mp3GranuleInfo info, Mp3Scalefactors scalefactors, short[] coefficients)
 {
     public Mp3GranuleInfo Info { get; } = info;
@@ -10,16 +29,22 @@ internal sealed class Mp3SpectralGranule(Mp3GranuleInfo info, Mp3Scalefactors sc
     public ReadOnlyMemory<short> Coefficients { get; } = coefficients;
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3F36AC
+// Hairs-Human:        PENDING
 internal sealed class Mp3SpectralFrame(Mp3FrameHeader header, Mp3SpectralGranule[] granules)
 {
     public Mp3FrameHeader Header { get; } = header;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C86C13
+    // Hairs-Human:        PENDING
     public int GranuleCount => granules.Length / Header.Channels;
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=659B1D
+    // Hairs-Human:        PENDING
     public Mp3SpectralGranule GetGranule(int granule, int channel) => granules[granule * Header.Channels + channel];
 }
 
-// Broiler-AI:           Origin=AI; IP=Low; Security=High; Resources=ISO/IEC-11172-3; Fingerprint=TBF
-// Broiler-Falsified-If: a granule consumes bits belonging to a subsequent granule or a bad frame is committed to the reservoir
-// Broiler-Human:        PENDING
+// Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3; IP=Low; Security=High; Resources=2; Fingerprint=17F51A
+// Hairs-Falsified-If: a granule consumes bits belonging to a subsequent granule or a bad frame is committed to the reservoir
+// Hairs-Human:        PENDING
 internal sealed class Mp3MainDataDecoder
 {
     private const int MaxReservoir = 511;
@@ -30,6 +55,8 @@ internal sealed class Mp3MainDataDecoder
     private Mp3FrameHeader _previousHeader;
     private bool _hasDecoded;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FB6A83
+    // Hairs-Human:        PENDING
     public void Reset()
     {
         _historyLength = 0;
@@ -39,6 +66,8 @@ internal sealed class Mp3MainDataDecoder
 
     // A null result means that the stream started with a back-pointer to
     // unavailable history. Once a frame has decoded, the same condition is invalid.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5B135E
+    // Hairs-Human:        PENDING
     public Mp3SpectralFrame? Decode(Mp3Frame frame)
     {
         Mp3FrameHeader header = frame.Header;
@@ -79,6 +108,9 @@ internal sealed class Mp3MainDataDecoder
         return result;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=2157E2
+    // Hairs-Falsified-If: malformed or truncated input to DecodeGranules(Mp3Frame, Mp3SideInformation, ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static Mp3SpectralFrame DecodeGranules(Mp3Frame frame, Mp3SideInformation side, ReadOnlySpan<byte> mainData)
     {
         Mp3FrameHeader header = frame.Header;
@@ -103,6 +135,9 @@ internal sealed class Mp3MainDataDecoder
         return new(header, result);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=BB37EA
+    // Hairs-Falsified-If: malformed or truncated input to DecodeCoefficients(ref Mp3BitReader, Mp3GranuleInfo) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static short[] DecodeCoefficients(ref Mp3BitReader bits, Mp3GranuleInfo info)
     {
         var coefficients = new short[Mp3GranuleInfo.SpectralLines];
@@ -122,6 +157,8 @@ internal sealed class Mp3MainDataDecoder
         return coefficients;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2774DE
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(string message, long offset) =>
         new(new MediaError(MediaErrorCode.InvalidData, message, byteOffset: offset));
 }

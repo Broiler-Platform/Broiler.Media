@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   24
+// Annotated:        24/24
+// Exempt:           6
+// Human-reviewed:   0/24
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       24
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.IO;
 using System.Threading;
@@ -7,6 +24,8 @@ using Broiler.Media.Containers.Mp3;
 namespace Broiler.Media.Audio.Managed;
 
 /// <summary>Streams MPEG Layer III audio as interleaved signed 16-bit or float32 PCM.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FBE1BB
+// Hairs-Human:        PENDING
 public sealed class Mp3AudioCodec : AudioCodec
 {
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(
@@ -14,14 +33,20 @@ public sealed class Mp3AudioCodec : AudioCodec
         MediaCodecCapabilities.Decode | MediaCodecCapabilities.Streaming,
         [new MediaFormatDescriptor("MP3", ["audio/mpeg", "audio/mp3", "audio/x-mp3"], [".mp3"], ["mp3"])]);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7FD9C8
+    // Hairs-Human:        PENDING
     public Mp3AudioCodec() : base(CodecDescriptor) { }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=36D33E
+    // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         return ValueTask.FromResult(Mp3FrameReader.Probe(request.Prefix.Span, request.Hints));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F61102
+    // Hairs-Human:        PENDING
     public override MediaTrackSupportResult ProbeTrack(MediaKind kind, string codecId,
         ReadOnlyMemory<byte> codecConfiguration = default)
     {
@@ -35,6 +60,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         return MediaTrackSupportResult.Supported();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E0345
+    // Hairs-Human:        PENDING
     public override IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
         AudioDecodeOptions? options = null)
     {
@@ -54,6 +81,8 @@ public sealed class Mp3AudioCodec : AudioCodec
     /// rewound after inspection. Forward-only inspection consumes its initial
     /// lookahead and may leave duration and frame count unknown.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E70C04
+    // Hairs-Human:        PENDING
     public override async ValueTask<AudioStreamInfo> GetInfoAsync(MediaInput input,
         AudioDecodeOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -102,6 +131,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=480E69
+    // Hairs-Human:        PENDING
     public override async ValueTask DecodeAsync(MediaInput input, IAudioOutput output,
         AudioDecodeOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -158,6 +189,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=446ECB
+    // Hairs-Human:        PENDING
     private static async ValueTask<AudioStart> ReadStartAsync(Mp3FrameReader reader, CancellationToken cancellationToken)
     {
         Mp3Frame first = await reader.ReadFrameAsync(cancellationToken).ConfigureAwait(false)
@@ -171,6 +204,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         return new(audio, first, metadata);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F7FD06
+    // Hairs-Human:        PENDING
     private static async ValueTask<long> CountDecodedFramesAsync(Mp3FrameReader reader, AudioStart start,
         AudioDecodeOptions options, CancellationToken cancellationToken)
     {
@@ -192,6 +227,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         return CountTrimmedFrames(start.Metadata, header, frames, skipped);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8A476D
+    // Hairs-Human:        PENDING
     private static long CountTrimmedFrames(Mp3Metadata metadata, Mp3FrameHeader header, long frames, long skipped)
     {
         long skippedSamples = skipped * header.SamplesPerFrame;
@@ -199,6 +236,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         return Math.Max(0, frames * header.SamplesPerFrame - firstSample - metadata.EndTrim);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E2626E
+    // Hairs-Human:        PENDING
     private static void ValidateCompletion(AudioStart start, long frames, bool decoded)
     {
         if (!decoded)
@@ -208,6 +247,8 @@ public sealed class Mp3AudioCodec : AudioCodec
             throw new MediaException(Error(MediaErrorCode.InvalidData, "MP3 audio frame count differs from its gapless tag.", start.MetadataFrame?.Offset));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0DD999
+    // Hairs-Human:        PENDING
     private static void ValidateChannels(Mp3Frame frame, Mp3FrameHeader first)
     {
         if (frame.Header.Channels != first.Channels)
@@ -215,18 +256,24 @@ public sealed class Mp3AudioCodec : AudioCodec
                 "The MP3 output channel count changed within the stream.", frame.Offset));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ADB664
+    // Hairs-Human:        PENDING
     private static void ValidateEncodedLength(Stream stream, long? position, MediaLimits limits)
     {
         if (position is long start && stream.Length - start > limits.MaxEncodedBytes)
             throw new MediaException(Error(MediaErrorCode.LimitExceeded, "MP3 encoded byte limit exceeded.", limits.MaxEncodedBytes));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B57A79
+    // Hairs-Human:        PENDING
     private static void ValidateFormat(AudioSampleFormat format)
     {
         if (format is not (AudioSampleFormat.PcmS16Interleaved or AudioSampleFormat.Float32Interleaved))
             throw new MediaException(Error(MediaErrorCode.UnsupportedFormat, $"MP3 decode cannot output {format}."));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=77584E
+    // Hairs-Human:        PENDING
     private static async ValueTask CompleteOutputAsync(IAudioOutput output, CancellationToken cancellationToken)
     {
         try
@@ -239,6 +286,8 @@ public sealed class Mp3AudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB55B4
+    // Hairs-Human:        PENDING
     private static async ValueTask SignalFailureAsync(IAudioOutput output, MediaError error)
     {
         try
@@ -251,14 +300,22 @@ public sealed class Mp3AudioCodec : AudioCodec
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9B64C4
+    // Hairs-Human:        PENDING
     internal static MediaError Error(MediaErrorCode code, string message, long? offset = null) =>
         new(code, message, CodecDescriptor.Id, offset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3E09C
+    // Hairs-Human:        PENDING
     private static MediaError WithCodecId(MediaError error) =>
         error.CodecId is not null ? error : Error(error.Code, error.Message, error.ByteOffset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2EAFD8
+    // Hairs-Human:        PENDING
     private readonly record struct AudioStart(Mp3Frame FirstAudio, Mp3Frame? MetadataFrame, Mp3Metadata Metadata);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6D84B8
+    // Hairs-Human:        PENDING
     private sealed class Mp3PacketDecoder(AudioDecodeOptions options) : IAudioPacketDecoder
     {
         private readonly Mp3PcmDecoder _decoder = new();
@@ -267,10 +324,14 @@ public sealed class Mp3AudioCodec : AudioCodec
         private long _offset;
         private bool _disposed;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C7DCE8
+        // Hairs-Human:        PENDING
         public AudioStreamInfo StreamInfo => _firstHeader is { } header
             ? new AudioStreamInfo(header.SampleRate, header.Channels, options.OutputSampleFormat)
             : new AudioStreamInfo(44_100, 2, options.OutputSampleFormat);
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=953D6B
+        // Hairs-Human:        PENDING
         public async ValueTask DecodePacketAsync(ReadOnlyMemory<byte> payload, TimeSpan? timestamp, IAudioOutput output,
             CancellationToken cancellationToken = default)
         {
@@ -308,6 +369,8 @@ public sealed class Mp3AudioCodec : AudioCodec
             }
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2EE612
+        // Hairs-Human:        PENDING
         public ValueTask CompleteAsync(IAudioOutput output, CancellationToken cancellationToken = default)
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
@@ -315,6 +378,8 @@ public sealed class Mp3AudioCodec : AudioCodec
             return CompleteOutputAsync(output, cancellationToken);
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=27815C
+        // Hairs-Human:        PENDING
         public void Dispose()
         {
             _disposed = true;

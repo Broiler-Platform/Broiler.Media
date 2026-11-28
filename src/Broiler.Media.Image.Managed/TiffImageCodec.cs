@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   13
+// Annotated:        13/13
+// Exempt:           6
+// Human-reviewed:   0/13
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         3/3
+// Resource impact:  6/10 max
+// Unverified:       13
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Threading;
@@ -9,6 +26,8 @@ namespace Broiler.Media.Image.Managed;
 /// Decodes the first image of a classic TIFF with chunky 8-bit RGB or RGBA strips,
 /// uncompressed, LZW or PackBits, with or without horizontal differencing.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=59D67B
+// Hairs-Human:        PENDING
 public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
 {
     public static MediaCodecDescriptor CodecDescriptor { get; } = new(
@@ -17,6 +36,8 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
 
     private const uint Uncompressed = 1, Lzw = 5, PackBits = 32773;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E73B12
+    // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -28,6 +49,9 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
             : MediaProbeResult.NoMatch(MediaKind.Image));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=AFA6C6
+    // Hairs-Falsified-If: malformed or truncated input to DecodeCore(ReadOnlySpan<byte>, ImageDecodeOptions) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options)
     {
         var directory = new Directory(data);
@@ -103,6 +127,9 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
     /// the end code, at the end of the input, or once <paramref name="expected"/>
     /// bytes are out; a short result is returned short.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=906150
+    // Hairs-Falsified-If: malformed or truncated input to DecodeLzw(ReadOnlySpan<byte>, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     internal static byte[] DecodeLzw(ReadOnlySpan<byte> input, int expected)
     {
         const int Clear = 256, End = 257, First = 258, MaxCodes = 4096;
@@ -165,6 +192,9 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
     }
 
     /// <summary>PackBits (TIFF 6.0, section 9): a count byte, then literal bytes or one byte repeated.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=7B9C5B
+    // Hairs-Falsified-If: malformed or truncated input to DecodePackBits(ReadOnlySpan<byte>, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     internal static byte[] DecodePackBits(ReadOnlySpan<byte> input, int expected)
     {
         var output = new byte[expected];
@@ -188,8 +218,12 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
         return written == expected ? output : output[..written];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E03367
+    // Hairs-Human:        PENDING
     private readonly record struct Entry(uint Count, int Size, int Offset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E53586
+    // Hairs-Human:        PENDING
     private readonly ref struct Directory
     {
         private readonly ReadOnlySpan<byte> _data;
@@ -197,6 +231,8 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
         private readonly int _offset;
         private readonly int _count;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3ADD21
+        // Hairs-Human:        PENDING
         public Directory(ReadOnlySpan<byte> data)
         {
             _data = data;
@@ -212,6 +248,8 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
                 throw new FormatException("TIFF image directory is truncated.");
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=279D87
+        // Hairs-Human:        PENDING
         public Entry Find(int tag)
         {
             for (int index = 0; index < _count; index++)
@@ -230,20 +268,28 @@ public sealed class TiffImageCodec() : ImageCodec(CodecDescriptor)
             return default;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CFA016
+        // Hairs-Human:        PENDING
         public uint Scalar(int tag, uint fallback = 0)
         {
             Entry entry = Find(tag);
             return entry.Count == 1 ? Value(entry, 0) : fallback;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CDB975
+        // Hairs-Human:        PENDING
         public uint Value(Entry entry, uint index)
         {
             int offset = entry.Offset + (int)index * entry.Size;
             return entry.Size == 2 ? Read16(offset) : Read32(offset);
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=725E70
+        // Hairs-Human:        PENDING
         private ushort Read16(int offset) => _little
             ? BinaryPrimitives.ReadUInt16LittleEndian(_data[offset..]) : BinaryPrimitives.ReadUInt16BigEndian(_data[offset..]);
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=068D50
+        // Hairs-Human:        PENDING
         private uint Read32(int offset) => _little
             ? BinaryPrimitives.ReadUInt32LittleEndian(_data[offset..]) : BinaryPrimitives.ReadUInt32BigEndian(_data[offset..]);
     }

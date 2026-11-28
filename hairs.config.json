@@ -13,12 +13,21 @@
     "src/Broiler.Media.Image.Managed/Broiler.Media.Image.Managed.csproj",
     "src/Broiler.Media.All/Broiler.Media.All.csproj"
   ],
-  "exemptionPredicate": "owning-component",
   "exclude": [],
+  "exemptionPredicate": "owning-component",
+  "namedValues": "watched",
+  "criteriaBelowHigh": "refused",
   "spdx": {
     "copyright": ["2026 Broiler Platform contributors"],
     "license": "Apache-2.0"
   },
   "spdxOverrides": [],
-  "regenerateCommand": "dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assurance generate --root Broiler.Media"
+  "artefacts": {
+    "report": "CODE-ASSURANCE.md",
+    "humanReview": "HUMAN_REVIEW.md",
+    "manifest": "hairs.manifest.json"
+  },
+  "forbidDirectives": false,
+  "forgeryVocabulary": "narrow",
+  "regenerateCommand": "dotnet tool run hairs -- assurance generate --root ."
 }

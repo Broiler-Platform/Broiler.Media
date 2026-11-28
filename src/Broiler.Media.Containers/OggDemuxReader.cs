@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   23
+// Annotated:        23/23
+// Exempt:           28
+// Human-reviewed:   0/23
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  6/10 max
+// Unverified:       23
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
@@ -7,6 +24,8 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8B31E6
+// Hairs-Human:        PENDING
 internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : IDemuxReader
 {
     private readonly Dictionary<uint, LogicalStream> _streams = new();
@@ -20,8 +39,12 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
     private int _pendingBytes;
     private int _metadataBytes;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=469E8C
+    // Hairs-Human:        PENDING
     public IReadOnlyList<DemuxTrack> Tracks => _tracks.ToArray();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4C71EE
+    // Hairs-Human:        PENDING
     public static async ValueTask<OggDemuxReader> OpenAsync(Stream stream, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, CancellationToken cancellationToken = default)
     {
@@ -32,6 +55,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return reader;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C8B888
+    // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -43,6 +68,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return packet;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=259CD4
+    // Hairs-Human:        PENDING
     private async ValueTask FillAsync(CancellationToken cancellationToken)
     {
         while (_ready.Count == 0 && !_atEnd)
@@ -60,6 +87,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3DD05A
+    // Hairs-Human:        PENDING
     private void ProcessPage(OggPage page, CancellationToken cancellationToken)
     {
         bool bos = page.Flags.HasFlag(OggPageFlags.BeginningOfStream);
@@ -130,6 +159,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8603C7
+    // Hairs-Human:        PENDING
     private static int PacketDuration(LogicalStream stream, ReadOnlySpan<byte> packet, OggPage page, CancellationToken ct)
     {
         if (stream.Flac is { } flac)
@@ -142,6 +173,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
             OpusPacketTiming.DurationAt48Khz(packet, page.Offset);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1F26C
+    // Hairs-Human:        PENDING
     private LogicalStream StartStream(OggPage page)
     {
         if (_active == 0 && _streams.Count != 0)
@@ -162,6 +195,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return stream;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7F25D5
+    // Hairs-Human:        PENDING
     private LogicalStream FindStream(OggPage page)
     {
         _bosPhase = false;
@@ -170,6 +205,9 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return stream;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=322F59
+    // Hairs-Falsified-If: malformed or truncated input to Complete(LogicalStream, ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     private static byte[] Complete(LogicalStream stream, ReadOnlySpan<byte> tail)
     {
         if (stream.Partial is not { } partial)
@@ -183,6 +221,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return result;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8C90E1
+    // Hairs-Human:        PENDING
     private void ReadHeader(LogicalStream stream, byte[] packet, OggPage page, CancellationToken cancellationToken)
     {
         if (stream.HeaderStage == 0)
@@ -214,6 +254,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         stream.HeaderStage++;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BFE78A
+    // Hairs-Human:        PENDING
     private void ReadFlacMetadata(LogicalStream stream, ReadOnlySpan<byte> block, OggPage page, CancellationToken ct)
     {
         if (block.Length < 4 || (block[0] & 127) is 0 or 127 ||
@@ -232,6 +274,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
             Publish(stream, stream.Identification.AsSpan(17).ToArray());
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0E6E4A
+    // Hairs-Human:        PENDING
     private static void ReadComments(ReadOnlySpan<byte> packet, ReadOnlySpan<byte> signature, bool framingBit,
         OggPage page, CancellationToken cancellationToken)
     {
@@ -255,6 +299,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
             throw Invalid(page, "Missing Vorbis comment framing bit.");
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=268B6B
+    // Hairs-Human:        PENDING
     private static ReadOnlySpan<byte> SkipCommentString(ReadOnlySpan<byte> bytes, OggPage page)
     {
         if (bytes.Length < 4)
@@ -265,6 +311,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return bytes[(4 + (int)length)..];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0F7DC0
+    // Hairs-Human:        PENDING
     private static void Identify(LogicalStream stream, byte[] packet, OggPage page)
     {
         ReadOnlySpan<byte> header = packet;
@@ -322,6 +370,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         stream.Identification = packet;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4B1C81
+    // Hairs-Human:        PENDING
     private void Publish(LogicalStream stream, byte[] config)
     {
         _tracks.Add(new DemuxTrack(stream.Id, MediaKind.Audio, stream.Codec, new DemuxTimeBase(1, stream.SampleRate), config));
@@ -329,6 +379,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         stream.Comment = [];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4A9AE3
+    // Hairs-Human:        PENDING
     private byte[] PackVorbisHeaders(byte[] identification, byte[] comment, byte[] setup, OggPage page)
     {
         int prefixSize = 3 + identification.Length / 255 + comment.Length / 255;
@@ -346,6 +398,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return config;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5CE91F
+    // Hairs-Human:        PENDING
     private static int WriteLacing(byte[] bytes, int offset, int size)
     {
         while (size >= 255)
@@ -357,6 +411,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         return offset;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DA28D0
+    // Hairs-Human:        PENDING
     private void QueuePackets(LogicalStream stream, List<(byte[] Bytes, int Duration)> packets, OggPage page, bool eos)
     {
         if (page.GranulePosition < 0)
@@ -388,6 +444,8 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         stream.NextGranule = granule;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6CF3FB
+    // Hairs-Human:        PENDING
     private void ChargeBytes(LogicalStream stream, int bytes, OggPage page)
     {
         if (bytes > limits.MaxPendingPacketBytes - _pendingBytes)
@@ -401,11 +459,17 @@ internal sealed class OggDemuxReader(OggPageReader pages, DemuxLimits limits) : 
         _pendingBytes += bytes;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3898A7
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(OggPage page, string message) => ContainerStream.Invalid(message, page.Offset);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=952145
+    // Hairs-Human:        PENDING
     private static MediaException Limit(OggPage page, string message) =>
         new(new MediaError(MediaErrorCode.LimitExceeded, message, byteOffset: page.Offset));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EB2BA0
+    // Hairs-Human:        PENDING
     private sealed class LogicalStream(DemuxTrackId id)
     {
         public DemuxTrackId Id { get; } = id;

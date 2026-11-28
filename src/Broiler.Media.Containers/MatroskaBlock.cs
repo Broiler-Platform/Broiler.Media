@@ -1,18 +1,44 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           0
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  3/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 
 namespace Broiler.Media.Containers;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BC7EDB
+// Hairs-Human:        PENDING
 internal readonly record struct MatroskaPacket(uint Track, long? Pts, long? Duration, bool Sync, long Offset, int Size,
     long Cluster, long BlockRelative, ulong BlockNumber, long CueTime)
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=64DF2A
+    // Hairs-Human:        PENDING
     public DemuxPacket ToPacket(MatroskaTrack track, ReadOnlyMemory<byte> bytes) =>
         new(track.Descriptor.Id, track.Descriptor.Kind == MediaKind.Audio ? Pts : null, Pts, Duration, Sync, bytes);
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=983628
+// Hairs-Human:        PENDING
 internal static class MatroskaBlock
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=AB4BD9
+    // Hairs-Falsified-If: malformed or truncated input to Parse(byte[], MatroskaElement, MatroskaElement, long, ulong, long, long, Dictionary<uint, MatroskaTrack>, bool?, long?, long) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
+    // Hairs-Human:        PENDING
     public static MatroskaPacket[] Parse(byte[] bytes, MatroskaElement element, MatroskaElement cluster,
         long blockOffset, ulong blockNumber, long clusterTime, long timestampScale, Dictionary<uint, MatroskaTrack> tracks,
         bool? groupSync, long? durationTicks, long padding)
@@ -74,6 +100,8 @@ internal static class MatroskaBlock
         return packets;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C30ABF
+    // Hairs-Human:        PENDING
     private static long? ReadFrameDuration(ReadOnlySpan<byte> frame, MatroskaTrack track, long offset)
     {
         if (track.DefaultDuration != 0)
@@ -83,9 +111,13 @@ internal static class MatroskaBlock
         return null;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=916345
+    // Hairs-Human:        PENDING
     private static long ReadOpusDuration(ReadOnlySpan<byte> frame, long offset) =>
         OpusPacketTiming.DurationAt48Khz(frame, offset) * 1_000_000_000L / 48_000;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AD6078
+    // Hairs-Human:        PENDING
     private static int ReadSizes(ReadOnlySpan<byte> data, ref int offset, int lace, Span<int> sizes, long blockOffset)
     {
         if (lace == 0)
@@ -138,6 +170,8 @@ internal static class MatroskaBlock
         return count;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D68F34
+    // Hairs-Human:        PENDING
     private static ulong ReadVint(ReadOnlySpan<byte> data, ref int offset, long blockOffset, out int width)
     {
         if (!EbmlElementHeader.TryReadVint(data[offset..], 8, out ulong value, out width))
@@ -146,5 +180,7 @@ internal static class MatroskaBlock
         return value;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B4512A
+    // Hairs-Human:        PENDING
     private static MediaException Invalid(string message, long offset) => MatroskaMetadata.Invalid(message, offset);
 }
