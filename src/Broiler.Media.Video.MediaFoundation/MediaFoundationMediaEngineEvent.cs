@@ -17,6 +17,6 @@
 
 namespace Broiler.Media.Video.MediaFoundation;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=981AAC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=981AAC
 // Hairs-Human:        PENDING
 internal readonly record struct MediaFoundationMediaEngineEvent(MediaFoundationMediaEngineEventKind Kind, nuint Param1, uint Param2);

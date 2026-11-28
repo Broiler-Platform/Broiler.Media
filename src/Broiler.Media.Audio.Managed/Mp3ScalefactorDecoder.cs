@@ -20,7 +20,7 @@ using Broiler.Media.Containers.Mp3;
 
 namespace Broiler.Media.Audio.Managed;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=06ECC5
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=06ECC5
 // Hairs-Human:        PENDING
 internal sealed class Mp3Scalefactors(byte[] values, byte[]? intensityPositions, int longBandCount, bool preflag, bool intensityScale)
 {
@@ -35,13 +35,13 @@ internal sealed class Mp3Scalefactors(byte[] values, byte[]? intensityPositions,
     public bool IntensityScale { get; } = intensityScale;
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3184FE
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3184FE
 // Hairs-Human:        PENDING
 internal static class Mp3ScalefactorDecoder
 {
     public const byte NoIntensityPosition = byte.MaxValue;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=4122C0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=4122C0
     // Hairs-Falsified-If: malformed or truncated input to Read(ref Mp3BitReader, Mp3FrameHeader, Mp3GranuleInfo, int, int, Mp3Scalefactors?, long) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static Mp3Scalefactors Read(ref Mp3BitReader bits, Mp3FrameHeader header, Mp3GranuleInfo info,
@@ -78,7 +78,7 @@ internal static class Mp3ScalefactorDecoder
             intensityScale: intensity && (info.ScalefactorCompress & 1) != 0);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=87C369
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=87C369
     // Hairs-Human:        PENDING
     private static void ReadMpeg1(ref Mp3BitReader bits, Mp3GranuleInfo info, int scfsi,
         Mp3Scalefactors? previous, byte[] values, long offset)
@@ -116,7 +116,7 @@ internal static class Mp3ScalefactorDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=50A7F4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=50A7F4
     // Hairs-Falsified-If: malformed or truncated input to ReadLsf(ref Mp3BitReader, Mp3GranuleInfo, byte[], byte[]?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private static bool ReadLsf(ref Mp3BitReader bits, Mp3GranuleInfo info, byte[] values, byte[]? positions)
@@ -158,7 +158,7 @@ internal static class Mp3ScalefactorDecoder
         return partition == 2;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=43877B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=43877B
     // Hairs-Human:        PENDING
     private static int GetLsfWidths(int compress, bool intensity, Span<int> widths)
     {
@@ -211,7 +211,7 @@ internal static class Mp3ScalefactorDecoder
         return 5;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=36A577
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=36A577
     // Hairs-Human:        PENDING
     private static void SetLastRangeWidths(int value, Span<int> widths)
     {

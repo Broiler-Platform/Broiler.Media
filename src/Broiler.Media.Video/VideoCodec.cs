@@ -21,11 +21,11 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30B917
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=30B917
 // Hairs-Human:        PENDING
 public abstract class VideoCodec : MediaCodec
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3637C0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3637C0
     // Hairs-Human:        PENDING
     protected VideoCodec(MediaCodecDescriptor descriptor) : base(descriptor)
     {
@@ -33,12 +33,12 @@ public abstract class VideoCodec : MediaCodec
             throw new ArgumentException("Video codecs must use MediaKind.Video descriptors.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=25F027
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=25F027
     // Hairs-Human:        PENDING
     public abstract ValueTask<VideoStreamInfo> GetInfoAsync(MediaInput input,
         VideoDecodeOptions? options = null, CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=88062D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=88062D
     // Hairs-Human:        PENDING
     public abstract ValueTask<IVideoSession> OpenSessionAsync(MediaInput input, IVideoOutput output, 
         VideoSessionOptions? options = null, CancellationToken cancellationToken = default);

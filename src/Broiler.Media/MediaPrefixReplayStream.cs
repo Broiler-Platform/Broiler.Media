@@ -22,7 +22,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3D27A0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3D27A0
 // Hairs-Human:        PENDING
 public sealed class MediaPrefixReplayStream : Stream
 {
@@ -34,7 +34,7 @@ public sealed class MediaPrefixReplayStream : Stream
     private bool _tailEnded;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=6E936A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=6E936A
     // Hairs-Human:        PENDING
     public MediaPrefixReplayStream(ReadOnlyMemory<byte> prefix, Stream tail, bool leaveOpen = true)
     {
@@ -47,7 +47,7 @@ public sealed class MediaPrefixReplayStream : Stream
         _leaveOpen = leaveOpen;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2AFD1B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=2AFD1B
     // Hairs-Human:        PENDING
     public override bool CanRead => !_disposed && _tail.CanRead;
 
@@ -57,7 +57,7 @@ public sealed class MediaPrefixReplayStream : Stream
 
     public override long Length => throw new NotSupportedException();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=23FD2C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=23FD2C
     // Hairs-Human:        PENDING
     public override long Position
     {
@@ -65,13 +65,13 @@ public sealed class MediaPrefixReplayStream : Stream
         set => throw new NotSupportedException();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2CCA5F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=2CCA5F
     // Hairs-Human:        PENDING
     public override void Flush()
     {
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=355766
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=355766
     // Hairs-Human:        PENDING
     public override int Read(byte[] buffer, int offset, int count)
     {
@@ -79,7 +79,7 @@ public sealed class MediaPrefixReplayStream : Stream
         return Read(buffer.AsSpan(offset, count));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1FBBF7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=1FBBF7
     // Hairs-Human:        PENDING
     public override int Read(Span<byte> buffer)
     {
@@ -92,7 +92,7 @@ public sealed class MediaPrefixReplayStream : Stream
         return _tail.Read(buffer);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DD35E6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DD35E6
     // Hairs-Human:        PENDING
     public override int ReadByte()
     {
@@ -104,7 +104,7 @@ public sealed class MediaPrefixReplayStream : Stream
         return _tail.ReadByte();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A904D6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=A904D6
     // Hairs-Human:        PENDING
     public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
@@ -124,7 +124,7 @@ public sealed class MediaPrefixReplayStream : Stream
 
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=99914E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=99914E
     // Hairs-Human:        PENDING
     protected override void Dispose(bool disposing)
     {
@@ -137,7 +137,7 @@ public sealed class MediaPrefixReplayStream : Stream
 
     // Retain a partially read probe even when cancellation or the input
     // interrupts it. Repeated probes reuse the same prefix and tail stream.
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FD0DCD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=FD0DCD
     // Hairs-Human:        PENDING
     internal async ValueTask<ReadOnlyMemory<byte>> PeekAsync(int maxBytes, CancellationToken cancellationToken)
     {
@@ -176,7 +176,7 @@ public sealed class MediaPrefixReplayStream : Stream
         return _prefix.AsSpan(_prefixOffset, Math.Min(remaining, maxBytes)).ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5D39B4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=5D39B4
     // Hairs-Human:        PENDING
     private int ReadPrefix(Span<byte> destination)
     {
@@ -190,7 +190,7 @@ public sealed class MediaPrefixReplayStream : Stream
         return count;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0A45A6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=0A45A6
     // Hairs-Human:        PENDING
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(_disposed, this);
 }

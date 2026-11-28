@@ -26,12 +26,12 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>Writes Matroska and WebM streams from elementary packets on seekable or forward-only outputs.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=44C476
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=44C476
 // Hairs-Human:        PENDING
 public sealed class MatroskaMuxWriter : IMuxWriter
 {
     private const long NanosecondsPerSecond = 1_000_000_000L;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=02F509
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=02F509
     // Hairs-Human:        PENDING
     private static readonly byte[] UnknownLength = [0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff];
 
@@ -56,7 +56,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
     private bool _faulted;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=792854
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=792854
     // Hairs-Human:        PENDING
     private MatroskaMuxWriter(Stream stream, MuxOptions options, IReadOnlyList<MuxTrackDefinition> tracks,
         Dictionary<uint, TrackState> trackMap, long segmentSizeOffset, long segmentPayloadOffset, long bytesWritten)
@@ -74,7 +74,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
     public IReadOnlyList<MuxTrackDefinition> Tracks { get; }
 
     /// <summary>Creates a Matroska or WebM writer and writes the EBML header, Segment Info, and Tracks.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1AB28B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=1AB28B
     // Hairs-Falsified-If: malformed or truncated input to CreateAsync(Stream, IReadOnlyList<MuxTrackDefinition>, MuxOptions?, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static async ValueTask<MatroskaMuxWriter> CreateAsync(Stream output, IReadOnlyList<MuxTrackDefinition> tracks,
@@ -128,7 +128,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             baseOffset + segmentSizeRelative, baseOffset + segmentPayloadRelative, preamble.Length);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AF7CFD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=AF7CFD
     // Hairs-Human:        PENDING
     public async ValueTask WritePacketAsync(DemuxPacket packet, CancellationToken cancellationToken = default)
     {
@@ -223,7 +223,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EA2DF0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=EA2DF0
     // Hairs-Human:        PENDING
     public async ValueTask CompleteAsync(CancellationToken cancellationToken = default)
     {
@@ -272,7 +272,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=945BBE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=945BBE
     // Hairs-Human:        PENDING
     public async ValueTask DisposeAsync()
     {
@@ -284,7 +284,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             await _stream.DisposeAsync().ConfigureAwait(false);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A9F7D0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A9F7D0
     // Hairs-Human:        PENDING
     private void EnsureWritable()
     {
@@ -295,7 +295,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             throw new InvalidOperationException("The mux writer has already been completed.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3DA21C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3DA21C
     // Hairs-Human:        PENDING
     private bool ShouldRecordCue(TrackState state, bool? isSync)
     {
@@ -304,7 +304,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return _audioOnly && _blockNumber == 1 && isSync != false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D6005D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=D6005D
     // Hairs-Human:        PENDING
     private async ValueTask OpenClusterAsync(long clusterTimeTicks, CancellationToken cancellationToken)
     {
@@ -325,7 +325,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         _hasCluster = true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7A3821
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=7A3821
     // Hairs-Human:        PENDING
     private async ValueTask CloseClusterAsync(CancellationToken cancellationToken)
     {
@@ -342,7 +342,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         _hasCluster = false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=805321
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=805321
     // Hairs-Human:        PENDING
     private async ValueTask WriteBytesAsync(byte[] bytes, CancellationToken cancellationToken)
     {
@@ -350,7 +350,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         _bytesWritten += bytes.Length;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3D18C3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3D18C3
     // Hairs-Human:        PENDING
     private byte[] BuildBlockElement(TrackState state, short relativeTicks, bool? isSync, long? durationNs,
         ReadOnlySpan<byte> payload, out long elementOffsetInCluster)
@@ -414,7 +414,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return _scratch.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=74436F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=74436F
     // Hairs-Human:        PENDING
     private static byte[] BuildPreamble(MuxOptions options, MuxTrackDefinition[] tracks, Dictionary<uint, TrackState> map,
         out long segmentSizeRelative, out long segmentPayloadRelative)
@@ -499,7 +499,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return output.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5994AB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=5994AB
     // Hairs-Human:        PENDING
     private static byte[] BuildCues(List<CueEntry> cues)
     {
@@ -530,7 +530,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return element.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2970AC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=2970AC
     // Hairs-Human:        PENDING
     private static string MapCodecId(MuxTrackDefinition track, bool webm)
     {
@@ -555,7 +555,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return mapped;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=171E95
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=171E95
     // Hairs-Human:        PENDING
     private static bool AllAudio(IReadOnlyList<MuxTrackDefinition> tracks)
     {
@@ -567,7 +567,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B9FCFB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B9FCFB
     // Hairs-Human:        PENDING
     private static long ToNanoseconds(long ticks, DemuxTimeBase timeBase)
     {
@@ -579,7 +579,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return (long)ns;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EFD22E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=EFD22E
     // Hairs-Human:        PENDING
     private static long ScaleToTicks(long nanoseconds, long timestampScale)
     {
@@ -589,7 +589,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return ticks;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=602870
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=602870
     // Hairs-Human:        PENDING
     private static long CheckedAdd(long a, long b, string message)
     {
@@ -599,7 +599,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return (long)sum;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A07C6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3A07C6
     // Hairs-Human:        PENDING
     private static long CheckedSubtract(long a, long b)
     {
@@ -607,7 +607,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         return diff < long.MinValue ? long.MinValue : diff > long.MaxValue ? long.MaxValue : (long)diff;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=73CF54
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=73CF54
     // Hairs-Human:        PENDING
     private static void WriteId(Stream output, uint id)
     {
@@ -616,7 +616,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             output.WriteByte((byte)(id >> (i * 8)));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01DAF1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=01DAF1
     // Hairs-Human:        PENDING
     private static byte VintWidth(ulong value)
     {
@@ -629,7 +629,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         throw new MediaException(new MediaError(MediaErrorCode.InvalidData, "EBML integer exceeds 56 bits."));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE8151
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=CE8151
     // Hairs-Human:        PENDING
     private static void WriteSize(Stream output, ulong size)
     {
@@ -637,7 +637,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         WriteVintValue(output, size, width);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=536943
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=536943
     // Hairs-Human:        PENDING
     private static void WriteVintValue(Stream output, ulong value, byte width)
     {
@@ -646,7 +646,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             output.WriteByte((byte)(encoded >> (i * 8)));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1AA21F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1AA21F
     // Hairs-Human:        PENDING
     private static void WriteSize8(Span<byte> destination, long size)
     {
@@ -654,7 +654,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         BinaryPrimitives.WriteUInt64BigEndian(destination, encoded);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=BEC606
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; CS=8; CL=4; Fingerprint=BEC606
     // Hairs-Human:        PENDING
     private static void WriteInt16BigEndian(Stream output, short value)
     {
@@ -663,7 +663,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         output.Write(bytes);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=224D32
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=224D32
     // Hairs-Human:        PENDING
     private static void WriteUnsignedElement(Stream output, uint id, ulong value)
     {
@@ -683,7 +683,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             output.WriteByte((byte)(value >> (i * 8)));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=51E085
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=51E085
     // Hairs-Human:        PENDING
     private static void WriteSignedElement(Stream output, uint id, long value)
     {
@@ -702,7 +702,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
             output.WriteByte((byte)(value >> (i * 8)));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=75D9DA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; CS=8; CL=4; Fingerprint=75D9DA
     // Hairs-Human:        PENDING
     private static void WriteFloat64Element(Stream output, uint id, double value)
     {
@@ -713,12 +713,12 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         output.Write(bytes);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5C14A5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=5C14A5
     // Hairs-Human:        PENDING
     private static void WriteAsciiElement(Stream output, uint id, string value) =>
         WriteBytesElement(output, id, Encoding.ASCII.GetBytes(value));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=797148
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=797148
     // Hairs-Human:        PENDING
     private static void WriteBytesElement(Stream output, uint id, ReadOnlySpan<byte> value)
     {
@@ -727,7 +727,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         output.Write(value);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B060A9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B060A9
     // Hairs-Human:        PENDING
     private sealed class TrackState(MuxTrackDefinition definition, string matroskaCodecId)
     {
@@ -737,7 +737,7 @@ public sealed class MatroskaMuxWriter : IMuxWriter
         public long? LastAnchorNs { get; set; }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C6AE92
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=C6AE92
     // Hairs-Human:        PENDING
     private readonly record struct CueEntry(uint Track, long TimeTicks, long ClusterPosition,
         long RelativePosition, ulong BlockNumber);

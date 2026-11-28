@@ -25,12 +25,12 @@ using System.Runtime.Versioning;
 
 namespace Broiler.Media.Video.MediaFoundation;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=85BAC6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=85BAC6
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMediaEngine
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2EB7A1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2EB7A1
     // Hairs-Human:        PENDING
     private static readonly StrategyBasedComWrappers s_comWrappers = new();
 
@@ -40,7 +40,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
     private object? _attributesObject;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B9B6DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=B9B6DF
     // Hairs-Human:        PENDING
     private MediaFoundationMediaEngine(IMFMediaEngine engine, object factoryObject, object attributesObject, MediaEngineNotify notify)
     {
@@ -51,11 +51,11 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         _notify.EventReceived += OnNotifyEventReceived;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=107020
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=107020
     // Hairs-Human:        PENDING
     public event EventHandler<MediaFoundationMediaEngineEvent>? EventReceived;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DA1A5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2DA1A5
     // Hairs-Human:        PENDING
     public TimeSpan Position
     {
@@ -68,7 +68,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=4FC3DC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; CS=7; CL=5; Fingerprint=4FC3DC
     // Hairs-Falsified-If: COM factory/notify IUnknown pointers or MediaEngine instance are leaked when an attribute or CreateInstance call fails
     // Hairs-Human:        PENDING
     public static MediaFoundationMediaEngine Create(nint? targetHwnd, VideoSessionOptions options)
@@ -170,24 +170,24 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=15F8D2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=15F8D2
     // Hairs-Human:        PENDING
     public void SetSource(string sourceUri) =>
         MediaFoundationFaults.ThrowIfFailed(GetEngine().SetSource(sourceUri), "Media Foundation media engine source assignment failed.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9CDA4E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9CDA4E
     // Hairs-Human:        PENDING
     public void Load() => MediaFoundationFaults.ThrowIfFailed(GetEngine().Load(), "Media Foundation media engine load failed.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DAA7C0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=DAA7C0
     // Hairs-Human:        PENDING
     public void Play() => MediaFoundationFaults.ThrowIfFailed(GetEngine().Play(), "Media Foundation media engine play failed.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=228F10
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=228F10
     // Hairs-Human:        PENDING
     public void Pause() => MediaFoundationFaults.ThrowIfFailed(GetEngine().Pause(), "Media Foundation media engine pause failed.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6EBFF6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=6EBFF6
     // Hairs-Human:        PENDING
     public void Seek(TimeSpan position)
     {
@@ -195,7 +195,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         MediaFoundationFaults.ThrowIfFailed(GetEngine().SetCurrentTime(position.TotalSeconds), "Media Foundation media engine seek failed.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A53305
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=A53305
     // Hairs-Human:        PENDING
     public VideoStreamInfo GetStreamInfo()
     {
@@ -214,7 +214,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         return new VideoStreamInfo((int)width, (int)height, (int)width, (int)height, duration);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82A57A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=82A57A
     // Hairs-Human:        PENDING
     public void OnTargetChanged(IHwndVideoOutput target)
     {
@@ -222,7 +222,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
             Shutdown();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D0C253
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=D0C253
     // Hairs-Falsified-If: IMFMediaEngine.Shutdown is not invoked or leaves native callbacks active after shutdown
     // Hairs-Human:        PENDING
     public void Shutdown()
@@ -242,7 +242,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1946CA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=1946CA
     // Hairs-Falsified-If: IMFMediaEngine.Shutdown or COM object release is skipped or throws on repeated Dispose calls
     // Hairs-Human:        PENDING
     public void Dispose()
@@ -266,26 +266,26 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A4984D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=A4984D
     // Hairs-Human:        PENDING
     private IMFMediaEngine GetEngine() => _engine ?? throw new ObjectDisposedException(nameof(MediaFoundationMediaEngine));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7DA34B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=7DA34B
     // Hairs-Human:        PENDING
     private void OnNotifyEventReceived(object? sender, MediaFoundationMediaEngineEvent e) => EventReceived?.Invoke(this, e);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3FFF7B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=3FFF7B
     // Hairs-Human:        PENDING
     [GeneratedComClass]
     private sealed partial class MediaEngineNotify : IMFMediaEngineNotify
     {
         private volatile bool _connected = true;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=107020
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=107020
         // Hairs-Human:        PENDING
         public event EventHandler<MediaFoundationMediaEngineEvent>? EventReceived;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=90265F
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=90265F
         // Hairs-Human:        PENDING
         public int EventNotify(uint @event, UIntPtr param1, uint param2)
         {
@@ -295,7 +295,7 @@ internal sealed partial class MediaFoundationMediaEngine : IMediaFoundationMedia
             return ComNative.S_OK;
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C00C96
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=C00C96
         // Hairs-Human:        PENDING
         public void Disconnect()
         {

@@ -22,11 +22,11 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07C3AF
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=07C3AF
 // Hairs-Human:        PENDING
 public abstract class ImageCodec : MediaCodec
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=775727
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=775727
     // Hairs-Human:        PENDING
     protected ImageCodec(MediaCodecDescriptor descriptor) : base(descriptor)
     {
@@ -54,7 +54,7 @@ public abstract class ImageCodec : MediaCodec
     /// are identical on both by construction rather than by review
     /// (PDF roadmap §6.5).
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=86FC8D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=86FC8D
     // Hairs-Human:        PENDING
     protected abstract ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options);
 
@@ -65,7 +65,7 @@ public abstract class ImageCodec : MediaCodec
     /// async path, because blocking on an async read is what deadlocks where
     /// continuations run on one thread.
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0E2820
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=0E2820
     // Hairs-Human:        PENDING
     public ImageSequence Decode(MediaInput input, ImageDecodeOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -74,7 +74,7 @@ public abstract class ImageCodec : MediaCodec
     }
 
     /// <summary>Reads asynchronously, then decodes on the calling thread.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1D041
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=B1D041
     // Hairs-Human:        PENDING
     public virtual async ValueTask<ImageSequence> DecodeAsync(MediaInput input, ImageDecodeOptions? options = null,
         CancellationToken cancellationToken = default)
@@ -103,7 +103,7 @@ public abstract class ImageCodec : MediaCodec
     /// allocate in proportion to it.
     /// </para>
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=86325D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=86325D
     // Hairs-Human:        PENDING
     public virtual bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {
@@ -117,7 +117,7 @@ public abstract class ImageCodec : MediaCodec
     /// <see cref="TryInspect(ReadOnlySpan{byte}, out ImageInfo?)"/> runs.
     /// </summary>
     /// <returns>The header's contents, or null when it could not be read.</returns>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=46CD87
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=3; Fingerprint=46CD87
     // Hairs-Falsified-If: malformed or truncated input to InspectAsync(MediaInput, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public async ValueTask<ImageInfo?> InspectAsync(MediaInput input, CancellationToken cancellationToken = default)
@@ -141,7 +141,7 @@ public abstract class ImageCodec : MediaCodec
         return TryInspect(prefix.AsSpan(0, read), out ImageInfo? info) ? info : null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A3137
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3A3137
     // Hairs-Human:        PENDING
     public virtual ValueTask EncodeAsync(ImageSequence sequence, Stream output,
         ImageEncodeOptions? options = null, CancellationToken cancellationToken = default)

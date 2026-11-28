@@ -27,7 +27,7 @@ namespace Broiler.Media.Image;
 /// implementation, so the implementation assembly (<c>Broiler.Media.Image.Managed</c>) stays
 /// an application-composition concern.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4CF84E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=4CF84E
 // Hairs-Human:        PENDING
 public static class ImageCodecCatalogExtensions
 {
@@ -35,7 +35,7 @@ public static class ImageCodecCatalogExtensions
     /// Canonical MIME type for each encode format. These are stable web identifiers, not
     /// implementation types, so matching on them keeps callers decoupled from concrete codecs.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9E1B70
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=9E1B70
     // Hairs-Human:        PENDING
     public static string GetMimeType(this ImageEncodeFormat format) => format switch
     {
@@ -53,7 +53,7 @@ public static class ImageCodecCatalogExtensions
     /// <see cref="MediaCodecCapabilities.Encode"/> capability, and declares the format's
     /// canonical MIME type. Returns <c>null</c> when no such codec is registered.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=23CF68
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=23CF68
     // Hairs-Human:        PENDING
     public static ImageCodec? FindEncoder(this MediaCodecCatalog catalog, ImageEncodeFormat format)
     {

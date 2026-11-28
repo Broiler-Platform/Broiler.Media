@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=51EE75
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=51EE75
 // Hairs-Human:        PENDING
 public sealed class VideoStreamInfo
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=21D614
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=21D614
     // Hairs-Human:        PENDING
     public VideoStreamInfo(int codedWidth, int codedHeight, int displayWidth, int displayHeight, 
         TimeSpan? duration = null, double? frameRateHint = null, int rotationDegrees = 0)

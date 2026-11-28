@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4F4B55
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=4F4B55
 // Hairs-Human:        PENDING
 internal sealed class StreamingMp4DemuxReader : IDemuxReader
 {
@@ -37,7 +37,7 @@ internal sealed class StreamingMp4DemuxReader : IDemuxReader
     private long? _dataEnd;
     private bool _eof;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DD454A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=DD454A
     // Hairs-Human:        PENDING
     private StreamingMp4DemuxReader(IsoBmffReader reader, DemuxLimits limits, Mp4Initialization initialization)
     {
@@ -56,7 +56,7 @@ internal sealed class StreamingMp4DemuxReader : IDemuxReader
 
     public IReadOnlyList<DemuxTrack> Tracks { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E69AEF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=E69AEF
     // Hairs-Human:        PENDING
     internal static async ValueTask<StreamingMp4DemuxReader> OpenAsync(IsoBmffReader reader, DemuxLimits limits,
         CancellationToken cancellationToken)
@@ -81,7 +81,7 @@ internal sealed class StreamingMp4DemuxReader : IDemuxReader
         throw Mp4DemuxReader.Unsupported("An MP4 initialization movie box is required.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=C164A8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=C164A8
     // Hairs-Falsified-If: malformed or truncated input to ReadPacketAsync(CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
@@ -134,7 +134,7 @@ internal sealed class StreamingMp4DemuxReader : IDemuxReader
         return null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=433D85
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=433D85
     // Hairs-Human:        PENDING
     private async ValueTask BeginFragmentAsync(IsoBmffBox box, CancellationToken cancellationToken)
     {
@@ -154,7 +154,7 @@ internal sealed class StreamingMp4DemuxReader : IDemuxReader
         _samples = samples.OrderBy(entry => entry.Sample.Offset).ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6CA691
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6CA691
     // Hairs-Human:        PENDING
     private void RequireCompleteFragment(long offset)
     {

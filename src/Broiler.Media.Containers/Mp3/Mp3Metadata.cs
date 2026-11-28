@@ -20,7 +20,7 @@ using System.Buffers.Binary;
 
 namespace Broiler.Media.Containers.Mp3;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97B6D9
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=97B6D9
 // Hairs-Human:        PENDING
 internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, uint EncodedBytes, int StartTrim, int EndTrim,
     string? SeekHeader = null, ReadOnlyMemory<byte> XingSeekTable = default)
@@ -31,7 +31,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
     private const int LameTagLength = 36;
     private const int VbriOffset = Mp3FrameHeader.Size + 32;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0E076A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=0E076A
     // Hairs-Human:        PENDING
     public static Mp3Metadata Read(Mp3Frame frame, bool includeSeekTable = false)
     {
@@ -60,7 +60,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
             BinaryPrimitives.ReadUInt32BigEndian(vbri[10..]), 0, 0, "VBRI");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BEDA8E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=BEDA8E
     // Hairs-Human:        PENDING
     public long? GetDeclaredSampleFrames(Mp3Frame tag, Mp3FrameHeader audio, MediaLimits limits)
     {
@@ -80,7 +80,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
         return (long)AudioFrames * audio.SamplesPerFrame - StartTrim - EndTrim;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1D0925
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=1D0925
     // Hairs-Human:        PENDING
     private static bool TryReadXing(Mp3Frame frame, int offset, bool includeSeekTable, out Mp3Metadata metadata)
     {
@@ -137,7 +137,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7B96D0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=7B96D0
     // Hairs-Human:        PENDING
     private static bool HasTagAt(Mp3Frame frame, int offset, ReadOnlySpan<byte> signature)
     {
@@ -153,7 +153,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
         return data[sideStart..sideEnd].IndexOfAnyExcept((byte)0) < 0;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D8DAED
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=D8DAED
     // Hairs-Human:        PENDING
     private static bool ReadField(ReadOnlySpan<byte> bytes, ref int offset, out uint value)
     {
@@ -166,7 +166,7 @@ internal readonly record struct Mp3Metadata(bool IsTagFrame, uint AudioFrames, u
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=64008E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=64008E
     // Hairs-Human:        PENDING
     private static bool HasValidTagCrc(ReadOnlySpan<byte> data)
     {

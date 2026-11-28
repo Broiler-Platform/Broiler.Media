@@ -24,7 +24,7 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// byte-stuffing transparently and stops (returning -1 from <see cref="ReadBit"/>) when
 /// it reaches a real marker such as a restart (RSTn) or EOI.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B35BC0
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=B35BC0
 // Hairs-Falsified-If: a 0xFF followed by a marker code inside the scan is delivered as entropy bits instead of ending the read
 // Hairs-Human:        PENDING
 internal sealed class JpegBitReader
@@ -36,7 +36,7 @@ internal sealed class JpegBitReader
     private int _bitCount;
     private bool _markerHit;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=2750DE
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=9; CL=2; Fingerprint=2750DE
     // Hairs-Falsified-If: an end beyond data.Length is accepted, so the first read past the array throws IndexOutOfRangeException instead of reporting end of data
     // Hairs-Human:        PENDING
     public JpegBitReader(byte[] data, int start, int end)
@@ -47,7 +47,7 @@ internal sealed class JpegBitReader
     }
 
     /// <summary>Returns the next bit (0 or 1), or -1 if a marker or end-of-data was reached.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=3E19C3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=3E19C3
     // Hairs-Falsified-If: a read after the reader stopped at a marker returns 0 or 1 instead of -1
     // Hairs-Human:        PENDING
     public int ReadBit()
@@ -60,7 +60,7 @@ internal sealed class JpegBitReader
     }
 
     /// <summary>Reads <paramref name="count"/> bits as an unsigned integer (MSB first).</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0C772A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=0C772A
     // Hairs-Falsified-If: a marker reached partway through a value returns the partial value instead of throwing FormatException
     // Hairs-Human:        PENDING
     public int ReadBits(int count)
@@ -76,7 +76,7 @@ internal sealed class JpegBitReader
         return value;
     }
 
-    // Hairs-AI:           Origin=AI; Spec=T.81 sF.1.2.3; IP=Low; Security=High; Resources=0; Fingerprint=E0CE88
+    // Hairs-AI:           Origin=AI; Spec=T.81 sF.1.2.3; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=E0CE88
     // Hairs-Falsified-If: a stuffed 0xFF 0x00 pair is delivered as two data bytes instead of a single 0xFF
     // Hairs-Human:        PENDING
     private bool FillByte()
@@ -113,7 +113,7 @@ internal sealed class JpegBitReader
     /// Re-synchronizes at a restart boundary: discards buffered bits, skips to the
     /// next RSTn marker and consumes it. Returns false if no restart marker is found.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F2835B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=F2835B
     // Hairs-Falsified-If: a restart marker preceded by one or more 0xFF fill bytes is reported as not found
     // Hairs-Human:        PENDING
     public bool SkipToRestart()

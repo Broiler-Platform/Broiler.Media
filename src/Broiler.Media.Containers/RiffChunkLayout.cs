@@ -17,11 +17,11 @@
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3804C7
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=3804C7
 // Hairs-Human:        PENDING
 internal static class RiffChunkLayout
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F017C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=5F017C
     // Hairs-Human:        PENDING
     public static bool TryGetNext(long payloadOffset, long size, long payloadBoundary, long paddingBoundary, out long next)
     {

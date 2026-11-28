@@ -29,7 +29,7 @@ namespace Broiler.Media.Metadata;
 /// An XMP timestamp, keeping the distinction the format makes between a value
 /// that stated a UTC offset and one that did not.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=209834
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=209834
 // Hairs-Human:        PENDING
 public readonly struct XmpDate : IEquatable<XmpDate>
 {
@@ -45,17 +45,17 @@ public readonly struct XmpDate : IEquatable<XmpDate>
     public bool HasUtcOffset { get; }
 
     /// <summary>A timestamp whose source stated an offset.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=40AEE9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=40AEE9
     // Hairs-Human:        PENDING
     public static XmpDate WithOffset(DateTimeOffset value) => new(value, true);
 
     /// <summary>A timestamp whose source stated no offset; none is invented.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=87FEBB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=87FEBB
     // Hairs-Human:        PENDING
     public static XmpDate WithoutOffset(DateTime value) =>
         new(new DateTimeOffset(DateTime.SpecifyKind(value, DateTimeKind.Unspecified), TimeSpan.Zero), false);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=96C2BE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=96C2BE
     // Hairs-Human:        PENDING
     public bool Equals(XmpDate other) => Value == other.Value && HasUtcOffset == other.HasUtcOffset;
 
@@ -65,11 +65,11 @@ public readonly struct XmpDate : IEquatable<XmpDate>
 
     public static bool operator ==(XmpDate left, XmpDate right) => left.Equals(right);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C09C3B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=C09C3B
     // Hairs-Human:        PENDING
     public static bool operator !=(XmpDate left, XmpDate right) => !left.Equals(right);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FCCC19
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=FCCC19
     // Hairs-Human:        PENDING
     public override string ToString() => Value.ToString(
         HasUtcOffset ? "yyyy-MM-ddTHH:mm:sszzz" : "yyyy-MM-ddTHH:mm:ss",
@@ -79,18 +79,18 @@ public readonly struct XmpDate : IEquatable<XmpDate>
 /// <summary>
 /// What an XMP packet said, restricted to the properties Broiler normalizes.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F4DBEF
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=F4DBEF
 // Hairs-Human:        PENDING
 public sealed class XmpMetadata
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=576177
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=576177
     // Hairs-Human:        PENDING
     private static readonly ReadOnlyCollection<string> EmptyList = new([]);
 
     /// <summary>A packet that supplied nothing this build normalizes.</summary>
     public static XmpMetadata Empty { get; } = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=053CC7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=053CC7
     // Hairs-Human:        PENDING
     public XmpMetadata(string? title = null, IReadOnlyList<string>? authors = null, string? description = null,
         IReadOnlyList<string>? keywords = null, string? language = null, string? creatorTool = null,
@@ -135,12 +135,12 @@ public sealed class XmpMetadata
     public XmpDate? ModifyDate { get; }
 
     /// <summary>True when the packet supplied no normalized field at all.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1E212A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=1E212A
     // Hairs-Human:        PENDING
     public bool IsEmpty => FieldCount == 0;
 
     /// <summary>How many normalized fields the packet supplied.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B440D5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=B440D5
     // Hairs-Human:        PENDING
     public int FieldCount
     {
@@ -184,7 +184,7 @@ public enum XmpReadOutcome
 }
 
 /// <summary>The outcome of reading one XMP packet, with what it cost to say so.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C715CC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=C715CC
 // Hairs-Human:        PENDING
 public sealed class XmpReadResult
 {
@@ -220,7 +220,7 @@ public sealed class XmpReadResult
 /// Reads the normalized subset of an XMP packet (ISO 16684-1) into
 /// <see cref="XmpMetadata"/>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8F24CB
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=8F24CB
 // Hairs-Human:        PENDING
 public static class XmpReader
 {
@@ -258,7 +258,7 @@ public static class XmpReader
     /// Reads <paramref name="packet"/>, refusing it outright above
     /// <paramref name="maxBytes"/>.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=93F9B2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=93F9B2
     // Hairs-Human:        PENDING
     public static XmpReadResult Read(byte[] packet, long maxBytes)
     {
@@ -288,7 +288,7 @@ public static class XmpReader
     /// Parses an XMP date: a W3C-DTF profile of ISO 8601, from a bare year to a
     /// fractional second with an offset.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=886AF8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=886AF8
     // Hairs-Human:        PENDING
     public static bool TryParseDate(string? value, out XmpDate date)
     {
@@ -314,7 +314,7 @@ public static class XmpReader
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D4A5C3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=D4A5C3
     // Hairs-Human:        PENDING
     private static readonly string[] OffsetFormats =
     [
@@ -323,7 +323,7 @@ public static class XmpReader
         "yyyy-MM-ddTHH:mmK",
     ];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=84F28B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=84F28B
     // Hairs-Human:        PENDING
     private static readonly string[] LocalFormats =
     [
@@ -335,7 +335,7 @@ public static class XmpReader
         "yyyy",
     ];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0D982D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=0D982D
     // Hairs-Human:        PENDING
     private static bool StatesOffset(string value)
     {
@@ -348,7 +348,7 @@ public static class XmpReader
         return value.Length >= 6 && value[^6] is '+' or '-' && value[^3] == ':';
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5EE24F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=5EE24F
     // Hairs-Human:        PENDING
     private static XmlReaderSettings SettingsFor(long maxBytes) => new()
     {
@@ -361,7 +361,7 @@ public static class XmpReader
         MaxCharactersInDocument = maxBytes,
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC6A80
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=CC6A80
     // Hairs-Human:        PENDING
     private static XmpReadResult Parse(XmlReader reader)
     {
@@ -393,7 +393,7 @@ public static class XmpReader
         return bag.Build();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9EC27D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=9EC27D
     // Hairs-Human:        PENDING
     private static void ReadDescriptionAttributes(XmlReader reader, PropertyBag bag)
     {
@@ -416,7 +416,7 @@ public static class XmpReader
         reader.MoveToElement();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BFEDFF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=BFEDFF
     // Hairs-Human:        PENDING
     private static void ReadProperty(XmlReader reader, PropertyBag bag)
     {
@@ -480,22 +480,22 @@ public static class XmpReader
         bag.Add(propertyNamespace, propertyName, Clamp(text.ToString()), items);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1F4A41
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=1F4A41
     // Hairs-Human:        PENDING
     private static bool IsRdf(XmlReader reader, string localName) =>
         string.Equals(reader.NamespaceURI, RdfNamespace, StringComparison.Ordinal) &&
         string.Equals(reader.LocalName, localName, StringComparison.Ordinal);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2818E8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=2818E8
     // Hairs-Human:        PENDING
     private static string Clamp(string value) =>
         value.Length <= MaxValueLength ? value : value[..MaxValueLength];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D4393C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=D4393C
     // Hairs-Human:        PENDING
     private readonly record struct XmpItem(string? Language, string Text);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3CC317
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=3CC317
     // Hairs-Human:        PENDING
     private sealed class PropertyBag
     {
@@ -503,7 +503,7 @@ public static class XmpReader
         private int _ignored;
         private bool _truncated;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E12E9C
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=E12E9C
         // Hairs-Human:        PENDING
         public void Add(string namespaceUri, string localName, string text, List<XmpItem>? items)
         {
@@ -529,7 +529,7 @@ public static class XmpReader
             _properties[key] = new Property(text, items);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BDC5A2
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=BDC5A2
         // Hairs-Human:        PENDING
         public XmpReadResult Build()
         {
@@ -539,14 +539,14 @@ public static class XmpReader
             return new XmpReadResult(XmpReadOutcome.Read, metadata, _ignored, _truncated);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F3226A
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=F3226A
         // Hairs-Human:        PENDING
         private string? Simple(string key) =>
             _properties.TryGetValue(key, out Property property) && property.Text.Length > 0
                 ? property.Text
                 : null;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE5F08
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DE5F08
         // Hairs-Human:        PENDING
         private string? Alternative(string key)
         {
@@ -571,7 +571,7 @@ public static class XmpReader
             return null;
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=659E38
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=659E38
         // Hairs-Human:        PENDING
         private ReadOnlyCollection<string>? Ordered(string key)
         {
@@ -595,16 +595,16 @@ public static class XmpReader
             return values.Count == 0 ? null : new ReadOnlyCollection<string>(values);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CB122D
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=CB122D
         // Hairs-Human:        PENDING
         private string? First(string key) => Ordered(key) is { Count: > 0 } values ? values[0] : null;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F4CD54
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=F4CD54
         // Hairs-Human:        PENDING
         private XmpDate? Date(string key) =>
             TryParseDate(Simple(key), out XmpDate date) ? date : null;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF0AAB
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DF0AAB
         // Hairs-Human:        PENDING
         private static string? KeyFor(string namespaceUri, string localName) => namespaceUri switch
         {
@@ -622,7 +622,7 @@ public static class XmpReader
             _ => null,
         };
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF9858
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DF9858
         // Hairs-Human:        PENDING
         private readonly record struct Property(string Text, List<XmpItem>? Items);
     }

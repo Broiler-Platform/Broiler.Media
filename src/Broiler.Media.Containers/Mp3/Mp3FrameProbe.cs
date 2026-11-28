@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Media.Containers.Mp3;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C309B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6C309B
 // Hairs-Human:        PENDING
 internal static class Mp3FrameProbe
 {
@@ -27,7 +27,7 @@ internal static class Mp3FrameProbe
     public const int MaxFreeBaseLength = 4096;
     public const int MaxLookahead = 2 * (MaxFreeBaseLength + 1) + Mp3FrameHeader.Size;
 
-    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3; IP=Low; Security=High; Resources=0; Fingerprint=4B9F43
+    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=4B9F43
     // Hairs-Falsified-If: an ID3 tag without an audio header identifies the source as MP3
     // Hairs-Human:        PENDING
     public static MediaProbeResult Probe(ReadOnlySpan<byte> prefix)
@@ -101,12 +101,12 @@ internal static class Mp3FrameProbe
         return best;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=72EF74
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=72EF74
     // Hairs-Human:        PENDING
     public static bool TryGetCompatibleHeader(ReadOnlySpan<byte> bytes, Mp3FrameHeader first, out Mp3FrameHeader next) =>
         Mp3FrameHeader.TryParse(bytes, out next) && first.IsCompatibleWith(next);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=992FC0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=992FC0
     // Hairs-Human:        PENDING
     public static bool TryGetFreeSpacing(Mp3FrameHeader first, ReadOnlySpan<byte> bytes, int distance, out int third)
     {
@@ -123,12 +123,12 @@ internal static class Mp3FrameProbe
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F3E640
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=F3E640
     // Hairs-Human:        PENDING
     public static bool IsFreeFrameAt(ReadOnlySpan<byte> bytes, Mp3FrameHeader first, int baseLength) =>
         TryGetCompatibleHeader(bytes, first, out Mp3FrameHeader next) && baseLength + next.Padding >= next.MainDataOffset;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9EEF35
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=9EEF35
     // Hairs-Human:        PENDING
     private static MediaProbeResult Match(MediaProbeConfidence confidence, int bytes) =>
         MediaProbeResult.Match(MediaKind.Audio, confidence, "MP3", "audio/mpeg", bytes);

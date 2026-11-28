@@ -20,13 +20,13 @@ using System;
 namespace Broiler.Media.Containers;
 
 /// <summary>An EBML element header with a marker-preserving ID and optional payload length.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B15906
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B15906
 // Hairs-Human:        PENDING
 public readonly record struct EbmlElementHeader(uint Id, int HeaderLength, long? PayloadLength)
 {
     /// <summary>Parses an ID of up to four bytes and a size of up to eight bytes from a bounded prefix.</summary>
     /// <remarks>A null size represents an unknown-length element. Only the format schema can validate its placement.</remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7BCA88
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=7BCA88
     // Hairs-Human:        PENDING
     public static bool TryParse(ReadOnlySpan<byte> prefix, out EbmlElementHeader header)
     {
@@ -41,11 +41,11 @@ public readonly record struct EbmlElementHeader(uint Id, int HeaderLength, long?
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F90B2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=4F90B2
     // Hairs-Human:        PENDING
     private static ulong MaxValue(int width) => (1UL << (width * 7)) - 1;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E7C66F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=E7C66F
     // Hairs-Human:        PENDING
     internal static bool TryReadVint(ReadOnlySpan<byte> bytes, int maxWidth, out ulong value, out int width)
     {

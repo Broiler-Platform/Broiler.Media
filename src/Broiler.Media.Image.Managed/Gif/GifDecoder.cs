@@ -22,12 +22,12 @@ using System.IO;
 
 namespace Broiler.Media.Image.Managed.Gif;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; Fingerprint=8B92E4
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; CS=8; CL=4; Fingerprint=8B92E4
 // Hairs-Falsified-If: a GIF of a few kilobytes holding thousands of tiny frames on a large logical screen makes one decode allocate a full RGBA canvas copy per frame, with no MediaLimits frame, pixel or decoded-byte ceiling applied
 // Hairs-Human:        PENDING
 internal static class GifDecoder
 {
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s17; IP=Low; Security=High; Resources=0; Fingerprint=7EA9E1
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s17; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=7EA9E1
     // Hairs-Falsified-If: an input shorter than six bytes, or one whose version reads other than 87a or 89a, is reported as a GIF
     // Hairs-Human:        PENDING
     public static bool IsGif(ReadOnlySpan<byte> data) =>
@@ -39,12 +39,12 @@ internal static class GifDecoder
         (data[4] == (byte)'7' || data[4] == (byte)'9') &&
         data[5] == (byte)'a';
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=10; Fingerprint=8D4870
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=10; CS=8; CL=4; Fingerprint=8D4870
     // Hairs-Falsified-If: a still decode of an animated GIF composites and copies every frame into the full canvas although only the first frame is returned
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data) => DecodeAnimation(data).FirstFrame;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; Fingerprint=2F2B37
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; CS=8; CL=4; Fingerprint=2F2B37
     // Hairs-Falsified-If: a GIF that reaches its trailer, or the end of the data, without any image descriptor returns a sequence instead of raising FormatException
     // Hairs-Human:        PENDING
     public static ImageSequence DecodeAnimation(ReadOnlySpan<byte> data)
@@ -53,7 +53,7 @@ internal static class GifDecoder
         return Composite(gif);
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=D16AB5
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=8; CL=4; Fingerprint=D16AB5
     // Hairs-Human:        PENDING
     private sealed class GifData
     {
@@ -64,7 +64,7 @@ internal static class GifDecoder
         public readonly List<GifFrame> Frames = [];
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=7DEC77
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=7DEC77
     // Hairs-Human:        PENDING
     private sealed class GifFrame
     {
@@ -81,7 +81,7 @@ internal static class GifDecoder
         public byte TransparentIndex;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6BE2C4
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6BE2C4
     // Hairs-Human:        PENDING
     private readonly struct GraphicControl(int delayHundredths, int disposal, bool hasTransparency, byte transparentIndex)
     {
@@ -90,12 +90,12 @@ internal static class GifDecoder
         public readonly bool HasTransparency = hasTransparency;
         public readonly byte TransparentIndex = transparentIndex;
 
-        // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=52FFB3
+        // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=52FFB3
         // Hairs-Human:        PENDING
         public static GraphicControl Default => new(0, 0, false, 0);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; Fingerprint=B32679
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; CS=8; CL=4; Fingerprint=B32679
     // Hairs-Falsified-If: a block introducer other than 0x21, 0x2C or 0x3B, or an extension introducer as the last byte of the data, is skipped or read past the end instead of raising FormatException
     // Hairs-Human:        PENDING
     private static GifData Parse(ReadOnlySpan<byte> data)
@@ -168,7 +168,7 @@ internal static class GifDecoder
         return gif;
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s20; IP=Low; Security=High; Resources=9; Fingerprint=F7AC4F
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s20; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=F7AC4F
     // Hairs-Falsified-If: a frame descriptor declaring 65535x32767 followed by a few bytes of image data allocates an index buffer of about 2 GiB before any pixel is decoded, as no MediaLimits.MaxImagePixels check precedes DecodeLzw
     // Hairs-Human:        PENDING
     private static GifFrame ReadImage(ReadOnlySpan<byte> data, ref int offset, byte[]? globalPalette, GraphicControl control)
@@ -215,7 +215,7 @@ internal static class GifDecoder
         };
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s23; IP=Low; Security=High; Resources=0; Fingerprint=9D9B12
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s23; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=9D9B12
     // Hairs-Falsified-If: a graphic control extension with block size 4 but no terminator byte after its four data bytes is read past the end of the data instead of raising FormatException
     // Hairs-Human:        PENDING
     private static GraphicControl ReadGraphicControl(ReadOnlySpan<byte> data, ref int offset)
@@ -238,7 +238,7 @@ internal static class GifDecoder
         return new GraphicControl(delay, (packed >> 2) & 0x07, (packed & 0x01) != 0, transparentIndex);
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s26; IP=Low; Security=High; Resources=4; Fingerprint=F91692
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s26; IP=Low; Security=High; Resources=4; CS=8; CL=4; Fingerprint=F91692
     // Hairs-Falsified-If: an application extension whose identifier length runs past the end of the data is sliced beyond the input instead of raising FormatException
     // Hairs-Human:        PENDING
     private static void ReadApplicationExtension(ReadOnlySpan<byte> data, ref int offset, GifData gif)
@@ -261,7 +261,7 @@ internal static class GifDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; Fingerprint=279BCD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=10; CS=8; CL=4; Fingerprint=279BCD
     // Hairs-Falsified-If: a GIF of a few kilobytes holding thousands of 1x1 frames on a 4096x4096 logical screen makes Composite clone the 64 MiB canvas once per frame, with no frame-count or decoded-byte ceiling
     // Hairs-Human:        PENDING
     private static ImageSequence Composite(GifData gif)
@@ -294,7 +294,7 @@ internal static class GifDecoder
         return new ImageSequence(frames, gif.Width, gif.Height, gif.LoopCount);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=EEA0AB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=EEA0AB
     // Hairs-Falsified-If: a palette index at or beyond the frame's colour-table entry count is drawn from out-of-range palette bytes instead of raising FormatException
     // Hairs-Human:        PENDING
     private static void DrawFrame(byte[] canvas, int canvasWidth, GifFrame frame)
@@ -318,7 +318,7 @@ internal static class GifDecoder
             }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=C733D7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=C733D7
     // Hairs-Falsified-If: a code above nextCode, or a dictionary chain longer than the 4097-entry stackalloc stack or reaching an entry not defined since the last clear code, is expanded instead of raising FormatException
     // Hairs-Human:        PENDING
     private static byte[] DecodeLzw(ReadOnlySpan<byte> data, int minimumCodeSize, int expectedPixels)
@@ -416,7 +416,7 @@ internal static class GifDecoder
         return output;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=78F990
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=78F990
     // Hairs-Falsified-If: for an interlaced frame five rows high, the second stored row lands on a row other than 4 or the third on a row other than 2
     // Hairs-Human:        PENDING
     private static byte[] Deinterlace(byte[] source, int width, int height)
@@ -438,7 +438,7 @@ internal static class GifDecoder
         return dest;
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s19; IP=Low; Security=High; Resources=1; Fingerprint=6E76BF
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s19; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=6E76BF
     // Hairs-Falsified-If: a colour-table flag with fewer than three bytes per declared entry remaining returns a short palette instead of raising FormatException
     // Hairs-Human:        PENDING
     private static byte[] ReadPalette(ReadOnlySpan<byte> data, ref int offset, int entries)
@@ -452,7 +452,7 @@ internal static class GifDecoder
         return palette;
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s15; IP=Low; Security=High; Resources=4; Fingerprint=1FFCEC
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s15; IP=Low; Security=High; Resources=4; CS=8; CL=4; Fingerprint=1FFCEC
     // Hairs-Falsified-If: a sub-block whose size byte exceeds the bytes remaining, or a run of sub-blocks without its zero-length terminator, is returned instead of raising FormatException
     // Hairs-Human:        PENDING
     private static byte[] ReadSubBlocks(ReadOnlySpan<byte> data, ref int offset)
@@ -476,12 +476,12 @@ internal static class GifDecoder
         return output.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=4; Fingerprint=F9CEB7
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=4; CS=8; CL=4; Fingerprint=F9CEB7
     // Hairs-Falsified-If: a comment or unknown extension with no zero-length terminator lets parsing continue past the end of the data instead of raising FormatException
     // Hairs-Human:        PENDING
     private static void SkipSubBlocks(ReadOnlySpan<byte> data, ref int offset) => _ = ReadSubBlocks(data, ref offset);
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s25; IP=Low; Security=High; Resources=4; Fingerprint=111DC6
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s25; IP=Low; Security=High; Resources=4; CS=8; CL=4; Fingerprint=111DC6
     // Hairs-Falsified-If: a plain text extension whose fixed block size exceeds the bytes remaining moves the offset past the end of the data instead of raising FormatException
     // Hairs-Human:        PENDING
     private static void SkipFixedExtensionAndSubBlocks(ReadOnlySpan<byte> data, ref int offset)
@@ -497,7 +497,7 @@ internal static class GifDecoder
         SkipSubBlocks(data, ref offset);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=712617
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=712617
     // Hairs-Falsified-If: an offset one byte short of the end of the data returns a value instead of raising FormatException
     // Hairs-Human:        PENDING
     private static int ReadUInt16(ReadOnlySpan<byte> data, int offset)
@@ -508,7 +508,7 @@ internal static class GifDecoder
         return BinaryPrimitives.ReadUInt16LittleEndian(data.Slice(offset, 2));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F11235
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=8; CL=4; Fingerprint=F11235
     // Hairs-Human:        PENDING
     private static bool AsciiEquals(ReadOnlySpan<byte> data, string value)
     {
@@ -524,7 +524,7 @@ internal static class GifDecoder
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; Fingerprint=CB9E29
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=CB9E29
     // Hairs-Human:        PENDING
     private static byte[] SnapshotRegion(byte[] canvas, int canvasWidth, int x, int y, int width, int height)
     {
@@ -534,7 +534,7 @@ internal static class GifDecoder
         return snapshot;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=A3EADA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=A3EADA
     // Hairs-Human:        PENDING
     private static void RestoreRegion(byte[] canvas, int canvasWidth, byte[] snapshot, int x, int y, int width, int height)
     {
@@ -542,7 +542,7 @@ internal static class GifDecoder
             Array.Copy(snapshot, row * width * 4, canvas, ((y + row) * canvasWidth + x) * 4, width * 4);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=1285AD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=1285AD
     // Hairs-Human:        PENDING
     private static void ClearRegion(byte[] canvas, int canvasWidth, int x, int y, int width, int height)
     {
@@ -550,7 +550,7 @@ internal static class GifDecoder
             Array.Clear(canvas, ((y + row) * canvasWidth + x) * 4, width * 4);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=627D43
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=627D43
     // Hairs-Falsified-If: a code requested when fewer bits remain than its width is assembled from bytes past the end of the image data instead of returning -1
     // Hairs-Human:        PENDING
     private ref struct BitReader
@@ -560,7 +560,7 @@ internal static class GifDecoder
 
         public BitReader(ReadOnlySpan<byte> data) => _data = data;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=2B395F
+        // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=2B395F
         // Hairs-Falsified-If: a code requested when fewer bits remain than its width is assembled from bytes past the end of the image data instead of returning -1
         // Hairs-Human:        PENDING
         public int Read(int bitCount)
@@ -584,7 +584,7 @@ internal static class GifDecoder
     /// Reads the logical screen descriptor, which the format places immediately
     /// after the six-byte signature at a fixed offset.
     /// </summary>
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s18; IP=Low; Security=High; Resources=1; Fingerprint=34588D
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s18; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=34588D
     // Hairs-Falsified-If: an input of exactly ten bytes carrying a GIF signature throws instead of returning false
     // Hairs-Human:        PENDING
     public static bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)

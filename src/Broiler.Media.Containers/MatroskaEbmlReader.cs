@@ -22,16 +22,16 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7BCF2B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=7BCF2B
 // Hairs-Human:        PENDING
 internal readonly record struct MatroskaElement(uint Id, long Offset, long Payload, long? Length)
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=59113E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=59113E
     // Hairs-Human:        PENDING
     public long? End => Length is long size ? Payload + size : null;
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7598D4
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=7598D4
 // Hairs-Human:        PENDING
 internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits)
 {
@@ -39,7 +39,7 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
     private readonly byte[] _header = new byte[12];
     public long Offset => _input.Offset;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DDDA4F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=DDDA4F
     // Hairs-Human:        PENDING
     public async ValueTask<MatroskaElement?> ReadElementAsync(long? parentEnd, CancellationToken cancellationToken)
     {
@@ -70,7 +70,7 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
         return new MatroskaElement(header.Id, start, Offset, header.PayloadLength);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=9D6462
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=9D6462
     // Hairs-Falsified-If: malformed or truncated input to ReadPayloadAsync(MatroskaElement, int, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public async ValueTask<byte[]> ReadPayloadAsync(MatroskaElement element, int limit, CancellationToken cancellationToken)
@@ -83,7 +83,7 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
         return bytes;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0E202E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=0E202E
     // Hairs-Human:        PENDING
     public async ValueTask<ulong> ReadUnsignedAsync(MatroskaElement element, CancellationToken cancellationToken)
     {
@@ -92,7 +92,7 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
         return MatroskaMetadata.ReadUnsigned(_header.AsSpan(0, size));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=65CC45
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=65CC45
     // Hairs-Human:        PENDING
     public async ValueTask<long> ReadSignedAsync(MatroskaElement element, CancellationToken cancellationToken)
     {
@@ -104,12 +104,12 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
         return (long)(MatroskaMetadata.ReadUnsigned(_header.AsSpan(0, size)) << shift) >> shift;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=074FA5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=074FA5
     // Hairs-Human:        PENDING
     public ValueTask SkipAsync(MatroskaElement element, CancellationToken cancellationToken) =>
         _input.SkipAsync(FiniteSize(element), "Matroska element", cancellationToken);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=18EA5E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=18EA5E
     // Hairs-Human:        PENDING
     private static int Width(byte value, int max, long offset)
     {
@@ -121,7 +121,7 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
         return width;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=381CFC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=381CFC
     // Hairs-Human:        PENDING
     private static void RequireSpace(long? end, long size, long offset)
     {
@@ -129,12 +129,12 @@ internal sealed class MatroskaEbmlReader(Stream stream, MediaLimits? mediaLimits
             throw ContainerStream.Invalid("EBML element crosses its parent boundary.", offset);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=33003A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=33003A
     // Hairs-Human:        PENDING
     private static long FiniteSize(MatroskaElement element) => element.Length ??
         throw ContainerStream.Invalid("Only Matroska Segment and Cluster can have unknown sizes.", element.Offset);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8D85FC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=8D85FC
     // Hairs-Human:        PENDING
     private static int IntegerSize(MatroskaElement element)
     {

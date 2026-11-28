@@ -22,20 +22,20 @@ using System.Collections.Generic;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D2236B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=D2236B
 // Hairs-Human:        PENDING
 internal static class WebpDecoder
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CCA604
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=CCA604
     // Hairs-Human:        PENDING
     public static bool IsWebp(ReadOnlySpan<byte> data) => data.Length >= 12 &&
         FourCcIs(data[..4], "RIFF") && FourCcIs(data.Slice(8, 4), "WEBP");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8D4870
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=8D4870
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data) => DecodeAnimation(data).FirstFrame;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=41EC46
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=41EC46
     // Hairs-Falsified-If: malformed or truncated input to DecodeAnimation(ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static ImageSequence DecodeAnimation(ReadOnlySpan<byte> data)
@@ -66,7 +66,7 @@ internal static class WebpDecoder
         return new ImageSequence(frames, webp.Width, webp.Height, webp.LoopCount);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F6461
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=4F6461
     // Hairs-Human:        PENDING
     private sealed class WebpData
     {
@@ -76,7 +76,7 @@ internal static class WebpDecoder
         public readonly List<WebpFrame> Frames = [];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1C87C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B1C87C
     // Hairs-Human:        PENDING
     private sealed class WebpFrame
     {
@@ -88,7 +88,7 @@ internal static class WebpDecoder
         public bool DisposeToBackground;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E4A9B8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=E4A9B8
     // Hairs-Human:        PENDING
     private static WebpData Parse(ReadOnlySpan<byte> data)
     {
@@ -142,7 +142,7 @@ internal static class WebpDecoder
         return webp;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C78B01
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=C78B01
     // Hairs-Human:        PENDING
     private static void ParseVp8x(ReadOnlySpan<byte> payload, WebpData webp)
     {
@@ -153,7 +153,7 @@ internal static class WebpDecoder
         webp.Height = ReadUInt24(payload, 7) + 1;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8D1F8C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=8D1F8C
     // Hairs-Human:        PENDING
     private static void ParseAnim(ReadOnlySpan<byte> payload, WebpData webp)
     {
@@ -163,7 +163,7 @@ internal static class WebpDecoder
         webp.LoopCount = BinaryPrimitives.ReadUInt16LittleEndian(payload.Slice(4, 2));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=41E6F4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=41E6F4
     // Hairs-Human:        PENDING
     private static WebpFrame ParseAnmf(ReadOnlySpan<byte> payload)
     {
@@ -222,7 +222,7 @@ internal static class WebpDecoder
         };
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=667327
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=667327
     // Hairs-Human:        PENDING
     private static void DrawFrame(byte[] canvas, int canvasWidth, WebpFrame frame)
     {
@@ -246,7 +246,7 @@ internal static class WebpDecoder
             }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6FD8DE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6FD8DE
     // Hairs-Human:        PENDING
     private static void OverBlend(byte[] dst, int d, byte[] src, int s)
     {
@@ -279,7 +279,7 @@ internal static class WebpDecoder
         dst[d + 3] = (byte)((outScaled + 127) / 255);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1285AD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1285AD
     // Hairs-Human:        PENDING
     private static void ClearRegion(byte[] canvas, int canvasWidth, int x, int y, int width, int height)
     {
@@ -287,7 +287,7 @@ internal static class WebpDecoder
             Array.Clear(canvas, ((y + row) * canvasWidth + x) * 4, width * 4);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3E9B64
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3E9B64
     // Hairs-Human:        PENDING
     private static int ReadUInt24(ReadOnlySpan<byte> data, int offset)
     {
@@ -297,7 +297,7 @@ internal static class WebpDecoder
         return data[offset] | (data[offset + 1] << 8) | (data[offset + 2] << 16);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=343A97
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=343A97
     // Hairs-Human:        PENDING
     private static bool FourCcIs(ReadOnlySpan<byte> value, string fourCc) =>
         value.Length >= 4 &&
@@ -311,7 +311,7 @@ internal static class WebpDecoder
     /// in a different place in each of the three chunk types, and no other chunk
     /// is examined.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=966CB4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=966CB4
     // Hairs-Human:        PENDING
     public static bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {
@@ -365,7 +365,7 @@ internal static class WebpDecoder
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0A22B9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=0A22B9
     // Hairs-Human:        PENDING
     private static int ReadUInt24(ReadOnlySpan<byte> value) => value[0] | (value[1] << 8) | (value[2] << 16);
 }

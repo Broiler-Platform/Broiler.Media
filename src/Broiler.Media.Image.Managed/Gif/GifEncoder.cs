@@ -22,13 +22,13 @@ using System.IO;
 
 namespace Broiler.Media.Image.Managed.Gif;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; Fingerprint=A0125C
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=A0125C
 // Hairs-Human:        PENDING
 internal static class GifEncoder
 {
     private const int TransparentIndex = 0;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=6; Fingerprint=CB71F8
+    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=CB71F8
     // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {
@@ -36,7 +36,7 @@ internal static class GifEncoder
         return EncodeAnimation(ImageSequence.Static(buffer));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; Fingerprint=E956A2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=E956A2
     // Hairs-Human:        PENDING
     public static byte[] EncodeAnimation(ImageSequence sequence)
     {
@@ -80,7 +80,7 @@ internal static class GifEncoder
         return output.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; Fingerprint=EA5B5D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=EA5B5D
     // Hairs-Human:        PENDING
     private sealed class GifPalette
     {
@@ -101,7 +101,7 @@ internal static class GifEncoder
 
         public bool HasTransparency { get; }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; Fingerprint=DA66FE
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=6; CS=8; CL=4; Fingerprint=DA66FE
         // Hairs-Human:        PENDING
         public static GifPalette Build(ImageSequence sequence)
         {
@@ -131,7 +131,7 @@ internal static class GifEncoder
             return BuildCube(hasTransparency);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=44302E
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=44302E
         // Hairs-Human:        PENDING
         public byte[] Map(ImageBuffer buffer)
         {
@@ -156,7 +156,7 @@ internal static class GifEncoder
             return indices;
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=103937
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=103937
         // Hairs-Human:        PENDING
         private static GifPalette BuildExact(IEnumerable<int> colors, bool hasTransparency)
         {
@@ -182,7 +182,7 @@ internal static class GifEncoder
             return new GifPalette(PadColorTable(palette), hasTransparency, map, useCube: false, cubeOffset: 0);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=6B2927
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=8; CL=4; Fingerprint=6B2927
         // Hairs-Human:        PENDING
         private static GifPalette BuildCube(bool hasTransparency)
         {
@@ -207,7 +207,7 @@ internal static class GifEncoder
             return new GifPalette(PadColorTable(palette), hasTransparency, exactMap: null, useCube: true, offset);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=C599D2
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=8; CL=4; Fingerprint=C599D2
         // Hairs-Human:        PENDING
         private static byte[] PadColorTable(List<byte> palette)
         {
@@ -221,16 +221,16 @@ internal static class GifEncoder
             return table;
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AF6360
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=AF6360
         // Hairs-Human:        PENDING
         private static int CubeIndex(byte r, byte g, byte b) => Quantize6(r) * 36 + Quantize6(g) * 6 + Quantize6(b);
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C7095F
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=C7095F
         // Hairs-Human:        PENDING
         private static int Quantize6(byte value) => (value * 5 + 127) / 255;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=3F7E38
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=3F7E38
     // Hairs-Human:        PENDING
     private static byte[] EncodeLiteralLzw(ReadOnlySpan<byte> indices, int minimumCodeSize)
     {
@@ -250,7 +250,7 @@ internal static class GifEncoder
         return writer.ToArray();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=053453
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=053453
     // Hairs-Human:        PENDING
     private static int DelayHundredths(ImageFrame frame)
     {
@@ -258,7 +258,7 @@ internal static class GifEncoder
         return (int)Math.Clamp(hundredths, 0, ushort.MaxValue);
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s23; IP=Low; Security=Low; Resources=0; Fingerprint=DA888B
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s23; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=DA888B
     // Hairs-Human:        PENDING
     private static void WriteGraphicControl(Stream output, int delayHundredths, bool hasTransparency)
     {
@@ -271,7 +271,7 @@ internal static class GifEncoder
         output.WriteByte(0);
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s20; IP=Low; Security=Low; Resources=0; Fingerprint=3DF709
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s20; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3DF709
     // Hairs-Human:        PENDING
     private static void WriteImageDescriptor(Stream output, int width, int height)
     {
@@ -283,7 +283,7 @@ internal static class GifEncoder
         output.WriteByte(0);
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s26; IP=Low; Security=Low; Resources=0; Fingerprint=1BF251
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s26; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1BF251
     // Hairs-Human:        PENDING
     private static void WriteLoopExtension(Stream output, int loopCount)
     {
@@ -297,7 +297,7 @@ internal static class GifEncoder
         output.WriteByte(0);
     }
 
-    // Hairs-AI:           Origin=AI; Spec=GIF89a s15; IP=Low; Security=Low; Resources=3; Fingerprint=A41599
+    // Hairs-AI:           Origin=AI; Spec=GIF89a s15; IP=Low; Security=Low; Resources=3; CS=8; CL=4; Fingerprint=A41599
     // Hairs-Human:        PENDING
     private static void WriteSubBlocks(Stream output, ReadOnlySpan<byte> data)
     {
@@ -313,7 +313,7 @@ internal static class GifEncoder
         output.WriteByte(0);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=1F4C65
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=8; CL=4; Fingerprint=1F4C65
     // Hairs-Human:        PENDING
     private static void WriteAscii(Stream output, string value)
     {
@@ -321,7 +321,7 @@ internal static class GifEncoder
             output.WriteByte((byte)ch);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C09EA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6C09EA
     // Hairs-Human:        PENDING
     private static void WriteUInt16(Stream output, int value)
     {
@@ -330,7 +330,7 @@ internal static class GifEncoder
         output.Write(buffer);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1EA5EE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1EA5EE
     // Hairs-Human:        PENDING
     private static int Log2(int value)
     {
@@ -340,7 +340,7 @@ internal static class GifEncoder
         return log;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; Fingerprint=71524C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; CS=8; CL=4; Fingerprint=71524C
     // Hairs-Human:        PENDING
     private sealed class BitWriter
     {
@@ -348,7 +348,7 @@ internal static class GifEncoder
         private int _bitBuffer;
         private int _bitCount;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=0E689A
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=8; CL=4; Fingerprint=0E689A
         // Hairs-Human:        PENDING
         public void Write(int code, int bitCount)
         {
@@ -362,7 +362,7 @@ internal static class GifEncoder
             }
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; Fingerprint=0C05A0
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; CS=8; CL=4; Fingerprint=0C05A0
         // Hairs-Human:        PENDING
         public byte[] ToArray()
         {

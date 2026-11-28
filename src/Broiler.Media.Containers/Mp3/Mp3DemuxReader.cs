@@ -25,11 +25,11 @@ namespace Broiler.Media.Containers.Mp3;
 
 // Seeking is intentionally absent. The Layer III reservoir and decoder history
 // must be rebuilt before exposing random access from Xing/VBRI hints.
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BBF0F7
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=BBF0F7
 // Hairs-Human:        PENDING
 internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3Frame? metadata) : IDemuxReader
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=47F163
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=47F163
     // Hairs-Human:        PENDING
     private static readonly DemuxTrackId TrackId = new(1);
     private Mp3Frame? _first = first;
@@ -42,7 +42,7 @@ internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3F
             ReadOnlyMemory<byte>.Empty),
     });
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=61DA1C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=61DA1C
     // Hairs-Human:        PENDING
     public static async ValueTask<Mp3DemuxReader> OpenAsync(Stream stream, MediaLimits? limits = null,
         CancellationToken cancellationToken = default)
@@ -57,7 +57,7 @@ internal sealed class Mp3DemuxReader(Mp3FrameReader reader, Mp3Frame first, Mp3F
         return new Mp3DemuxReader(reader, audio, first);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97E9F3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=97E9F3
     // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
     {

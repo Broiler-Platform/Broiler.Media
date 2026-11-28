@@ -24,12 +24,12 @@ using Broiler.Media.Containers;
 
 namespace Broiler.Media.Audio.Managed;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=441847
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=441847
 // Hairs-Falsified-If: a RIFF/WAVE stream whose data chunk holds more samples than MaxDecodedSamples is decoded into audio buffers instead of failing with LimitExceeded
 // Hairs-Human:        PENDING
 public sealed class WaveAudioCodec : AudioCodec
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8058F2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=8058F2
     // Hairs-Human:        PENDING
     private static readonly FourCc Wave = FourCc.FromBytes("WAVE"u8);
 
@@ -42,11 +42,11 @@ public sealed class WaveAudioCodec : AudioCodec
                 ["pcm"]),
         ]);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=A3C25B
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A3C25B
     // Hairs-Human:        PENDING
     public WaveAudioCodec() : base(CodecDescriptor) { }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=2C2420
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=2C2420
     // Hairs-Falsified-If: a prefix shorter than 12 bytes, or one with RIFF at offset 0 but not WAVE at offset 8, is reported as a certain WAVE match
     // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
@@ -61,7 +61,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return ValueTask.FromResult(result);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A06B9D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A06B9D
     // Hairs-Human:        PENDING
     public override MediaTrackSupportResult ProbeTrack(MediaKind kind, string codecId,
         ReadOnlyMemory<byte> codecConfiguration = default)
@@ -76,7 +76,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return MediaTrackSupportResult.Supported();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=65CBE1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=65CBE1
     // Hairs-Human:        PENDING
     public override IAudioPacketDecoder CreatePacketDecoder(string codecId, ReadOnlyMemory<byte> codecConfiguration = default,
         AudioDecodeOptions? options = null)
@@ -93,7 +93,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return new WavePacketDecoder(format, effective);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=31D0A4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=8; CL=4; Fingerprint=31D0A4
     // Hairs-Falsified-If: a stream with no data chunk, or with a data chunk ahead of its fmt chunk, returns an AudioStreamInfo instead of throwing MediaException with InvalidData
     // Hairs-Human:        PENDING
     public override async ValueTask<AudioStreamInfo> GetInfoAsync(MediaInput input,
@@ -116,7 +116,7 @@ public sealed class WaveAudioCodec : AudioCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=FFA33F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=FFA33F
     // Hairs-Falsified-If: a malformed or truncated WAVE stream makes this throw something other than MediaException, or return, without FailAsync having been called on the output
     // Hairs-Human:        PENDING
     public override async ValueTask DecodeAsync(MediaInput input, IAudioOutput output,
@@ -173,7 +173,7 @@ public sealed class WaveAudioCodec : AudioCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=183F6D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=183F6D
     // Hairs-Human:        PENDING
     private static ValueTask WriteConvertedAsync(ReadOnlySpan<byte> payload, WaveFormat format,
         AudioDecodeOptions options, long frameIndex, int frameCount, IAudioOutput output, CancellationToken cancellationToken)
@@ -184,7 +184,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return output.WriteAsync(buffer, cancellationToken);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0E337F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=0E337F
     // Hairs-Human:        PENDING
     private static void ValidateInputLimits(WaveStreamMetadata metadata, MediaLimits limits)
     {
@@ -194,7 +194,7 @@ public sealed class WaveAudioCodec : AudioCodec
             throw Limit("WAVE data exceeds the configured decoded-sample limit.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=72B174
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=72B174
     // Hairs-Human:        PENDING
     private static bool TryParseTrackConfiguration(ReadOnlySpan<byte> configuration, out WaveFormat format,
         out string? error, out bool unsupported)
@@ -208,7 +208,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=723405
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=723405
     // Hairs-Falsified-If: a converted sample is written at an offset other than its sample index times the output sample size, so channels come out of interleave order
     // Hairs-Human:        PENDING
     private static byte[] ConvertSamples(ReadOnlySpan<byte> source, WaveFormat format, AudioSampleFormat outputFormat, int frameCount)
@@ -238,7 +238,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return output;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=37185D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=37185D
     // Hairs-Falsified-If: the unsigned 8-bit byte 0x00 is read as anything other than -128, or a 16, 24 or 32-bit sample is read in big-endian byte order
     // Hairs-Human:        PENDING
     private static int ReadPcmSample(ReadOnlySpan<byte> source, int bitsPerSample) => bitsPerSample switch
@@ -250,11 +250,11 @@ public sealed class WaveAudioCodec : AudioCodec
         _ => throw Unsupported($"Unsupported PCM bit depth {bitsPerSample}."),
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=379C82
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=4; Fingerprint=379C82
     // Hairs-Human:        PENDING
     private static int SignExtend24(int value) => (value & 0x800000) != 0 ? value | unchecked((int)0xFF000000) : value;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B50310
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=4; Fingerprint=B50310
     // Hairs-Human:        PENDING
     private static short ConvertToInt16(int sample, int bitsPerSample) => bitsPerSample switch
     {
@@ -265,7 +265,7 @@ public sealed class WaveAudioCodec : AudioCodec
         _ => throw Unsupported($"Unsupported PCM bit depth {bitsPerSample}."),
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=57B1DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=4; Fingerprint=57B1DF
     // Hairs-Human:        PENDING
     private static float ConvertToFloat(int sample, int bitsPerSample) => bitsPerSample switch
     {
@@ -276,7 +276,7 @@ public sealed class WaveAudioCodec : AudioCodec
         _ => throw Unsupported($"Unsupported PCM bit depth {bitsPerSample}."),
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C5C474
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=4; Fingerprint=C5C474
     // Hairs-Human:        PENDING
     private static TimeSpan FramesToTime(long frames, int sampleRate)
     {
@@ -286,7 +286,7 @@ public sealed class WaveAudioCodec : AudioCodec
         return TimeSpan.FromTicks((long)ticks);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0040E2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=0040E2
     // Hairs-Human:        PENDING
     private static void ValidateOutputFormat(AudioSampleFormat format)
     {
@@ -294,7 +294,7 @@ public sealed class WaveAudioCodec : AudioCodec
             throw Unsupported($"WAVE decode cannot output {format}.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB55B4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=DB55B4
     // Hairs-Human:        PENDING
     private static async ValueTask SignalFailureAsync(IAudioOutput output, MediaError error)
     {
@@ -307,7 +307,7 @@ public sealed class WaveAudioCodec : AudioCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EF9B44
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=EF9B44
     // Hairs-Human:        PENDING
     private static AudioStreamInfo ToStreamInfo(WaveStreamMetadata metadata)
     {
@@ -324,27 +324,27 @@ public sealed class WaveAudioCodec : AudioCodec
             metadata.BitsPerSample, metadata.BlockAlign, metadata.ByteRate);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CD5A22
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=CD5A22
     // Hairs-Human:        PENDING
     private static MediaException Invalid(string message, long? byteOffset = null) =>
         new(new MediaError(MediaErrorCode.InvalidData, message, CodecDescriptor.Id, byteOffset));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=98899A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=98899A
     // Hairs-Human:        PENDING
     private static MediaException Unsupported(string message, long? byteOffset = null) =>
         new(new MediaError(MediaErrorCode.UnsupportedFormat, message, CodecDescriptor.Id, byteOffset));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9767F7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=9767F7
     // Hairs-Human:        PENDING
     private static MediaException Limit(string message, long? byteOffset = null) =>
         new(new MediaError(MediaErrorCode.LimitExceeded, message, CodecDescriptor.Id, byteOffset));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5F0B7D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=5F0B7D
     // Hairs-Human:        PENDING
     private static MediaError WithCodecId(MediaError error) =>
         error.CodecId is null ? new MediaError(error.Code, error.Message, CodecDescriptor.Id, error.ByteOffset) : error;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=76521B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=76521B
     // Hairs-Human:        PENDING
     private readonly struct WaveFormat(int sampleRate, int channels, int bitsPerSample, int blockAlign, int byteRate)
     {
@@ -353,12 +353,12 @@ public sealed class WaveAudioCodec : AudioCodec
         public int BitsPerSample { get; } = bitsPerSample;
         public int BlockAlign { get; } = blockAlign;
         public int ByteRate { get; } = byteRate;
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BFADF0
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=BFADF0
         // Hairs-Human:        PENDING
         public int SourceBytesPerSample => (BitsPerSample + 7) / 8;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CB58D4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=CB58D4
     // Hairs-Human:        PENDING
     private sealed class WavePacketDecoder : IAudioPacketDecoder
     {
@@ -368,7 +368,7 @@ public sealed class WaveAudioCodec : AudioCodec
         private long _decodedFrames;
         private bool _disposed;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AB04A3
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=AB04A3
         // Hairs-Human:        PENDING
         public WavePacketDecoder(WaveFormat format, AudioDecodeOptions options)
         {
@@ -381,7 +381,7 @@ public sealed class WaveAudioCodec : AudioCodec
 
         public AudioStreamInfo StreamInfo { get; }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=1D4E2F
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=1D4E2F
         // Hairs-Human:        PENDING
         public async ValueTask DecodePacketAsync(ReadOnlyMemory<byte> payload, TimeSpan? timestamp, IAudioOutput output,
             CancellationToken cancellationToken = default)
@@ -426,7 +426,7 @@ public sealed class WaveAudioCodec : AudioCodec
             _decodedFrames += totalFrames;
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4A03A3
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=4A03A3
         // Hairs-Human:        PENDING
         public ValueTask CompleteAsync(IAudioOutput output, CancellationToken cancellationToken = default)
         {
@@ -435,7 +435,7 @@ public sealed class WaveAudioCodec : AudioCodec
             return output.CompleteAsync(cancellationToken);
         }
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A8E0A
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3A8E0A
         // Hairs-Human:        PENDING
         public void Dispose() => _disposed = true;
     }

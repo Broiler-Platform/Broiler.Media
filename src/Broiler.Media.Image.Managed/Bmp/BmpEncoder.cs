@@ -26,7 +26,7 @@ namespace Broiler.Media.Image.Managed.Bmp;
 /// alpha channel is preserved, so a BMP written here round-trips losslessly
 /// through <see cref="BmpDecoder"/>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=063040
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=063040
 // Hairs-Human:        PENDING
 internal static class BmpEncoder
 {
@@ -34,7 +34,7 @@ internal static class BmpEncoder
     private const int InfoHeaderSize = 40;
     private const int PixelOffset = FileHeaderSize + InfoHeaderSize;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=B58637
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=B58637
     // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer)
     {

@@ -22,27 +22,27 @@ using System.Threading;
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=987B4C
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=987B4C
 // Hairs-Human:        PENDING
 internal readonly record struct Mp4Extent(long Start, long End);
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0BA114
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=0BA114
 // Hairs-Human:        PENDING
 internal readonly record struct Mp4Sample(long Offset, int Size, long Dts, long Pts, long Duration, bool IsSync);
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3573D3
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=3573D3
 // Hairs-Human:        PENDING
 internal sealed record Mp4Track(DemuxTrack Descriptor, Mp4Sample[] Samples, long TimelineShift = 0);
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=621FCC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=621FCC
 // Hairs-Human:        PENDING
 internal readonly record struct Mp4Box(FourCc Type, ReadOnlyMemory<byte> Data, long Offset, int Depth);
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D7110C
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D7110C
 // Hairs-Human:        PENDING
 internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent> extents, CancellationToken cancellationToken)
 {
     private int _entries;
     public DemuxLimits Limits => limits;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F24070
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F24070
     // Hairs-Human:        PENDING
     public void CountEntries(uint count)
     {
@@ -52,7 +52,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         _entries += (int)count;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F5243B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F5243B
     // Hairs-Human:        PENDING
     public Mp4Initialization Parse(Mp4Box movie)
     {
@@ -79,7 +79,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return new Mp4Initialization(tracks, defaults);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C4FFC6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=C4FFC6
     // Hairs-Human:        PENDING
     private Mp4Track ReadTrack(Mp4Box track, long movieScale, bool fragmented)
     {
@@ -121,7 +121,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return new Mp4Track(descriptor, samples);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6D2E14
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6D2E14
     // Hairs-Human:        PENDING
     private void ValidateDataReference(Mp4Box info)
     {
@@ -136,7 +136,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
             throw Mp4DemuxReader.Unsupported("External MP4 data references are unsupported.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D72A33
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D72A33
     // Hairs-Human:        PENDING
     private DemuxTrack ReadDescription(Mp4Box box, uint id, MediaKind kind, long scale)
     {
@@ -176,7 +176,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return new DemuxTrack(new DemuxTrackId(id), kind, codec, new DemuxTimeBase(1, scale), config.ToArray());
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=239027
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=239027
     // Hairs-Human:        PENDING
     private static ReadOnlyMemory<byte> ReadAacConfig(Mp4Box box)
     {
@@ -195,7 +195,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return Descriptor(decoder, 13, 5).Data;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DACF85
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DACF85
     // Hairs-Human:        PENDING
     private static Mp4Box Descriptor(Mp4Box parent, int offset, int tag)
     {
@@ -216,7 +216,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         throw Invalid(parent, "Invalid MPEG-4 descriptor size.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=52425C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=52425C
     // Hairs-Human:        PENDING
     private Mp4Edit ReadEdit(Mp4Box edit, long movieScale, long trackScale)
     {
@@ -249,7 +249,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return new Mp4Edit(start - mediaTime, Add(end, tolerance, list));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=87C1EB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=87C1EB
     // Hairs-Human:        PENDING
     private static long ScaleEditDuration(Mp4Box box, int offset, int version, long movieScale, long trackScale)
     {
@@ -258,12 +258,12 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return ticks <= long.MaxValue ? (long)ticks : throw Invalid(box, "MP4 edit duration overflows the track time base.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2E101
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B2E101
     // Hairs-Human:        PENDING
     private static long EditTime(Mp4Box box, int offset, int version) =>
         version == 0 ? (int)U32(box, offset + 4) : (long)U64(box, offset + 8);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1BFFD8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=1BFFD8
     // Hairs-Falsified-If: malformed or truncated input to ReadSamples(Mp4Box, List<Mp4Box>, Mp4Edit) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private Mp4Sample[] ReadSamples(Mp4Box table, List<Mp4Box> boxes, Mp4Edit timeline)
@@ -366,7 +366,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return samples;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=282688
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=282688
     // Hairs-Human:        PENDING
     private SampleSizes ReadSizes(Mp4Box table, List<Mp4Box> boxes)
     {
@@ -393,7 +393,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return new SampleSizes(small, (int)count, 0, width);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7CE375
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7CE375
     // Hairs-Human:        PENDING
     private Mp4Extent FindExtent(long offset, Mp4Box box)
     {
@@ -413,7 +413,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         throw Invalid(box, "MP4 chunk does not start within an mdat payload.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41689F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=41689F
     // Hairs-Human:        PENDING
     public void ValidateFragmentSample(Mp4Sample sample)
     {
@@ -423,7 +423,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
             throw ContainerStream.Invalid("MP4 fragment sample crosses its mdat payload boundary.", sample.Offset);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=72304A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=72304A
     // Hairs-Human:        PENDING
     private List<Mp4Box> Children(Mp4Box parent, int offset = 0)
     {
@@ -456,7 +456,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return boxes;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=010935
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=010935
     // Hairs-Human:        PENDING
     private int Entries(Mp4Box box, int offset, int width)
     {
@@ -467,7 +467,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return (int)count;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=84B2E2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=84B2E2
     // Hairs-Human:        PENDING
     private static long TimeScale(Mp4Box box)
     {
@@ -475,7 +475,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return scale != 0 ? scale : throw Invalid(box, "Invalid zero MP4 time scale.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0B1830
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=0B1830
     // Hairs-Human:        PENDING
     private static long Add(long ticks, long delta, Mp4Box box)
     {
@@ -484,7 +484,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
             throw Invalid(box, "MP4 timestamp overflows.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E3400E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E3400E
     // Hairs-Human:        PENDING
     private static int Version(Mp4Box box, int maximum)
     {
@@ -494,7 +494,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return version;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=20B728
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=20B728
     // Hairs-Human:        PENDING
     private static Mp4Box? Find(List<Mp4Box> boxes, ReadOnlySpan<byte> name)
     {
@@ -511,12 +511,12 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return result;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=123EBB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=123EBB
     // Hairs-Human:        PENDING
     private static Mp4Box Require(List<Mp4Box> boxes, ReadOnlySpan<byte> name, Mp4Box parent) =>
         Find(boxes, name) ?? throw Invalid(parent, $"Missing MP4 {FourCc.FromBytes(name)} box.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=851BEB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=851BEB
     // Hairs-Human:        PENDING
     private static void RequireBytes(Mp4Box box, int offset, int size)
     {
@@ -524,7 +524,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
             throw Invalid(box, $"Truncated MP4 {box.Type} fields.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3CA42
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B3CA42
     // Hairs-Human:        PENDING
     private static int U8(Mp4Box box, int offset)
     {
@@ -532,7 +532,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return box.Data.Span[offset];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EA4AA2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=EA4AA2
     // Hairs-Human:        PENDING
     private static ushort U16(Mp4Box box, int offset)
     {
@@ -540,7 +540,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return BinaryPrimitives.ReadUInt16BigEndian(box.Data.Span[offset..]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=237348
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=237348
     // Hairs-Human:        PENDING
     private static uint U32(Mp4Box box, int offset)
     {
@@ -548,7 +548,7 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return BinaryPrimitives.ReadUInt32BigEndian(box.Data.Span[offset..]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FD30B6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=FD30B6
     // Hairs-Human:        PENDING
     private static ulong U64(Mp4Box box, int offset)
     {
@@ -556,23 +556,23 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         return BinaryPrimitives.ReadUInt64BigEndian(box.Data.Span[offset..]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79FBC4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=79FBC4
     // Hairs-Human:        PENDING
     private static MediaException Invalid(Mp4Box box, string message) => ContainerStream.Invalid(message, box.Offset);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DEBC30
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DEBC30
     // Hairs-Human:        PENDING
     internal static MediaException Limit(string message) => new(new MediaError(MediaErrorCode.LimitExceeded, message));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F281C8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F281C8
     // Hairs-Human:        PENDING
     private readonly record struct Mp4Edit(long Shift, long? LatestEnd);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B89F1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7B89F1
     // Hairs-Human:        PENDING
     private readonly record struct SampleSizes(Mp4Box Box, int Count, uint FixedSize, int Width)
     {
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=523638
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=523638
         // Hairs-Human:        PENDING
         public uint At(int index)
         {
@@ -589,21 +589,21 @@ internal sealed partial class Mp4SampleTables(DemuxLimits limits, List<Mp4Extent
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7DD9D2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7DD9D2
     // Hairs-Human:        PENDING
     private struct TimingRun(Mp4Box box, int count, bool signed)
     {
         private int _index;
         private uint _remaining;
         private long _value;
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1DD76
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D1DD76
         // Hairs-Human:        PENDING
         public readonly bool Present => box.Depth != 0;
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FEA510
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=FEA510
         // Hairs-Human:        PENDING
         public readonly bool Done => _index == count && _remaining == 0;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=502A09
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=502A09
         // Hairs-Human:        PENDING
         public long Next()
         {

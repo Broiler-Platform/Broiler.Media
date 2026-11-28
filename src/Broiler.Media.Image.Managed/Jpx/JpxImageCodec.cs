@@ -22,7 +22,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Image.Managed.Jpx;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04D6AC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=04D6AC
 // Hairs-Human:        PENDING
 public sealed class JpxImageCodec : ImageCodec
 {
@@ -33,11 +33,11 @@ public sealed class JpxImageCodec : ImageCodec
         MediaCodecCapabilities.Decode,
         [new MediaFormatDescriptor("JPEG 2000", ["image/jp2", "image/jpx"], [".jp2", ".j2k", ".jpx"])]);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5396A1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=5396A1
     // Hairs-Human:        PENDING
     public JpxImageCodec() : base(CodecDescriptor) { }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=128833
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=128833
     // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
@@ -54,7 +54,7 @@ public sealed class JpxImageCodec : ImageCodec
         return ValueTask.FromResult(result);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E96332
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=E96332
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data, long maxSamples = 64 * 1024 * 1024)
     {
@@ -65,7 +65,7 @@ public sealed class JpxImageCodec : ImageCodec
         return result.ToImageBuffer()!;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EF97E6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=EF97E6
     // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options) =>
         ImageSequence.Static(Decode(data));
@@ -74,7 +74,7 @@ public sealed class JpxImageCodec : ImageCodec
         ImageEncodeOptions? options = null, CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("JPEG 2000 encoding is not supported.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=85BB56
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=85BB56
     // Hairs-Human:        PENDING
     public override bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {

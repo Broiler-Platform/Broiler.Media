@@ -22,12 +22,12 @@ namespace Broiler.Media.Image.Managed.Entropy;
 /// <summary>
 /// The MQ arithmetic decoder specified in ITU-T T.88 Annex E and ITU-T T.800 Annex C.
 /// </summary>
-// Hairs-AI:           Origin=Specification; Spec=T.800 sC.3; IP=Low; Security=High; Resources=0; Fingerprint=65882C
+// Hairs-AI:           Origin=Specification; Spec=T.800 sC.3; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=65882C
 // Hairs-Falsified-If: a stream truncated inside a decision makes the decoder read outside its data or throw instead of continuing on 0xFF fill bytes
 // Hairs-Human:        PENDING
 public sealed class MqDecoder
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=94A312
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=8; CL=4; Fingerprint=94A312
     // Hairs-Falsified-If: States yields a table other than MqStates.All, so contexts adapt through probabilities the encoder did not use
     // Hairs-Human:        PENDING
     private static (ushort Qe, byte Nmps, byte Nlps, byte Switch)[] States => MqStates.All;
@@ -38,7 +38,7 @@ public sealed class MqDecoder
     private uint _a;
     private int _ct;
 
-    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.5; IP=Low; Security=High; Resources=0; Fingerprint=9CC8DF
+    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.5; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=9CC8DF
     // Hairs-Falsified-If: an empty data buffer makes INITDEC throw instead of loading C from 0xFF fill bytes
     // Hairs-Human:        PENDING
     public MqDecoder(ReadOnlyMemory<byte> data)
@@ -58,7 +58,7 @@ public sealed class MqDecoder
     /// Decodes one bit against the context <paramref name="cx"/> holds, updating
     /// that context's state.
     /// </summary>
-    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.2; IP=Low; Security=High; Resources=0; Fingerprint=618489
+    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.2; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=618489
     // Hairs-Falsified-If: an LPS decision in a state whose SWITCH is 1 leaves the MPS sense of the context unflipped
     // Hairs-Human:        PENDING
     public int Decode(MqContexts contexts, int cx)
@@ -115,7 +115,7 @@ public sealed class MqDecoder
         return d;
     }
 
-    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.3; IP=Low; Security=High; Resources=0; Fingerprint=BE3C10
+    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.3; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=BE3C10
     // Hairs-Falsified-If: a renormalisation that reaches CT of zero shifts C without first calling ByteIn
     // Hairs-Human:        PENDING
     private void Renormalize()
@@ -132,7 +132,7 @@ public sealed class MqDecoder
         while ((_a & 0x8000) == 0);
     }
 
-    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.4; IP=Low; Security=High; Resources=0; Fingerprint=CF5DDB
+    // Hairs-AI:           Origin=Specification; Spec=T.800 sC.3.4; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=CF5DDB
     // Hairs-Falsified-If: a 0xFF byte followed by a byte above 0x8F advances the byte pointer, consuming a marker as coded data
     // Hairs-Human:        PENDING
     private void ByteIn()
@@ -157,7 +157,7 @@ public sealed class MqDecoder
         _ct = 8;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A6FAFA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=A6FAFA
     // Hairs-Falsified-If: an index at or past the end of the data, or below zero, returns a value other than 0xFF or throws
     // Hairs-Human:        PENDING
     private byte ByteAt(int index)
@@ -171,7 +171,7 @@ public sealed class MqDecoder
 /// The adaptive contexts one arithmetic-coded procedure keeps: a state index and
 /// an MPS sense per context value.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FE6633
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=FE6633
 // Hairs-Falsified-If: a context index at or above 1 << bits reaches the state of another context instead of throwing
 // Hairs-Human:        PENDING
 public sealed class MqContexts
@@ -179,7 +179,7 @@ public sealed class MqContexts
     private readonly byte[] _states;
     private readonly byte[] _mps;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=70A4D6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=70A4D6
     // Hairs-Falsified-If: the state or MPS table holds fewer than 1 << bits entries, so a valid context index is refused
     // Hairs-Human:        PENDING
     public MqContexts(int bits)
@@ -189,12 +189,12 @@ public sealed class MqContexts
         _mps = new byte[size];
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=7A60D0
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=8; CL=4; Fingerprint=7A60D0
     // Hairs-Falsified-If: State(cx) with cx outside 0 to (1 << bits) - 1 returns a reference instead of throwing
     // Hairs-Human:        PENDING
     public ref byte State(int cx) => ref _states[cx];
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=B2E60D
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=8; CL=4; Fingerprint=B2E60D
     // Hairs-Falsified-If: Mps(cx) with cx outside 0 to (1 << bits) - 1 returns a reference instead of throwing
     // Hairs-Human:        PENDING
     public ref byte Mps(int cx) => ref _mps[cx];

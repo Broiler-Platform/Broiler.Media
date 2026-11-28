@@ -22,7 +22,7 @@ namespace Broiler.Media.Image.Managed.CcittFax;
 /// <summary>
 /// The run-length and mode codes of ITU-T T.4 and T.6.
 /// </summary>
-// Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=1; Fingerprint=B1E5F5
+// Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=1; CS=9; CL=2; Fingerprint=B1E5F5
 // Hairs-Falsified-If: a code-table row differs from the ITU-T T.4 run-length or mode code it transcribes, so a conforming fax stream decodes to different runs (transcribed ITU table, reproduction licence doubtful)
 // Hairs-Human:        PENDING
 public static class CcittFaxTables
@@ -58,7 +58,7 @@ public static class CcittFaxTables
 
     public const int EndOfLineLength = 12;
 
-    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; Fingerprint=1761F2
+    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; CS=9; CL=2; Fingerprint=1761F2
     // Hairs-Falsified-If: a white row differs from its T.4 code, e.g. run 1728 not decoding from the 9-bit 010011011 (transcribed ITU table, reproduction licence doubtful)
     // Hairs-Human:        PENDING
     private static readonly (int Code, int Length, int Run)[] WhiteCodes =
@@ -89,7 +89,7 @@ public static class CcittFaxTables
         (0b010011010, 9, 1600), (0b011000, 6, 1664), (0b010011011, 9, 1728),
     ];
 
-    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; Fingerprint=1654E7
+    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; CS=9; CL=2; Fingerprint=1654E7
     // Hairs-Falsified-If: a black row differs from its T.4 code, e.g. run 0 not decoding from the 10-bit 0000110111 (transcribed ITU table, reproduction licence doubtful)
     // Hairs-Human:        PENDING
     private static readonly (int Code, int Length, int Run)[] BlackCodes =
@@ -123,7 +123,7 @@ public static class CcittFaxTables
     ];
 
     /// <summary>The makeup codes above 1728, shared by both colours.</summary>
-    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; Fingerprint=EFA935
+    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; CS=9; CL=2; Fingerprint=EFA935
     // Hairs-Falsified-If: an extended makeup row differs from its T.4 code, e.g. run 2560 not decoding from the 12-bit 000000011111 (transcribed ITU table, reproduction licence doubtful)
     // Hairs-Human:        PENDING
     private static readonly (int Code, int Length, int Run)[] ExtendedCodes =
@@ -135,7 +135,7 @@ public static class CcittFaxTables
         (0b000000011111, 12, 2560),
     ];
 
-    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; Fingerprint=EBE289
+    // Hairs-AI:           Origin=Specification; IP=High; Security=High; Resources=0; CS=9; CL=2; Fingerprint=EBE289
     // Hairs-Falsified-If: a mode row differs from the T.4 two-dimensional code table, e.g. pass not decoding from the 4-bit 0001 (transcribed ITU table, reproduction licence doubtful)
     // Hairs-Human:        PENDING
     private static readonly (int Code, int Length, int Mode)[] ModeCodes =
@@ -159,12 +159,12 @@ public static class CcittFaxTables
 
     public static IReadOnlyDictionary<int, int> Modes { get; } = BuildModes();
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=05F849
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=0; CS=9; CL=2; Fingerprint=05F849
     // Hairs-Falsified-If: two distinct (length, code) pairs with codes under 16 bits map to the same key, so one table entry shadows another
     // Hairs-Human:        PENDING
     public static int Key(int length, int code) => (length << 16) | code;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A9DB15
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=A9DB15
     // Hairs-Falsified-If: a key present in both the colour table and ExtendedCodes is silently overwritten, leaving one run length undecodable
     // Hairs-Human:        PENDING
     private static Dictionary<int, int> Build(
@@ -179,7 +179,7 @@ public static class CcittFaxTables
         return table;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=A868DA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=A868DA
     // Hairs-Falsified-If: two ModeCodes rows share a key and the later silently replaces the earlier, leaving one mode undecodable
     // Hairs-Human:        PENDING
     private static Dictionary<int, int> BuildModes()

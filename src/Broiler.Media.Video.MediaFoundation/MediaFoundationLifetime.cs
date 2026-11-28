@@ -21,7 +21,7 @@ using System;
 
 namespace Broiler.Media.Video.MediaFoundation;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FD1E2C
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=FD1E2C
 // Hairs-Human:        PENDING
 internal sealed class MediaFoundationPlatformScope : IDisposable
 {
@@ -29,7 +29,7 @@ internal sealed class MediaFoundationPlatformScope : IDisposable
     private bool _mediaFoundationStarted;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6A7DC7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=6A7DC7
     // Hairs-Falsified-If: COM or MFStartup initialization fails without balancing CoUninitialize on exception
     // Hairs-Human:        PENDING
     public MediaFoundationPlatformScope()
@@ -55,7 +55,7 @@ internal sealed class MediaFoundationPlatformScope : IDisposable
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=CA2CA5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=CA2CA5
     // Hairs-Falsified-If: MFShutdown or CoUninitialize is skipped or invoked twice on repeated Dispose calls
     // Hairs-Human:        PENDING
     public void Dispose()
@@ -73,16 +73,16 @@ internal sealed class MediaFoundationPlatformScope : IDisposable
     }
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3FF7EA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=3FF7EA
 // Hairs-Human:        PENDING
 internal static class MediaFoundationFaults
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1F6F0A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=1F6F0A
     // Hairs-Human:        PENDING
     public static MediaException CreateException(int hresult, string message, string nativeFacility = "MediaFoundation") =>
         new(new MediaError(Map(hresult), FormatNativeFailureMessage(message, hresult, nativeFacility)));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B4DD86
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=B4DD86
     // Hairs-Human:        PENDING
     public static void ThrowIfFailed(int hresult, string message, string nativeFacility = "MediaFoundation")
     {
@@ -90,7 +90,7 @@ internal static class MediaFoundationFaults
             throw CreateException(hresult, message, nativeFacility);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B373D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=7B373D
     // Hairs-Human:        PENDING
     private static MediaErrorCode Map(int hresult) => hresult switch
     {
@@ -103,7 +103,7 @@ internal static class MediaFoundationFaults
         _ => MediaErrorCode.NativeFailure,
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5198B7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=5198B7
     // Hairs-Human:        PENDING
     private static string FormatNativeFailureMessage(string message, int hresult, string nativeFacility)
     {
@@ -116,7 +116,7 @@ internal static class MediaFoundationFaults
         return message + " Native error: " + suffix + ".";
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30577B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=30577B
     // Hairs-Human:        PENDING
     private static string? GetNativeErrorName(int hresult) => hresult switch
     {

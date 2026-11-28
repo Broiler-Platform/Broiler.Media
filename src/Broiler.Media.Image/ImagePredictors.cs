@@ -22,7 +22,7 @@ namespace Broiler.Media.Image;
 /// <summary>
 /// Raster predictors and differential filtering (TIFF Predictor 2 and PNG predictors).
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F42992
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=F42992
 // Hairs-Human:        PENDING
 public static class ImagePredictors
 {
@@ -33,7 +33,7 @@ public static class ImagePredictors
     /// <summary>
     /// Reverses the declared prediction algorithm.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AC814B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=AC814B
     // Hairs-Human:        PENDING
     public static bool TryReverse(
         byte[] data,
@@ -93,7 +93,7 @@ public static class ImagePredictors
     /// Undoes TIFF predictor 2, which differences each component against the same
     /// component of the pixel to its left.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=425438
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=425438
     // Hairs-Human:        PENDING
     public static bool TryReverseTiff(
         byte[] data,
@@ -146,7 +146,7 @@ public static class ImagePredictors
     /// <summary>
     /// Undoes PNG row prediction (0: None, 1: Sub, 2: Up, 3: Average, 4: Paeth).
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F5B98E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=F5B98E
     // Hairs-Human:        PENDING
     public static bool TryReversePng(
         byte[] data,
@@ -225,7 +225,7 @@ public static class ImagePredictors
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E2F001
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=E2F001
     // Hairs-Human:        PENDING
     private static int ReadComponent(byte[] data, int rowStart, int component, int bits, int rowBytes)
     {
@@ -238,7 +238,7 @@ public static class ImagePredictors
         return (data[index] >> shift) & ((1 << bits) - 1);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE6844
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DE6844
     // Hairs-Human:        PENDING
     private static void WriteComponent(byte[] data, int rowStart, int component, int bits, int value, int rowBytes)
     {
@@ -252,7 +252,7 @@ public static class ImagePredictors
         data[index] = (byte)((data[index] & ~mask) | ((value << shift) & mask));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0BEE10
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=0BEE10
     // Hairs-Human:        PENDING
     private static int Paeth(int left, int up, int upperLeft)
     {

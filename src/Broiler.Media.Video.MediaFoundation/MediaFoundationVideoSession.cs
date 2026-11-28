@@ -29,7 +29,7 @@ namespace Broiler.Media.Video.MediaFoundation;
 /// dispatcher. Disposal releases the native engine without waiting for pending output
 /// work; that work receives cancellation and any later exception is observed.
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A78BFA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=A78BFA
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public sealed class MediaFoundationVideoSession : IVideoSession
@@ -45,7 +45,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
     private volatile bool _disposed;
     private volatile VideoStreamInfo? _streamInfo;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0CE507
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=0CE507
     // Hairs-Human:        PENDING
     internal MediaFoundationVideoSession(IMediaFoundationMediaEngine engine, IHwndVideoOutput target)
     {
@@ -63,13 +63,13 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         _state = VideoSessionState.Created;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=79EEE6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=79EEE6
     // Hairs-Human:        PENDING
     public event EventHandler<VideoSessionEvent>? StateChanged;
 
     public VideoSessionState State => _state;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=420597
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=420597
     // Hairs-Human:        PENDING
     internal async Task FlushEventsAsync()
     {
@@ -77,15 +77,15 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         await _outputs.FlushAsync().ConfigureAwait(false);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=429A28
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=429A28
     // Hairs-Human:        PENDING
     internal Task FlushNativeEventsAsync() => _callbacks.FlushAsync();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=64862F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=64862F
     // Hairs-Human:        PENDING
     public VideoStreamInfo StreamInfo => _streamInfo ?? throw new InvalidOperationException("Video stream metadata has not loaded yet.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=68B42F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=68B42F
     // Hairs-Human:        PENDING
     public TimeSpan Position
     {
@@ -96,7 +96,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2A66D5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=2A66D5
     // Hairs-Human:        PENDING
     internal async ValueTask<VideoStreamInfo> LoadAsync(string sourceUri, CancellationToken cancellationToken)
     {
@@ -115,7 +115,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         return await _metadataReady.Task.WaitAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BE320E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=BE320E
     // Hairs-Human:        PENDING
     public ValueTask PlayAsync(CancellationToken cancellationToken = default)
     {
@@ -129,7 +129,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=35CABF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=35CABF
     // Hairs-Human:        PENDING
     public ValueTask PauseAsync(CancellationToken cancellationToken = default)
     {
@@ -142,7 +142,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=41FCFF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=41FCFF
     // Hairs-Human:        PENDING
     public ValueTask SeekAsync(TimeSpan position, CancellationToken cancellationToken = default)
     {
@@ -156,7 +156,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E22FDF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=E22FDF
     // Hairs-Human:        PENDING
     public async ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
@@ -174,7 +174,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         await _target.CompleteAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1DE16C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=1DE16C
     // Hairs-Human:        PENDING
     public ValueTask DisposeAsync()
     {
@@ -209,12 +209,12 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6FA2C5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=6FA2C5
     // Hairs-Human:        PENDING
     private void OnEngineEventReceived(object? sender, MediaFoundationMediaEngineEvent e) =>
         _callbacks.Post(() => HandleEngineEventAsync(e));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04D299
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=04D299
     // Hairs-Human:        PENDING
     private async ValueTask HandleEngineEventAsync(MediaFoundationMediaEngineEvent e)
     {
@@ -251,12 +251,12 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2A249F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2A249F
     // Hairs-Human:        PENDING
     private void OnTargetChanged(object? sender, HwndVideoTargetChangedEventArgs e) =>
         _callbacks.Post(() => HandleTargetChangedAsync(e));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=733D9D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=733D9D
     // Hairs-Human:        PENDING
     private async ValueTask HandleTargetChangedAsync(HwndVideoTargetChangedEventArgs e)
     {
@@ -275,7 +275,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         Raise(VideoSessionEventKind.TargetChanged);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=80B368
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=80B368
     // Hairs-Human:        PENDING
     private void CompleteMetadataLoad()
     {
@@ -296,7 +296,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         _metadataReady.TrySetResult(info);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6F8187
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=6F8187
     // Hairs-Human:        PENDING
     private ValueTask FailAsync(MediaError error, bool notifyInline = false, bool shutdownEngine = false)
     {
@@ -321,7 +321,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=33AA71
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=33AA71
     // Hairs-Human:        PENDING
     private async ValueTask NotifyFailureAsync(MediaError error)
     {
@@ -337,7 +337,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2B43BA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2B43BA
     // Hairs-Human:        PENDING
     private void SetState(VideoSessionState state, VideoSessionEventKind kind)
     {
@@ -350,7 +350,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         Raise(kind);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9F99A1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9F99A1
     // Hairs-Human:        PENDING
     private void Raise(VideoSessionEventKind kind, MediaError? error = null)
     {
@@ -364,7 +364,7 @@ public sealed class MediaFoundationVideoSession : IVideoSession
         StateChanged?.Invoke(this, notification);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F2BB7C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=F2BB7C
     // Hairs-Human:        PENDING
     private void ThrowIfDisposed()
     {

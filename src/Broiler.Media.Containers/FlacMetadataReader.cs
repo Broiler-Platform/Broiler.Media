@@ -23,13 +23,13 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>A native FLAC metadata block with offsets relative to the start of the input.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B9CC0F
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B9CC0F
 // Hairs-Human:        PENDING
 public readonly record struct FlacMetadataBlock(byte Type, bool IsLast, long PayloadOffset, int PayloadLength);
 
 /// <summary>Reads native FLAC metadata and leaves the stream positioned at the frame data after the last block.</summary>
 /// <remarks>The caller owns the stream. Complete each operation before starting another.</remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FDCFC5
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=FDCFC5
 // Hairs-Human:        PENDING
 public sealed class FlacMetadataReader
 {
@@ -46,13 +46,13 @@ public sealed class FlacMetadataReader
         _header = header;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3BB798
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=3BB798
     // Hairs-Human:        PENDING
     internal static bool HasInitialHeader(ReadOnlySpan<byte> prefix) =>
         prefix.Length >= 8 && prefix.StartsWith("fLaC"u8) &&
         (prefix[4] & 0x7f) == 0 && ReadLength(prefix[4..]) == StreamInfoLength;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=669683
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=9; CL=2; Fingerprint=669683
     // Hairs-Falsified-If: malformed or truncated input to OpenAsync(Stream, MediaLimits?, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static async ValueTask<FlacMetadataReader> OpenAsync(Stream stream, MediaLimits? limits = null,
@@ -68,7 +68,7 @@ public sealed class FlacMetadataReader
     }
 
     /// <summary>Skips unread metadata and reads the next block header, stopping before the frame data.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=84ACCC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=84ACCC
     // Hairs-Human:        PENDING
     public async ValueTask<FlacMetadataBlock?> ReadBlockAsync(CancellationToken cancellationToken = default)
     {
@@ -103,7 +103,7 @@ public sealed class FlacMetadataReader
     }
 
     /// <summary>Reads exactly the requested bytes within the current metadata block.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=09037E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=09037E
     // Hairs-Human:        PENDING
     public ValueTask ReadPayloadExactlyAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
@@ -114,11 +114,11 @@ public sealed class FlacMetadataReader
         return _input.ReadExactlyAsync(buffer, "FLAC metadata block", cancellationToken);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=18A383
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=18A383
     // Hairs-Human:        PENDING
     private long Remaining(FlacMetadataBlock block) => block.PayloadLength - (_input.Offset - block.PayloadOffset);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=223623
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=223623
     // Hairs-Human:        PENDING
     private static int ReadLength(ReadOnlySpan<byte> header) => (header[1] << 16) | (header[2] << 8) | header[3];
 }

@@ -25,7 +25,7 @@ using static Broiler.Media.Containers.MatroskaMetadata;
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F58420
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=F58420
 // Hairs-Human:        PENDING
 internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnlyList<DemuxTrack> descriptors,
     List<MatroskaPacket> packets, Dictionary<uint, IndexedMatroskaReader.TrackIndex> tracks, bool canSeek)
@@ -34,12 +34,12 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
     private Dictionary<uint, int>? _seekStarts;
     private int _cursor;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8BDDEB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=8BDDEB
     // Hairs-Human:        PENDING
     public IReadOnlyList<DemuxTrack> Tracks => descriptors;
     public bool CanSeek => canSeek;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=47ABE5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=47ABE5
     // Hairs-Human:        PENDING
     internal static async ValueTask<IndexedMatroskaReader> OpenAsync(Stream stream, long origin,
         MatroskaDemuxReader scanner, DemuxLimits limits, CancellationToken ct)
@@ -62,7 +62,7 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
         return new IndexedMatroskaReader(stream, origin, scanner.Tracks, packets, tracks, seekable);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=99A693
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=99A693
     // Hairs-Falsified-If: malformed or truncated input to ReadPacketAsync(CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
@@ -88,7 +88,7 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
         return null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1159A1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1159A1
     // Hairs-Human:        PENDING
     public IReadOnlyList<DemuxSeekPoint> Seek(DemuxTrackId referenceTrack, long presentationTimestamp,
         CancellationToken cancellationToken = default)
@@ -131,7 +131,7 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
         return points.AsReadOnly();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=569229
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=569229
     // Hairs-Human:        PENDING
     private int FindStart(List<int> choices, long target, CancellationToken ct)
     {
@@ -156,7 +156,7 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
         return before < 0 ? earliest : before;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3EAD8F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3EAD8F
     // Hairs-Human:        PENDING
     private static void IndexCues(List<MatroskaCue> cues, long scale, List<MatroskaPacket> packets,
         Dictionary<uint, TrackIndex> tracks, CancellationToken ct)
@@ -203,17 +203,17 @@ internal sealed class IndexedMatroskaReader(Stream stream, long origin, IReadOnl
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CAF990
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=CAF990
     // Hairs-Human:        PENDING
     private readonly record struct CueKey(long Cluster, uint Track, long Time, long? Relative, ulong? BlockNumber)
     {
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C11B9E
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=C11B9E
         // Hairs-Human:        PENDING
         public static CueKey From(MatroskaCue cue, long scale) =>
             new(cue.Cluster, cue.Track, ScaleTicks(cue.Time, scale, 1, cue.Cluster), cue.Relative, cue.BlockNumber);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=982F77
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=982F77
     // Hairs-Human:        PENDING
     internal sealed class TrackIndex(MatroskaTrack track)
     {

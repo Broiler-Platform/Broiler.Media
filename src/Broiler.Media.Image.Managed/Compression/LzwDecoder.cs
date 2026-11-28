@@ -30,7 +30,7 @@ public enum LzwOutcome
 }
 
 /// <summary>The result of decoding one LZW stream.</summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=079756
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=079756
 // Hairs-Human:        PENDING
 public readonly record struct LzwResult(
     LzwOutcome Outcome,
@@ -41,7 +41,7 @@ public readonly record struct LzwResult(
 /// Variable-width Lempel-Ziv-Welch (LZW) decoder with configurable EarlyChange.
 /// Used in TIFF, GIF, and PDF streams.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=A0A53B
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=A0A53B
 // Hairs-Falsified-If: a stream of self-referencing table codes produces more than maxBytes of output before TooLarge is returned
 // Hairs-Human:        PENDING
 public static class LzwDecoder
@@ -53,7 +53,7 @@ public static class LzwDecoder
     private const int MinCodeWidth = 9;
     private const int MaxCodeWidth = 12;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=F0AD99
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=F0AD99
     // Hairs-Falsified-If: a code above the next free table slot resolves from an entry left before a clear instead of returning Malformed
     // Hairs-Human:        PENDING
     public static LzwResult Decode(
@@ -172,7 +172,7 @@ public static class LzwDecoder
         return new LzwResult(LzwOutcome.Decoded, output.ToArray(), null);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FD5961
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=FD5961
     // Hairs-Falsified-If: a prefix chain longer than scratch is followed past the 4096-byte buffer instead of returning false
     // Hairs-Human:        PENDING
     private static bool TryWrite(

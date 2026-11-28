@@ -17,11 +17,11 @@
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C22DA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=6C22DA
 // Hairs-Human:        PENDING
 public sealed class ImageEncodeOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D862D2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=D862D2
     // Hairs-Human:        PENDING
     public ImageEncodeOptions(ImageEncodeFormat format = ImageEncodeFormat.Png, int quality = 100)
     {

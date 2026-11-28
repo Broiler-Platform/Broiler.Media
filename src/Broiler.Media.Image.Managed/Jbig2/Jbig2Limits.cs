@@ -29,7 +29,7 @@ namespace Broiler.Media.Image.Managed.Jbig2;
 /// numbers below are chosen to be far above any real scanned page and far below
 /// anything that costs the process its memory.
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=56B1F2
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=56B1F2
 // Hairs-Falsified-If: a limit here admits more than its consumer can index, as when MaxSymbols needs more identifier bits than MaxSymbolCodeLength allows
 // Hairs-Human:        PENDING
 public static class Jbig2Limits

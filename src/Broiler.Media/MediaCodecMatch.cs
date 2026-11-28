@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AE5696
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=AE5696
 // Hairs-Human:        PENDING
 public sealed class MediaCodecMatch
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=356834
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=356834
     // Hairs-Human:        PENDING
     public MediaCodecMatch(MediaCodec codec, MediaProbeResult result)
     {

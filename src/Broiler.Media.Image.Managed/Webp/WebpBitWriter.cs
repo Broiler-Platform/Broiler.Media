@@ -20,7 +20,7 @@ using System.IO;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5749AA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=5749AA
 // Hairs-Human:        PENDING
 internal sealed class WebpBitWriter(MemoryStream stream)
 {
@@ -28,7 +28,7 @@ internal sealed class WebpBitWriter(MemoryStream stream)
     private int _bitBuffer;
     private int _bitCount;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=03264C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=03264C
     // Hairs-Human:        PENDING
     public void WriteBits(int value, int bitCount)
     {
@@ -45,7 +45,7 @@ internal sealed class WebpBitWriter(MemoryStream stream)
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=946A7B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=946A7B
     // Hairs-Human:        PENDING
     public void Flush()
     {

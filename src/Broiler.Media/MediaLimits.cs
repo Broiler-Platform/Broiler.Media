@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AEDD07
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=AEDD07
 // Hairs-Human:        PENDING
 public sealed class MediaLimits
 {
@@ -61,7 +61,7 @@ public sealed class MediaLimits
 
     public static MediaLimits Default { get; } = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DCD9A5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=DCD9A5
     // Hairs-Human:        PENDING
     public MediaLimits(
         int maxProbeBytes = DefaultMaxProbeBytes,

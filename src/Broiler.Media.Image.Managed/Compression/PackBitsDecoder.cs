@@ -29,7 +29,7 @@ public enum PackBitsOutcome
 }
 
 /// <summary>The result of decoding one PackBits stream.</summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9393FC
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=9393FC
 // Hairs-Human:        PENDING
 public readonly record struct PackBitsResult(
     PackBitsOutcome Outcome,
@@ -39,12 +39,12 @@ public readonly record struct PackBitsResult(
 /// <summary>
 /// Byte-run-1 / PackBits (Macintosh / TIFF Compression 32773 / PDF RunLengthDecode).
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=C48081
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=C48081
 // Hairs-Falsified-If: a repeat run takes the output past maxBytes before TooLarge is returned
 // Hairs-Human:        PENDING
 public static class PackBitsDecoder
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; Fingerprint=26A25F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=7; CS=8; CL=4; Fingerprint=26A25F
     // Hairs-Falsified-If: a literal run whose length byte claims more bytes than remain is copied from past the end of the input instead of returning Malformed
     // Hairs-Human:        PENDING
     public static PackBitsResult Decode(

@@ -23,7 +23,7 @@ namespace Broiler.Media.Image.Managed.Jpx;
 /// The inverse discrete wavelet transforms JPEG 2000 Part 1 defines: the
 /// reversible 5/3 integer filter and the irreversible 9/7 float filter.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82F9DD
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=82F9DD
 // Hairs-Human:        PENDING
 public static class JpxWavelet
 {
@@ -43,7 +43,7 @@ public static class JpxWavelet
     /// <param name="lowWidth">Low-pass width.</param>
     /// <param name="lowHeight">Low-pass height.</param>
     /// <param name="reversible">True for the 5/3 filter, false for 9/7.</param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=F7694C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=F7694C
     // Hairs-Human:        PENDING
     public static void InverseLevel(
         float[] coefficients,
@@ -70,7 +70,7 @@ public static class JpxWavelet
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4D42AE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=4D42AE
     // Hairs-Human:        PENDING
     private static void Interleave(float[] source, float[] line, int offset, int stride, int length, int lowLength)
     {
@@ -81,7 +81,7 @@ public static class JpxWavelet
             line[(2 * i) + 1] = source[offset + ((lowLength + i) * stride)];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B8FDC6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B8FDC6
     // Hairs-Human:        PENDING
     private static void Scatter(float[] line, float[] destination, int offset, int stride, int length)
     {
@@ -89,7 +89,7 @@ public static class JpxWavelet
             destination[offset + (i * stride)] = line[i];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82A752
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=82A752
     // Hairs-Human:        PENDING
     private static void Inverse1D(float[] line, int length, bool reversible)
     {
@@ -130,7 +130,7 @@ public static class JpxWavelet
             line[i] -= Alpha * (At(line, length, i - 1) + At(line, length, i + 1));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=27A73B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=27A73B
     // Hairs-Human:        PENDING
     private static float At(float[] line, int length, int index)
     {
@@ -146,12 +146,12 @@ public static class JpxWavelet
 /// <summary>
 /// The multiple component transforms: reversible (RCT) and irreversible (ICT).
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=55AE69
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=55AE69
 // Hairs-Human:        PENDING
 public static class JpxComponentTransform
 {
     /// <summary>Undoes the reversible colour transform, T.800 G.2.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A5AD75
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A5AD75
     // Hairs-Human:        PENDING
     public static void InverseReversible(float[] c0, float[] c1, float[] c2)
     {
@@ -169,7 +169,7 @@ public static class JpxComponentTransform
     }
 
     /// <summary>Undoes the irreversible colour transform, T.800 G.3.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DF9BD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=2DF9BD
     // Hairs-Human:        PENDING
     public static void InverseIrreversible(float[] c0, float[] c1, float[] c2)
     {

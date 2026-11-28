@@ -20,15 +20,15 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E3243A
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=E3243A
 // Hairs-Human:        PENDING
 public interface IMediaOutput
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=31DBDC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=31DBDC
     // Hairs-Human:        PENDING
     ValueTask CompleteAsync(CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=99853E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=99853E
     // Hairs-Human:        PENDING
     ValueTask FailAsync(MediaError error, CancellationToken cancellationToken = default);
 }

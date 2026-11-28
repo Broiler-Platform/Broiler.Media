@@ -43,7 +43,7 @@ namespace Broiler.Media.Video.Windows;
 /// makes the ownership split of ADR 0005 a compile-time guarantee rather than a convention.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6DE6C8
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=6DE6C8
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public interface IHwndVideoOutput : IVideoOutput
@@ -52,7 +52,7 @@ public interface IHwndVideoOutput : IVideoOutput
     /// Raised by the owner after the borrowed window is resized, shown/hidden, or destroyed.
     /// A borrower must treat <see cref="HwndVideoTargetChangeKind.Destroyed"/> as terminal.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8FB56E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=8FB56E
     // Hairs-Human:        PENDING
     event EventHandler<HwndVideoTargetChangedEventArgs>? TargetChanged;
 
@@ -75,7 +75,7 @@ public interface IHwndVideoOutput : IVideoOutput
     /// Throws <see cref="ObjectDisposedException"/> if the borrowed window has been destroyed
     /// by its owner. Borrowers call this before attaching to or presenting into the handle.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9DDA26
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9DDA26
     // Hairs-Human:        PENDING
     void ThrowIfUsableTargetRequired();
 }

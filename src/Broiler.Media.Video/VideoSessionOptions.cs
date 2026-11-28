@@ -17,7 +17,7 @@
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=819336
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=819336
 // Hairs-Human:        PENDING
 public sealed class VideoSessionOptions(bool autoplay = false, bool muted = false)
 {

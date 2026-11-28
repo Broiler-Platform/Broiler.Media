@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DF8117
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=DF8117
 // Hairs-Human:        PENDING
 public readonly record struct MediaCodecId
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1758FF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=1758FF
     // Hairs-Human:        PENDING
     public MediaCodecId(string value)
     {
@@ -35,7 +35,7 @@ public readonly record struct MediaCodecId
 
     public string Value { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A2ADC2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=A2ADC2
     // Hairs-Human:        PENDING
     public override string ToString() => Value;
 }

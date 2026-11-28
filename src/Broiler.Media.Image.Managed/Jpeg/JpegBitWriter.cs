@@ -24,7 +24,7 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// byte-stuffing. Markers (restart, EOI) are written raw and must follow a byte-aligning
 /// <see cref="FlushToByte"/>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=69F3DD
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=69F3DD
 // Hairs-Human:        PENDING
 internal sealed class JpegBitWriter(Stream stream)
 {
@@ -32,7 +32,7 @@ internal sealed class JpegBitWriter(Stream stream)
     private int _bitCount;
 
     /// <summary>Appends the low <paramref name="size"/> bits of <paramref name="code"/> (MSB first).</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B8F311
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=B8F311
     // Hairs-Human:        PENDING
     public void WriteBits(int code, int size)
     {
@@ -47,11 +47,11 @@ internal sealed class JpegBitWriter(Stream stream)
     }
 
     /// <summary>Writes a Huffman-coded symbol using the table's code and size.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; Fingerprint=36A81D
+    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=36A81D
     // Hairs-Human:        PENDING
     public void WriteSymbol(JpegHuffmanTable table, int symbol) => WriteBits(table.CodeOf(symbol), table.SizeOf(symbol));
 
-    // Hairs-AI:           Origin=AI; Spec=T.81 sF.1.2.3; IP=Low; Security=Medium; Resources=0; Fingerprint=24EE44
+    // Hairs-AI:           Origin=AI; Spec=T.81 sF.1.2.3; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=24EE44
     // Hairs-Human:        PENDING
     private void Emit()
     {
@@ -64,7 +64,7 @@ internal sealed class JpegBitWriter(Stream stream)
     }
 
     /// <summary>Pads the current partial byte with 1-bits and flushes it, restoring byte alignment.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C3952C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=C3952C
     // Hairs-Human:        PENDING
     public void FlushToByte()
     {

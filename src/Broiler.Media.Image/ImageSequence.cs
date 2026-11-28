@@ -21,11 +21,11 @@ using System.Linq;
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EE3725
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=EE3725
 // Hairs-Human:        PENDING
 public sealed class ImageSequence
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C27A92
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=C27A92
     // Hairs-Human:        PENDING
     public ImageSequence(IEnumerable<ImageFrame> frames, int width, int height, int loopCount)
     {
@@ -52,11 +52,11 @@ public sealed class ImageSequence
 
     public int LoopCount { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9D5D70
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=9D5D70
     // Hairs-Human:        PENDING
     public bool IsAnimated => Frames.Count > 1;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6FACAE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=6FACAE
     // Hairs-Human:        PENDING
     public ImageBuffer FirstFrame => Frames[0].Pixels;
 
@@ -72,7 +72,7 @@ public sealed class ImageSequence
     /// the last frame, which is where a still render taken long after the end lands.
     /// A time at or before the start selects the first frame.
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ED9C51
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=ED9C51
     // Hairs-Human:        PENDING
     public int FrameIndexAt(TimeSpan presentationTime)
     {
@@ -105,11 +105,11 @@ public sealed class ImageSequence
     /// <summary>
     /// The frame this sequence's own timeline is showing at <paramref name="presentationTime"/>.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5535C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=D5535C
     // Hairs-Human:        PENDING
     public ImageFrame FrameAt(TimeSpan presentationTime) => Frames[FrameIndexAt(presentationTime)];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4941C4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=4941C4
     // Hairs-Human:        PENDING
     public static ImageSequence Static(ImageBuffer pixels)
     {

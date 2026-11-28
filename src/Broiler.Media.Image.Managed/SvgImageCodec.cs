@@ -26,7 +26,7 @@ using System.Xml;
 namespace Broiler.Media.Image.Managed;
 
 /// <summary>Decodes SVG images through a rasterizer supplied by the host.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F65E50
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=F65E50
 // Hairs-Human:        PENDING
 public sealed class SvgImageCodec : ImageCodec
 {
@@ -41,7 +41,7 @@ public sealed class SvgImageCodec : ImageCodec
     /// The renderer must treat scripts and external resources as inert. A renderer shared between
     /// callers must support concurrent decodes.
     /// </param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D06895
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=D06895
     // Hairs-Human:        PENDING
     public SvgImageCodec(Func<string, int, int, ImageBuffer> rasterize) : base(CodecDescriptor)
     {
@@ -49,7 +49,7 @@ public sealed class SvgImageCodec : ImageCodec
         _rasterize = rasterize;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E14055
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=E14055
     // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
@@ -60,7 +60,7 @@ public sealed class SvgImageCodec : ImageCodec
     }
 
     /// <summary>Reports the default raster size and RGBA8 output without rendering the image.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=4A3E1B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=4A3E1B
     // Hairs-Human:        PENDING
     public override bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {
@@ -81,7 +81,7 @@ public sealed class SvgImageCodec : ImageCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=8E788F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=7; CL=5; Fingerprint=8E788F
     // Hairs-Falsified-If: malformed or truncated input to DecodeCore(ReadOnlySpan<byte>, ImageDecodeOptions) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options)
@@ -123,7 +123,7 @@ public sealed class SvgImageCodec : ImageCodec
         return ImageSequence.Static(buffer);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=235062
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=235062
     // Hairs-Human:        PENDING
     private void CheckOutputSize(Size size, MediaLimits limits)
     {
@@ -135,12 +135,12 @@ public sealed class SvgImageCodec : ImageCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2A753F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2A753F
     // Hairs-Human:        PENDING
     private MediaException LimitExceeded() =>
         new(new MediaError(MediaErrorCode.LimitExceeded, "SVG raster dimensions exceed the image limits.", Id));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BD7B72
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=BD7B72
     // Hairs-Human:        PENDING
     private static bool TryGetSize(XmlReader root, out Size size, out bool empty)
     {
@@ -185,7 +185,7 @@ public sealed class SvgImageCodec : ImageCodec
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2266E1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=2266E1
     // Hairs-Human:        PENDING
     private static double? ReadAbsoluteLength(string? text)
     {

@@ -25,7 +25,7 @@ using Broiler.Media.Video.Windows;
 
 namespace Broiler.Media.Video.MediaFoundation;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6C3535
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=6C3535
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public sealed class MediaFoundationVideoCodec : VideoCodec
@@ -36,7 +36,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
 
     private readonly Func<IHwndVideoOutput?, VideoSessionOptions, IMediaFoundationMediaEngine> _createEngine;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7A9092
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=7A9092
     // Hairs-Human:        PENDING
     public MediaFoundationVideoCodec() : this((target, options) =>
     {
@@ -46,12 +46,12 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
             () => MediaFoundationMediaEngine.Create(hwnd, options));
     }) { }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D126DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=D126DF
     // Hairs-Human:        PENDING
     internal MediaFoundationVideoCodec(Func<IHwndVideoOutput?, VideoSessionOptions, IMediaFoundationMediaEngine> createEngine)
         : base(CodecDescriptor) => _createEngine = createEngine;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=386194
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=386194
     // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
     {
@@ -67,7 +67,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
         return ValueTask.FromResult(MediaProbeResult.NoMatch(MediaKind.Video));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=81E61B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=81E61B
     // Hairs-Human:        PENDING
     public override async ValueTask<VideoStreamInfo> GetInfoAsync(MediaInput input, VideoDecodeOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -121,7 +121,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A228AB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=A228AB
     // Hairs-Human:        PENDING
     public override async ValueTask<IVideoSession> OpenSessionAsync(MediaInput input, IVideoOutput output,
         VideoSessionOptions? options = null, CancellationToken cancellationToken = default)
@@ -165,7 +165,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D52193
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=D52193
     // Hairs-Human:        PENDING
     private static bool IsMp4Hint(MediaSourceHints hints)
     {
@@ -175,7 +175,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
         return string.Equals(NormalizeExtension(hints.FileExtension), ".mp4", StringComparison.OrdinalIgnoreCase);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=988A3B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=988A3B
     // Hairs-Human:        PENDING
     private static string ResolveSourceUri(MediaSourceHints hints)
     {
@@ -200,7 +200,7 @@ public sealed class MediaFoundationVideoCodec : VideoCodec
         throw new MediaException(new MediaError(MediaErrorCode.UnsupportedFormat, "Media Foundation video source URI hints must be absolute."));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9D385E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9D385E
     // Hairs-Human:        PENDING
     private static string? NormalizeExtension(string? extension)
     {

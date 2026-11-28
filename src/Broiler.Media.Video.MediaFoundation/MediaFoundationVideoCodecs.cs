@@ -20,12 +20,12 @@ using System.Runtime.Versioning;
 
 namespace Broiler.Media.Video.MediaFoundation;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC2CAD
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=CC2CAD
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public static class MediaFoundationVideoCodecs
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C57282
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=C57282
     // Hairs-Human:        PENDING
     public static IReadOnlyList<VideoCodec> CreateCodecs() => [new MediaFoundationVideoCodec()];
 }

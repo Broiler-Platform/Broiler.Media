@@ -24,7 +24,7 @@ namespace Broiler.Media.Video.MediaFoundation;
 
 // Native/UI callbacks only post here. Application code runs on the task pool,
 // in order, and can await without holding up the native engine's callback thread.
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=39CCFF
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=39CCFF
 // Hairs-Human:        PENDING
 internal sealed class MediaFoundationCallbackQueue
 {
@@ -36,7 +36,7 @@ internal sealed class MediaFoundationCallbackQueue
     private readonly Task _processing;
     private readonly Func<Exception, ValueTask> _onError;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=760DB5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=760DB5
     // Hairs-Human:        PENDING
     internal MediaFoundationCallbackQueue(Func<Exception, ValueTask> onError)
     {
@@ -47,11 +47,11 @@ internal sealed class MediaFoundationCallbackQueue
 
     internal CancellationToken CancellationToken => _cancellationToken;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AB2E06
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=AB2E06
     // Hairs-Human:        PENDING
     internal void Post(Func<ValueTask> work) => _work.Writer.TryWrite(work);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FF687A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=FF687A
     // Hairs-Human:        PENDING
     internal Task FlushAsync()
     {
@@ -61,7 +61,7 @@ internal sealed class MediaFoundationCallbackQueue
         return completed.Task.WaitAsync(_cancellationToken);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AB9B48
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=AB9B48
     // Hairs-Human:        PENDING
     internal void Stop()
     {
@@ -73,7 +73,7 @@ internal sealed class MediaFoundationCallbackQueue
         _ = ReleaseCancellationAsync(_stop.CancelAsync());
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5199FF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=5199FF
     // Hairs-Human:        PENDING
     private async Task ReleaseCancellationAsync(Task cancellation)
     {
@@ -82,7 +82,7 @@ internal sealed class MediaFoundationCallbackQueue
         finally { _stop.Dispose(); }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=43D162
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=43D162
     // Hairs-Human:        PENDING
     private async Task ProcessAsync()
     {
@@ -110,7 +110,7 @@ internal sealed class MediaFoundationCallbackQueue
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0F7C06
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=0F7C06
     // Hairs-Human:        PENDING
     private async Task AwaitAsync(ValueTask operation)
     {
@@ -126,7 +126,7 @@ internal sealed class MediaFoundationCallbackQueue
         await task.WaitAsync(_cancellationToken).ConfigureAwait(false);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=88F990
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=88F990
     // Hairs-Human:        PENDING
     private static void Observe(Task task)
     {

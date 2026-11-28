@@ -25,26 +25,26 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>Parsed RIFF/RF64 WAVE PCM stream format and extent metadata.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=633001
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=633001
 // Hairs-Human:        PENDING
 public readonly record struct WaveStreamMetadata(int SampleRate, int Channels, int BitsPerSample,
     int BlockAlign, int ByteRate, long DataByteLength, long TotalFrames);
 
 /// <summary>Reads sample-aligned PCM packets from RIFF/WAVE and RF64/WAVE streams.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BE26F9
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=BE26F9
 // Hairs-Human:        PENDING
 internal sealed class WaveDemuxReader : IDemuxReader
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8058F2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=8058F2
     // Hairs-Human:        PENDING
     private static readonly FourCc Wave = FourCc.FromBytes("WAVE"u8);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=705B7E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=705B7E
     // Hairs-Human:        PENDING
     private static readonly FourCc FormatChunk = FourCc.FromBytes("fmt "u8);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=72EC07
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=72EC07
     // Hairs-Human:        PENDING
     private static readonly FourCc DataChunk = FourCc.FromBytes("data"u8);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=47F163
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=47F163
     // Hairs-Human:        PENDING
     private static readonly DemuxTrackId TrackId = new(1);
 
@@ -52,7 +52,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
     private readonly int _maxFramesPerPacket;
     private long _position;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=154FBE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=154FBE
     // Hairs-Human:        PENDING
     private WaveDemuxReader(RiffReader riff, WaveStreamMetadata metadata, byte[] formatBytes, int maxFramesPerPacket)
     {
@@ -68,7 +68,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
     public WaveStreamMetadata Metadata { get; }
     public IReadOnlyList<DemuxTrack> Tracks { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3B87DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3B87DF
     // Hairs-Human:        PENDING
     public static async ValueTask<WaveDemuxReader> OpenAsync(Stream stream, MediaLimits? mediaLimits = null,
         DemuxLimits? demuxLimits = null, int maxFramesPerPacket = 4096, CancellationToken cancellationToken = default)
@@ -105,7 +105,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
         throw ContainerStream.Invalid("WAVE stream does not contain a data chunk.", riff.Offset);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=C23EEF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=C23EEF
     // Hairs-Falsified-If: malformed or truncated input to ReadPacketAsync(CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public async ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default)
@@ -122,7 +122,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
         return packet;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0E540E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=0E540E
     // Hairs-Human:        PENDING
     internal static bool TryParseFormat(ReadOnlySpan<byte> fmt, out int sampleRate, out int channels,
         out int bitsPerSample, out int blockAlign, out int byteRate, out string? error, out bool unsupported)
@@ -209,7 +209,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=64A844
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=64A844
     // Hairs-Falsified-If: malformed or truncated input to ReadFormatAsync(RiffReader, RiffChunk, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private static async ValueTask<(WaveFormat Format, byte[] Bytes)> ReadFormatAsync(RiffReader riff, RiffChunk chunk,
@@ -231,7 +231,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
         return (new WaveFormat(sampleRate, channels, bitsPerSample, blockAlign, byteRate), fmt);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=69C9C6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=69C9C6
     // Hairs-Human:        PENDING
     private static WaveStreamMetadata CreateMetadata(RiffReader riff, WaveFormat format, RiffChunk chunk)
     {
@@ -247,7 +247,7 @@ internal sealed class WaveDemuxReader : IDemuxReader
             format.BlockAlign, format.ByteRate, dataByteLength, totalFrames);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=22143C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=22143C
     // Hairs-Human:        PENDING
     private readonly record struct WaveFormat(int SampleRate, int Channels, int BitsPerSample, int BlockAlign, int ByteRate);
 }

@@ -21,11 +21,11 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5B5D23
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=5B5D23
 // Hairs-Human:        PENDING
 public interface IVideoSession : IAsyncDisposable
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D40233
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=D40233
     // Hairs-Human:        PENDING
     event EventHandler<VideoSessionEvent>? StateChanged;
 
@@ -35,19 +35,19 @@ public interface IVideoSession : IAsyncDisposable
 
     TimeSpan Position { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=ED858D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=ED858D
     // Hairs-Human:        PENDING
     ValueTask PlayAsync(CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=961C12
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=961C12
     // Hairs-Human:        PENDING
     ValueTask PauseAsync(CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=132CEE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=132CEE
     // Hairs-Human:        PENDING
     ValueTask SeekAsync(TimeSpan position, CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F50167
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=F50167
     // Hairs-Human:        PENDING
     ValueTask StopAsync(CancellationToken cancellationToken = default);
 }

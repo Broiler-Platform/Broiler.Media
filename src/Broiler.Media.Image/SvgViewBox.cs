@@ -40,7 +40,7 @@ namespace Broiler.Media.Image;
 /// does not offset by them again.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BC6064
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=BC6064
 // Hairs-Human:        PENDING
 public static class SvgViewBox
 {
@@ -53,12 +53,12 @@ public static class SvgViewBox
     /// <param name="ScaleY">The vertical scale.</param>
     /// <param name="TranslateX">The horizontal translation, applied after the scale.</param>
     /// <param name="TranslateY">The vertical translation, applied after the scale.</param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=625FA4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=625FA4
     // Hairs-Human:        PENDING
     public readonly record struct Mapping(float ScaleX, float ScaleY, float TranslateX, float TranslateY);
 
     /// <summary>Reads the four finite numbers in an SVG <c>viewBox</c> attribute.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E49AF1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=3; Fingerprint=E49AF1
     // Hairs-Falsified-If: malformed or truncated input to TryParse(ReadOnlySpan<char>, out RectangleF) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static bool TryParse(ReadOnlySpan<char> value, out RectangleF viewBox)
@@ -78,7 +78,7 @@ public static class SvgViewBox
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DE9CED
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=DE9CED
     // Hairs-Human:        PENDING
     private static bool TryParseNumber(ReadOnlySpan<char> value, out float number) =>
         float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number) &&
@@ -102,7 +102,7 @@ public static class SvgViewBox
     /// a zero extent and makes a negative one an error, so there is no meaningful scale to report and
     /// a zero one collapses the content to nothing, which is what such an element paints.
     /// </returns>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=17ED45
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=17ED45
     // Hairs-Human:        PENDING
     public static Mapping Resolve(string? preserveAspectRatio, RectangleF viewport, RectangleF viewBox)
     {

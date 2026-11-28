@@ -20,12 +20,12 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Audio;
 
-// Hairs-AI:           Origin=AI; Spec=ADR-0002; IP=None; Security=High; Resources=3; Fingerprint=53DBA6
+// Hairs-AI:           Origin=AI; Spec=ADR-0002; IP=None; Security=High; Resources=3; CS=8; CL=2; Fingerprint=53DBA6
 // Hairs-Falsified-If: an implementation accepts WriteAsync after CompleteAsync or FailAsync and plays the late buffer
 // Hairs-Human:        PENDING
 public interface IAudioOutput : IMediaOutput
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=3; Fingerprint=3F4471
+    // Hairs-AI:           Origin=AI; IP=None; Security=High; Resources=3; CS=8; CL=2; Fingerprint=3F4471
     // Hairs-Falsified-If: an implementation reads more than FrameCount times BytesPerFrame bytes of Samples when handing a buffer to a native device
     // Hairs-Human:        PENDING
     ValueTask WriteAsync(AudioBuffer buffer, CancellationToken cancellationToken = default);

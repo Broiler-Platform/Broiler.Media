@@ -25,19 +25,19 @@ namespace Broiler.Media.Image.Managed.Bmp;
 /// <c>BITMAPINFOHEADER</c>. Supports 24bpp (BGR) and 32bpp (BGRA) bitmaps in
 /// both bottom-up and top-down row orders, expanding them to 8-bit RGBA.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=E0EDA1
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=E0EDA1
 // Hairs-Falsified-If: a header whose width times bit count overflows int (width 67108864 at 32bpp) passes the truncation check and allocates width times height times 4 bytes for a 58-byte file
 // Hairs-Human:        PENDING
 internal static class BmpDecoder
 {
     /// <summary>True if <paramref name="data"/> starts with the 'BM' BMP signature.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=BDAB69
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=BDAB69
     // Hairs-Falsified-If: a one-byte input holding only the byte B is reported as a BMP instead of returning false
     // Hairs-Human:        PENDING
     public static bool IsBmp(ReadOnlySpan<byte> data) =>
         data.Length >= 2 && data[0] == (byte)'B' && data[1] == (byte)'M';
 
-    // Hairs-AI:           Origin=AI; Spec=ADR-0003; IP=Low; Security=High; Resources=8; Fingerprint=3102B2
+    // Hairs-AI:           Origin=AI; Spec=ADR-0003; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=3102B2
     // Hairs-Falsified-If: a header whose width times bit count overflows int (width 67108864 at 32bpp) passes the truncation check and allocates width times height times 4 bytes for a 58-byte file
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data)
@@ -109,7 +109,7 @@ internal static class BmpDecoder
     /// Reads the file header and the DIB header's first fields. Both sit at fixed
     /// offsets, so this is a bounds check and four reads.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=27FF8D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=27FF8D
     // Hairs-Falsified-If: a header whose height is int.MinValue returns true or throws OverflowException instead of returning false
     // Hairs-Human:        PENDING
     public static bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)

@@ -43,7 +43,7 @@ public enum Jbig2IntegerOutcome
 /// <summary>
 /// The arithmetic integer decoding procedure, T.88 Annex A.
 /// </summary>
-// Hairs-AI:           Origin=Specification; Spec=T.88 sA.2; IP=Low; Security=High; Resources=1; Fingerprint=16A976
+// Hairs-AI:           Origin=Specification; Spec=T.88 sA.2; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=16A976
 // Hairs-Falsified-If: the accumulated PREV reaches 512 or more and indexes past the nine-bit context array
 // Hairs-Human:        PENDING
 public sealed class Jbig2IntegerDecoder
@@ -53,7 +53,7 @@ public sealed class Jbig2IntegerDecoder
 
     private readonly MqContexts _contexts = new(ContextBits);
 
-    // Hairs-AI:           Origin=Specification; Spec=T.88 sA.2; IP=Low; Security=High; Resources=1; Fingerprint=84E727
+    // Hairs-AI:           Origin=Specification; Spec=T.88 sA.2; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=84E727
     // Hairs-Falsified-If: a magnitude above int.MaxValue from the 32-bit branch is returned as a wrapped Value instead of OutOfRange
     // Hairs-Human:        PENDING
     public Jbig2IntegerOutcome Decode(MqDecoder decoder, out int value)
@@ -123,7 +123,7 @@ public sealed class Jbig2IntegerDecoder
 /// The IAID decoding procedure, T.88 Annex A.3: which symbol an instance refers
 /// to.
 /// </summary>
-// Hairs-AI:           Origin=Specification; Spec=T.88 sA.3; IP=Low; Security=High; Resources=2; Fingerprint=E9A48A
+// Hairs-AI:           Origin=Specification; Spec=T.88 sA.3; IP=Low; Security=High; Resources=2; CS=8; CL=4; Fingerprint=E9A48A
 // Hairs-Falsified-If: a code length above MaxSymbolCodeLength is accepted, so one decoder allocates more than 2^18 contexts
 // Hairs-Human:        PENDING
 public sealed class Jbig2SymbolIdDecoder
@@ -131,7 +131,7 @@ public sealed class Jbig2SymbolIdDecoder
     private readonly MqContexts _contexts;
     private readonly int _codeLength;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=00E51A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=8; CL=4; Fingerprint=00E51A
     // Hairs-Falsified-If: a negative code length or one above Jbig2Limits.MaxSymbolCodeLength is accepted instead of throwing ArgumentOutOfRangeException
     // Hairs-Human:        PENDING
     public Jbig2SymbolIdDecoder(int codeLength)
@@ -143,7 +143,7 @@ public sealed class Jbig2SymbolIdDecoder
         _contexts = new MqContexts(codeLength + 1);
     }
 
-    // Hairs-AI:           Origin=Specification; Spec=T.88 sA.3; IP=Low; Security=High; Resources=1; Fingerprint=58AE42
+    // Hairs-AI:           Origin=Specification; Spec=T.88 sA.3; IP=Low; Security=High; Resources=1; CS=8; CL=4; Fingerprint=58AE42
     // Hairs-Falsified-If: a context index of 2^(codeLength + 1) or more is used, indexing past the decoder's contexts
     // Hairs-Human:        PENDING
     public int Decode(MqDecoder decoder)

@@ -31,7 +31,7 @@ namespace Broiler.Media.Containers;
 /// <see cref="MediaErrorCode.LimitExceeded"/>. After cancellation or failure, reopen
 /// with fresh input to retry. Repeated reads at clean EOF return null.
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=793D42
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=793D42
 // Hairs-Human:        PENDING
 public interface IDemuxReader
 {
@@ -39,13 +39,13 @@ public interface IDemuxReader
     IReadOnlyList<DemuxTrack> Tracks { get; }
 
     /// <summary>Reads the next encoded packet in reader order, or returns null at clean EOF.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2E908
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B2E908
     // Hairs-Human:        PENDING
     ValueTask<DemuxPacket?> ReadPacketAsync(CancellationToken cancellationToken = default);
 }
 
 /// <summary>An optional packet-reader capability for repositioning to a presentation timestamp.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1C4CDB
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1C4CDB
 // Hairs-Human:        PENDING
 public interface ISeekableDemuxReader : IDemuxReader
 {
@@ -55,7 +55,7 @@ public interface ISeekableDemuxReader : IDemuxReader
     /// Resets packet delivery around the requested time in the reference track's time base.
     /// The caller resets its decoders and discards output before the returned per-track thresholds.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C18CBC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=C18CBC
     // Hairs-Human:        PENDING
     IReadOnlyList<DemuxSeekPoint> Seek(DemuxTrackId referenceTrack, long presentationTimestamp,
         CancellationToken cancellationToken = default);
@@ -67,22 +67,22 @@ public interface ISeekableDemuxReader : IDemuxReader
 /// First presentable is the first reachable packet PTS at
 /// or after the threshold, or null when the track has no such packet.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6A1EF6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6A1EF6
 // Hairs-Human:        PENDING
 public readonly record struct DemuxSeekPoint(DemuxTrackId TrackId, long? DecodeStart, long DiscardBefore,
     long? FirstPresentable);
 
 /// <summary>A container-native track ID or Ogg stream serial scoped to a zero-based logical link.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E99EB1
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=E99EB1
 // Hairs-Human:        PENDING
 public readonly record struct DemuxTrackId(uint NativeId, int LinkIndex = 0);
 
 /// <summary>Seconds per timestamp tick expressed as a positive fraction.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE7ACA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=DE7ACA
 // Hairs-Human:        PENDING
 public readonly record struct DemuxTimeBase
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=91F81F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=91F81F
     // Hairs-Human:        PENDING
     public DemuxTimeBase(long numerator, long denominator)
     {
@@ -104,7 +104,7 @@ public readonly record struct DemuxTimeBase
 /// An empty configuration means no out-of-band bytes are needed. Configuration bytes
 /// remain valid after subsequent reads.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=42CE7D
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=42CE7D
 // Hairs-Human:        PENDING
 public sealed record DemuxTrack(DemuxTrackId Id, MediaKind Kind, string CodecId, DemuxTimeBase TimeBase,
     ReadOnlyMemory<byte> CodecConfiguration);
@@ -114,7 +114,7 @@ public sealed record DemuxTrack(DemuxTrackId Id, MediaKind Kind, string CodecId,
 /// duration is nonnegative, and null denotes unknown timing or sync status. Payload bytes remain valid
 /// after subsequent reads and do not alias the reader's reusable scratch space.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5E42F
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=D5E42F
 // Hairs-Human:        PENDING
 public sealed record DemuxPacket(DemuxTrackId TrackId, long? DecodeTimestamp, long? PresentationTimestamp,
     long? Duration, bool? IsSync, ReadOnlyMemory<byte> Payload);

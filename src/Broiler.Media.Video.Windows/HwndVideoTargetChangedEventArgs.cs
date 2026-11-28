@@ -24,11 +24,11 @@ namespace Broiler.Media.Video.Windows;
 /// presentation target behind an <see cref="IHwndVideoOutput"/> changed size, visibility,
 /// or was destroyed by its owner.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2CB774
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=2CB774
 // Hairs-Human:        PENDING
 public sealed class HwndVideoTargetChangedEventArgs : EventArgs
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9C8C24
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9C8C24
     // Hairs-Human:        PENDING
     public HwndVideoTargetChangedEventArgs(HwndVideoTargetChangeKind kind, int width, int height, bool isVisible)
     {

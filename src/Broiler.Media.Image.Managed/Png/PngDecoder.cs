@@ -30,35 +30,35 @@ namespace Broiler.Media.Image.Managed.Png;
 /// straight-alpha 8-bit RGBA. DEFLATE is handled by the in-box
 /// <see cref="ZLibStream"/>, so the decoder has no external dependency.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=AEF471
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=AEF471
 // Hairs-Human:        PENDING
 internal static class PngDecoder
 {
     // Adam7 pass geometry: starting offset and stride for each of the seven passes.
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CC346B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=CC346B
     // Hairs-Human:        PENDING
     private static ReadOnlySpan<int> Adam7XStart => [0, 4, 0, 2, 0, 1, 0];
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3287CF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3287CF
     // Hairs-Human:        PENDING
     private static ReadOnlySpan<int> Adam7YStart => [0, 0, 4, 0, 2, 0, 1];
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EB8D07
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=EB8D07
     // Hairs-Human:        PENDING
     private static ReadOnlySpan<int> Adam7XStep => [8, 8, 4, 4, 2, 2, 1];
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2F0728
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=2F0728
     // Hairs-Human:        PENDING
     private static ReadOnlySpan<int> Adam7YStep => [8, 8, 8, 4, 4, 2, 2];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=617000
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=617000
     // Hairs-Human:        PENDING
     private static ReadOnlySpan<byte> Signature => [137, 80, 78, 71, 13, 10, 26, 10];
 
     /// <summary>True if <paramref name="data"/> starts with the 8-byte PNG signature.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D1B058
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=D1B058
     // Hairs-Human:        PENDING
     public static bool IsPng(ReadOnlySpan<byte> data) => data.Length >= 8 && data[..8].SequenceEqual(Signature);
 
     /// <summary>Decodes the PNG (or an APNG's default image) into a single RGBA buffer.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=BAB651
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=BAB651
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data)
     {
@@ -73,7 +73,7 @@ internal static class PngDecoder
     /// Decodes a PNG or APNG into a frame sequence. A plain PNG yields a single
     /// frame; an APNG yields its composited animation frames with per-frame delays.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B6471A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=B6471A
     // Hairs-Human:        PENDING
     public static ImageSequence DecodeAnimation(ReadOnlySpan<byte> data)
     {
@@ -89,7 +89,7 @@ internal static class PngDecoder
     }
 
     /// <summary>Inflate → unfilter → expand a single image (or APNG frame) into RGBA.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=FBAFD3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=4; Fingerprint=FBAFD3
     // Hairs-Falsified-If: malformed or truncated input to DecodeImageData(MemoryStream, in ImageContext, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private static byte[] DecodeImageData(MemoryStream idat, in ImageContext ctx, int interlace)
@@ -114,7 +114,7 @@ internal static class PngDecoder
         return rgba;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=877932
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=877932
     // Hairs-Human:        PENDING
     private static ImageContext ImageContextFor(PngData png, int width, int height) =>
         new(width, height, png.BitDepth, png.ColorType, png.Palette, png.PaletteAlpha,
@@ -122,7 +122,7 @@ internal static class PngDecoder
 
     // ---- Chunk parsing (PNG + APNG) -------------------------------------
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0F9452
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=0F9452
     // Hairs-Human:        PENDING
     private sealed class PngData
     {
@@ -136,7 +136,7 @@ internal static class PngDecoder
         public readonly List<ApngFrame> Frames = [];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=607952
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=607952
     // Hairs-Human:        PENDING
     private sealed class ApngFrame
     {
@@ -146,7 +146,7 @@ internal static class PngDecoder
         public readonly MemoryStream Data = new();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=DFD81D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=DFD81D
     // Hairs-Human:        PENDING
     private static PngData Parse(ReadOnlySpan<byte> data)
     {
@@ -234,7 +234,7 @@ internal static class PngDecoder
         return png;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=923920
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=923920
     // Hairs-Human:        PENDING
     private static void ParseIhdr(ReadOnlySpan<byte> chunk, PngData png)
     {
@@ -263,7 +263,7 @@ internal static class PngDecoder
         ValidateColorAndDepth(png.ColorType, png.BitDepth);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D798A0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=D798A0
     // Hairs-Human:        PENDING
     private static void ParseTrns(ReadOnlySpan<byte> chunk, PngData png)
     {
@@ -291,7 +291,7 @@ internal static class PngDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0908E0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=0908E0
     // Hairs-Human:        PENDING
     private static ApngFrame ParseFctl(ReadOnlySpan<byte> chunk)
     {
@@ -318,7 +318,7 @@ internal static class PngDecoder
     private const byte DisposePrevious = 2;
     private const byte BlendSource = 0;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5BA116
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=5BA116
     // Hairs-Human:        PENDING
     private static ImageSequence Composite(PngData png)
     {
@@ -356,7 +356,7 @@ internal static class PngDecoder
         return new ImageSequence(frames, w, h, png.NumPlays);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=97DA16
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=97DA16
     // Hairs-Human:        PENDING
     private static void Blend(byte[] canvas, int canvasW, byte[] sub, int x0, int y0, int fw, int fh, byte blendOp)
     {
@@ -380,7 +380,7 @@ internal static class PngDecoder
     }
 
     /// <summary>Porter-Duff "over" of a straight-alpha source onto a straight-alpha destination.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E794E1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=E794E1
     // Hairs-Human:        PENDING
     private static void OverBlend(byte[] dst, int d, byte[] src, int s)
     {
@@ -412,7 +412,7 @@ internal static class PngDecoder
         dst[d + 3] = (byte)((outScaled + 127) / 255);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3B43AE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3B43AE
     // Hairs-Human:        PENDING
     private static byte[] SnapshotRegion(byte[] canvas, int canvasW, int x0, int y0, int fw, int fh)
     {
@@ -422,7 +422,7 @@ internal static class PngDecoder
         return snap;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=995F86
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=995F86
     // Hairs-Human:        PENDING
     private static void RestoreRegion(byte[] canvas, int canvasW, byte[] snap, int x0, int y0, int fw, int fh)
     {
@@ -430,7 +430,7 @@ internal static class PngDecoder
             Array.Copy(snap, y * fw * 4, canvas, ((y0 + y) * canvasW + x0) * 4, fw * 4);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=67287A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=67287A
     // Hairs-Human:        PENDING
     private static void ClearRegion(byte[] canvas, int canvasW, int x0, int y0, int fw, int fh)
     {
@@ -439,7 +439,7 @@ internal static class PngDecoder
     }
 
     /// <summary>Per-image parameters needed to turn raw samples into RGBA pixels.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=08746D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=08746D
     // Hairs-Human:        PENDING
     private readonly struct ImageContext(
         int width, int height, int bitDepth, int colorType, byte[]? palette, byte[]? paletteAlpha,
@@ -460,7 +460,7 @@ internal static class PngDecoder
     }
 
     /// <summary>Decodes the seven Adam7 reduced images and scatters their pixels into <paramref name="rgba"/>.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=AE3B17
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=AE3B17
     // Hairs-Falsified-If: malformed or truncated input to DecodeAdam7(MemoryStream, byte[], ImageContext, int, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private static void DecodeAdam7(MemoryStream idat, byte[] rgba, ImageContext ctx, int bitsPerPixel, int bpp)
@@ -500,7 +500,7 @@ internal static class PngDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=EB05FE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=EB05FE
     // Hairs-Human:        PENDING
     private static byte[] Inflate(MemoryStream idat, long expectedLength)
     {
@@ -520,7 +520,7 @@ internal static class PngDecoder
     /// each row is prefixed by its filter byte. Works for a whole non-interlaced
     /// image or a single Adam7 pass.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=15F535
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=15F535
     // Hairs-Human:        PENDING
     private static void Unfilter(byte[] raw, int baseOffset, int height, int stride, int bpp)
     {
@@ -553,7 +553,7 @@ internal static class PngDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=074605
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=074605
     // Hairs-Human:        PENDING
     private static int Paeth(int a, int b, int c)
     {
@@ -587,7 +587,7 @@ internal static class PngDecoder
     /// other's pixels by design.
     /// </para>
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=630239
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=630239
     // Hairs-Human:        PENDING
     private static void ExpandPass(byte[] raw, int baseOffset, byte[] rgba, in ImageContext ctx,
         int passWidth, int passHeight, int stride, int xStart, int yStart, int xStep, int yStep)
@@ -623,7 +623,7 @@ internal static class PngDecoder
     /// Smallest number of rows worth giving a thread, expressed as a pixel budget so the answer
     /// tracks row width rather than a row count that means something different at 16px and 4096px.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=80F92E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=80F92E
     // Hairs-Human:        PENDING
     private static int RowsPerBand(int passWidth) => Math.Max(1, MinimumPixelsPerBand / Math.Max(1, passWidth));
 
@@ -634,7 +634,7 @@ internal static class PngDecoder
     /// </summary>
     private const int MinimumPixelsPerBand = 32 * 1024;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FF1576
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=FF1576
     // Hairs-Human:        PENDING
     private static void ExtractPixel(ref SampleReader reader, in ImageContext ctx, out byte r, out byte g, out byte b, out byte a)
     {
@@ -694,7 +694,7 @@ internal static class PngDecoder
     }
 
     /// <summary>Scales a sample at the source bit depth into 0..255.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B71DBB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B71DBB
     // Hairs-Human:        PENDING
     private static byte Scale(int sample, int maxSample)
     {
@@ -705,13 +705,13 @@ internal static class PngDecoder
     }
 
     /// <summary>Pulls successive samples from a scanline, handling sub-byte and 16-bit depths.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=55CCA4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=55CCA4
     // Hairs-Human:        PENDING
     private ref struct SampleReader(byte[] data, int start, int bitDepth)
     {
         private int _bitPos = 0; // bits already consumed in the current byte (MSB first)
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6EFCA6
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=6EFCA6
         // Hairs-Human:        PENDING
         public int Next()
         {
@@ -743,7 +743,7 @@ internal static class PngDecoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=233CD3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=233CD3
     // Hairs-Human:        PENDING
     private static int SamplesPerPixel(int colorType) => colorType switch
     {
@@ -755,7 +755,7 @@ internal static class PngDecoder
         _ => throw new FormatException($"Unknown PNG colour type {colorType}."),
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2EDF74
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=2EDF74
     // Hairs-Human:        PENDING
     private static void ValidateColorAndDepth(int colorType, int bitDepth)
     {
@@ -771,12 +771,12 @@ internal static class PngDecoder
             throw new FormatException($"PNG colour type {colorType} with bit depth {bitDepth} is invalid.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=74FBDD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=74FBDD
     // Hairs-Human:        PENDING
     private static bool TypeIs(ReadOnlySpan<byte> type, string name) =>
         type.Length == 4 && type[0] == name[0] && type[1] == name[1] && type[2] == name[2] && type[3] == name[3];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6E94E4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=6E94E4
     // Hairs-Falsified-If: malformed or truncated input to AsciiType(ReadOnlySpan<byte>) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     private static string AsciiType(ReadOnlySpan<byte> type)
@@ -794,7 +794,7 @@ internal static class PngDecoder
     /// offset and never walks the file - which is the difference between
     /// inspecting a hostile PNG and parsing one.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=78E3E5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=78E3E5
     // Hairs-Human:        PENDING
     public static bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)
     {

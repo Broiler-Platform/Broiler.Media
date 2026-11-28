@@ -36,7 +36,7 @@ public enum Mp3ChannelMode
 }
 
 /// <summary>A parsed MPEG Layer III frame header.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2B5D49
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=2B5D49
 // Hairs-Human:        PENDING
 public readonly struct Mp3FrameHeader
 {
@@ -46,39 +46,39 @@ public readonly struct Mp3FrameHeader
 
     private Mp3FrameHeader(uint bits) => _bits = bits;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=909FFF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=909FFF
     // Hairs-Human:        PENDING
     public Mp3Version Version => (Mp3Version)((_bits >> 19) & 3);
     public int Layer => 3;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5D6AF6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=5D6AF6
     // Hairs-Human:        PENDING
     public int BitrateIndex => (int)((_bits >> 12) & 15);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F4FADB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F4FADB
     // Hairs-Human:        PENDING
     public int SampleRateIndex => (int)((_bits >> 10) & 3);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D1ACEB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D1ACEB
     // Hairs-Human:        PENDING
     public int Padding => (int)((_bits >> 9) & 1);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3BA1E8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=3BA1E8
     // Hairs-Human:        PENDING
     public bool HasCrc => (_bits & 0x10000) == 0;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7B55B5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7B55B5
     // Hairs-Human:        PENDING
     public Mp3ChannelMode ChannelMode => (Mp3ChannelMode)((_bits >> 6) & 3);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=45CEA4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=45CEA4
     // Hairs-Human:        PENDING
     public int ModeExtension => (int)((_bits >> 4) & 3);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4D430D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=4D430D
     // Hairs-Human:        PENDING
     public int Channels => ChannelMode == Mp3ChannelMode.Mono ? 1 : 2;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D7DAC5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D7DAC5
     // Hairs-Human:        PENDING
     public bool IsFreeFormat => BitrateIndex == 0;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB20F6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DB20F6
     // Hairs-Human:        PENDING
     public int SamplesPerFrame => Version == Mp3Version.Mpeg1 ? 1152 : 576;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=370A67
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=370A67
     // Hairs-Human:        PENDING
     public int SampleRate
     {
@@ -90,7 +90,7 @@ public readonly struct Mp3FrameHeader
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D177D3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D177D3
     // Hairs-Human:        PENDING
     public int? BitrateKbps
     {
@@ -105,30 +105,30 @@ public readonly struct Mp3FrameHeader
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F92878
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F92878
     // Hairs-Human:        PENDING
     public int? FrameLength => BitrateKbps is int bitrate
         ? SamplesPerFrame / 8 * bitrate * 1000 / SampleRate + Padding
         : null;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BBF921
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=BBF921
     // Hairs-Human:        PENDING
     public int SideInformationOffset => Size + (HasCrc ? 2 : 0);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F1D6D9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F1D6D9
     // Hairs-Human:        PENDING
     public int SideInformationLength => Version == Mp3Version.Mpeg1
         ? (Channels == 1 ? 17 : 32)
         : (Channels == 1 ? 9 : 17);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D254B3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D254B3
     // Hairs-Human:        PENDING
     public int MainDataOffset => SideInformationOffset + SideInformationLength;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB368E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DB368E
     // Hairs-Human:        PENDING
     public bool IsCompatibleWith(Mp3FrameHeader next) =>
         Version == next.Version && SampleRateIndex == next.SampleRateIndex && IsFreeFormat == next.IsFreeFormat;
 
-    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3,ISO/IEC-13818-3; IP=Low; Security=High; Resources=0; Fingerprint=FA54D9
+    // Hairs-AI:           Origin=AI; Spec=ISO/IEC-11172-3,ISO/IEC-13818-3; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=FA54D9
     // Hairs-Falsified-If: reserved MPEG version, layer, bitrate, sample rate or emphasis bits pass validation
     // Hairs-Human:        PENDING
     public static bool TryParse(ReadOnlySpan<byte> bytes, out Mp3FrameHeader header)
@@ -155,7 +155,7 @@ public readonly struct Mp3FrameHeader
 }
 
 /// <summary>An encoded MPEG Layer III frame with independently owned bytes.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=01A396
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=01A396
 // Hairs-Human:        PENDING
 public sealed class Mp3Frame
 {
@@ -170,10 +170,10 @@ public sealed class Mp3Frame
     public long Offset { get; }
     public Mp3FrameHeader Header { get; }
     public ReadOnlyMemory<byte> Bytes { get; }
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C3CE66
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=C3CE66
     // Hairs-Human:        PENDING
     public ReadOnlyMemory<byte> SideInformation => Bytes.Slice(Header.SideInformationOffset, Header.SideInformationLength);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E34FD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=3E34FD
     // Hairs-Human:        PENDING
     public ReadOnlyMemory<byte> MainData => Bytes[Header.MainDataOffset..];
 }

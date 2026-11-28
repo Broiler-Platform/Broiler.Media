@@ -39,7 +39,7 @@ namespace Broiler.Media.Image.Managed.Jbig2;
 /// not which bit it contributes.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; Spec=T.88 s6.2; IP=High; Security=High; Resources=9; Fingerprint=8071F2
+// Hairs-AI:           Origin=AI; Spec=T.88 s6.2; IP=High; Security=High; Resources=9; CS=8; CL=4; Fingerprint=8071F2
 // Hairs-Falsified-If: an arithmetic-coded generic region from a conforming encoder decodes to a bitmap other than the one encoded, for any of the four templates (the values are transcribed from ITU-T T.88, whose reproduction licence is doubtful)
 // Hairs-Human:        PENDING
 public static class Jbig2GenericDecoder
@@ -53,7 +53,7 @@ public static class Jbig2GenericDecoder
     /// a row. A null entry is an adaptive pixel's slot, filled from the region
     /// header — <c>A1</c> first, then <c>A2</c>, <c>A3</c>, <c>A4</c>.
     /// </summary>
-    // Hairs-AI:           Origin=Specification; Spec=T.88 s6.2; IP=High; Security=High; Resources=0; Fingerprint=5FF34F
+    // Hairs-AI:           Origin=Specification; Spec=T.88 s6.2; IP=High; Security=High; Resources=0; CS=8; CL=4; Fingerprint=5FF34F
     // Hairs-Falsified-If: a template's fixed pixels differ in position or raster order from the T.88 generic-region templates, so a conforming stream decodes to a different bitmap (the values are transcribed from ITU-T T.88, whose reproduction licence is doubtful)
     // Hairs-Human:        PENDING
     private static readonly (int X, int Y)?[][] Templates =
@@ -88,7 +88,7 @@ public static class Jbig2GenericDecoder
     ];
 
     /// <summary>The adaptive-pixel slot order within each template.</summary>
-    // Hairs-AI:           Origin=AI; IP=High; Security=High; Resources=0; Fingerprint=15903C
+    // Hairs-AI:           Origin=AI; IP=High; Security=High; Resources=0; CS=8; CL=4; Fingerprint=15903C
     // Hairs-Falsified-If: template 0's adaptive slots are filled from the header pixels in any order but A4, A3, A2, A1 (the values are transcribed from ITU-T T.88, whose reproduction licence is doubtful)
     // Hairs-Human:        PENDING
     private static readonly int[][] AdaptiveOrder =
@@ -112,7 +112,7 @@ public static class Jbig2GenericDecoder
     /// The adaptive pixel positions from the region header, A1 first. Nominal
     /// values are used for any the header did not supply.
     /// </param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=02733B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=02733B
     // Hairs-Falsified-If: a template outside 0 to 3 or a width or height of zero or less opens an arithmetic decoder instead of returning null
     // Hairs-Human:        PENDING
     public static byte[]? Decode(
@@ -130,7 +130,7 @@ public static class Jbig2GenericDecoder
     /// Decodes a region against an arithmetic decoder and contexts the caller
     /// owns, rather than ones opened for this region alone.
     /// </summary>
-    // Hairs-AI:           Origin=AI; Spec=T.88 s6.2; IP=Low; Security=High; Resources=9; Fingerprint=CD2F49
+    // Hairs-AI:           Origin=AI; Spec=T.88 s6.2; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=CD2F49
     // Hairs-Falsified-If: a width times height above int.MaxValue wraps into a smaller bitmap that the pixel loop then indexes past instead of returning null
     // Hairs-Human:        PENDING
     public static byte[]? Decode(
@@ -202,13 +202,13 @@ public static class Jbig2GenericDecoder
     /// first rows and left of the first column, and the format's answer there is
     /// that the missing pixels are white.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=49967B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=4; Fingerprint=49967B
     // Hairs-Human:        PENDING
     private static int At(byte[] bitmap, int width, int height, int x, int y) =>
         x >= 0 && x < width && y >= 0 && y < height ? bitmap[(y * width) + x] : 0;
 
     /// <summary>The template with its adaptive slots filled in.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CE769F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=8; CL=4; Fingerprint=CE769F
     // Hairs-Human:        PENDING
     public static (int X, int Y)[] Resolve(int template, ReadOnlySpan<(int X, int Y)> adaptive)
     {
@@ -234,7 +234,7 @@ public static class Jbig2GenericDecoder
     }
 
     /// <summary>The adaptive positions the format defines when a header supplies none.</summary>
-    // Hairs-AI:           Origin=Specification; Spec=T.88 s6.2; IP=High; Security=High; Resources=0; Fingerprint=13E4E9
+    // Hairs-AI:           Origin=Specification; Spec=T.88 s6.2; IP=High; Security=High; Resources=0; CS=8; CL=4; Fingerprint=13E4E9
     // Hairs-Falsified-If: a nominal adaptive position differs from T.88's: A1 (3,-1), A2 (-3,-1), A3 (2,-2), A4 (-2,-2) for template 0, (3,-1) for template 1 and (2,-1) for templates 2 and 3 (the values are transcribed from ITU-T T.88, whose reproduction licence is doubtful)
     // Hairs-Human:        PENDING
     private static (int X, int Y) Nominal(int template, int which) => (template, which) switch

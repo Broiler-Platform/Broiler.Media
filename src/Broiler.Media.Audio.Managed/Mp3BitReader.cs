@@ -20,7 +20,7 @@ using System;
 namespace Broiler.Media.Audio.Managed;
 
 // Layer III bits are MSB-first. The upper bound can fall inside a byte.
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7656BC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7656BC
 // Hairs-Human:        PENDING
 internal ref struct Mp3BitReader(ReadOnlySpan<byte> data, int start, int length, long frameOffset)
 {
@@ -28,11 +28,11 @@ internal ref struct Mp3BitReader(ReadOnlySpan<byte> data, int start, int length,
     private int _position = start;
     private readonly int _end = start + length;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6AFE3F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6AFE3F
     // Hairs-Human:        PENDING
     public readonly int Remaining => _end - _position;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5EA577
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=5EA577
     // Hairs-Human:        PENDING
     public int Read(int count)
     {
@@ -46,7 +46,7 @@ internal ref struct Mp3BitReader(ReadOnlySpan<byte> data, int start, int length,
 
     // A prefix lookup may ask for more bits than the actual codeword uses.
     // Zero-fill its lookahead and check the selected codeword before consuming.
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=20FF29
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=20FF29
     // Hairs-Human:        PENDING
     public readonly int PeekPadded(int count)
     {

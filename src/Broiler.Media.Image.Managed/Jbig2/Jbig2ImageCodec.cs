@@ -22,7 +22,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Image.Managed.Jbig2;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=3CF149
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=3CF149
 // Hairs-Falsified-If: a JBIG2 stream the decoder refuses reaches the caller as an image sequence rather than as a FormatException
 // Hairs-Human:        PENDING
 public sealed class Jbig2ImageCodec : ImageCodec
@@ -34,11 +34,11 @@ public sealed class Jbig2ImageCodec : ImageCodec
         MediaCodecCapabilities.Decode,
         [new MediaFormatDescriptor("JBIG2", ["image/x-jbig2"], [".jb2", ".jbig2"])]);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9C5A28
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=9C5A28
     // Hairs-Human:        PENDING
     public Jbig2ImageCodec() : base(CodecDescriptor) { }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=7D8F64
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=7D8F64
     // Hairs-Falsified-If: a prefix shorter than eight bytes throws, or one not starting with the JBIG2 ID string is reported as a Certain match
     // Hairs-Human:        PENDING
     public override ValueTask<MediaProbeResult> ProbeAsync(MediaProbeRequest request, CancellationToken cancellationToken = default)
@@ -52,7 +52,7 @@ public sealed class Jbig2ImageCodec : ImageCodec
         return ValueTask.FromResult(result);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=96A05F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=96A05F
     // Hairs-Falsified-If: a stream the decoder reports as Unsupported, Malformed or TooLarge returns an ImageBuffer instead of raising FormatException
     // Hairs-Human:        PENDING
     public static ImageBuffer Decode(ReadOnlySpan<byte> data, ReadOnlySpan<byte> globals = default)
@@ -64,7 +64,7 @@ public sealed class Jbig2ImageCodec : ImageCodec
         return result.ToImageBuffer()!;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=EF97E6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=EF97E6
     // Hairs-Falsified-If: an ImageDecodeOptions whose Limits set MaxDecodedBytes below 64 MiB does not refuse a JBIG2 page larger than that limit
     // Hairs-Human:        PENDING
     protected override ImageSequence DecodeCore(ReadOnlySpan<byte> data, ImageDecodeOptions options) =>
@@ -74,7 +74,7 @@ public sealed class Jbig2ImageCodec : ImageCodec
         ImageEncodeOptions? options = null, CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("JBIG2 encoding is not supported.");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=5C32F7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=8; CL=4; Fingerprint=5C32F7
     // Hairs-Falsified-If: inspecting a stream allocates in proportion to its length, one segment record and referred-to array per segment, against the TryInspect contract
     // Hairs-Human:        PENDING
     public override bool TryInspect(ReadOnlySpan<byte> data, out ImageInfo? info)

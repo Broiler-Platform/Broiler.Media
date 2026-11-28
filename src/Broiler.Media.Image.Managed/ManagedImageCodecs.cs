@@ -22,11 +22,11 @@ using Broiler.Media.Image.Managed.Jpx;
 
 namespace Broiler.Media.Image.Managed;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8C6422
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=8C6422
 // Hairs-Human:        PENDING
 public static class ManagedImageCodecs
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FDB38F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=FDB38F
     // Hairs-Human:        PENDING
     public static IReadOnlyList<ImageCodec> CreateCodecs() =>
     [
@@ -41,7 +41,7 @@ public static class ManagedImageCodecs
     ];
 
     /// <summary>Creates the managed codecs and an SVG codec using the host's rasterizer.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1A7E55
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1A7E55
     // Hairs-Human:        PENDING
     public static IReadOnlyList<ImageCodec> CreateCodecs(Func<string, int, int, ImageBuffer> svgRasterizer) =>
         [.. CreateCodecs(), new SvgImageCodec(svgRasterizer)];

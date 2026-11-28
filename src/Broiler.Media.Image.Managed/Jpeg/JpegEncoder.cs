@@ -28,22 +28,22 @@ namespace Broiler.Media.Image.Managed.Jpeg;
 /// instead. The alpha channel of the source buffer is discarded (JPEG has no
 /// alpha).
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=18B87E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=18B87E
 // Hairs-Human:        PENDING
 internal static class JpegEncoder
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3FDD25
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=3FDD25
     // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer, int quality) => Encode(buffer, quality, restartInterval: 0, optimize: true);
 
     /// <param name="restartInterval">MCUs between restart markers; 0 disables them.</param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F07754
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=F07754
     // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer, int quality, int restartInterval) =>
         Encode(buffer, quality, restartInterval, optimize: true);
 
     /// <param name="optimize">When true, generate Huffman tables from the image's symbol statistics.</param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=3734F3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; CS=8; CL=4; Fingerprint=3734F3
     // Hairs-Human:        PENDING
     public static byte[] Encode(ImageBuffer buffer, int quality, int restartInterval, bool optimize)
     {
@@ -116,7 +116,7 @@ internal static class JpegEncoder
     /// Walks the MCU grid, processing every block either to gather symbol frequencies
     /// (<paramref name="writer"/> null) or to emit the entropy-coded bitstream.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=21A040
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=21A040
     // Hairs-Human:        PENDING
     private static void RunScan(int mcusX, int mcusY, int restartInterval, int[] yc, int[] cbc, int[] crc, int yBlocksX, int cBlocksX,
         JpegBitWriter? writer, MemoryStream? ms, JpegHuffmanTable? dcL, JpegHuffmanTable? acL, JpegHuffmanTable? dcC, JpegHuffmanTable? acC,
@@ -154,7 +154,7 @@ internal static class JpegEncoder
             }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B44F74
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B44F74
     // Hairs-Human:        PENDING
     private static int ProcessBlock(int[] coeff, int offset, int prevDc, JpegBitWriter? writer, 
         JpegHuffmanTable? dcTable, JpegHuffmanTable? acTable, int[]? dcFreq, int[]? acFreq)
@@ -193,7 +193,7 @@ internal static class JpegEncoder
     }
 
     /// <summary>Either writes a Huffman symbol (write pass) or counts it (gather pass).</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0D0B14
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=0D0B14
     // Hairs-Human:        PENDING
     private static void Emit(JpegBitWriter? writer, JpegHuffmanTable? table, int[]? freq, int symbol)
     {
@@ -203,7 +203,7 @@ internal static class JpegEncoder
             freq![symbol]++;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=9B5A97
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=9B5A97
     // Hairs-Human:        PENDING
     private static int[] ComputeBlocks(byte[] plane, int planeWidth, int blocksX, int blocksY, int[] quant)
     {
@@ -228,7 +228,7 @@ internal static class JpegEncoder
         return result;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1230EB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=1230EB
     // Hairs-Human:        PENDING
     private static void BuildPlanes(ImageBuffer buffer, int width, int height, int yW, int yH, int cW, int cH,
         byte[] planeY, byte[] planeCb, byte[] planeCr)
@@ -270,7 +270,7 @@ internal static class JpegEncoder
             }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=4ADBCD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; CS=8; CL=4; Fingerprint=4ADBCD
     // Hairs-Human:        PENDING
     private static void WriteHeaders(Stream s, int width, int height, int[] quantLuma, int[] quantChroma, int restartInterval,
         byte[] dcLBits, byte[] dcLVals, byte[] acLBits, byte[] acLVals,
@@ -318,7 +318,7 @@ internal static class JpegEncoder
         ]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE2793
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=CE2793
     // Hairs-Human:        PENDING
     private static void WriteQuant(byte[] dest, int offset, int tableId, int[] quant)
     {
@@ -327,7 +327,7 @@ internal static class JpegEncoder
             dest[offset + 1 + k] = (byte)quant[JpegTables.ZigZag[k]];
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=227848
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=227848
     // Hairs-Human:        PENDING
     private static void AppendHuffman(Stream s, byte classAndId, byte[] bits, byte[] values)
     {
@@ -336,7 +336,7 @@ internal static class JpegEncoder
         s.Write(values, 0, values.Length);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=3BD7B0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=3BD7B0
     // Hairs-Human:        PENDING
     private static void WriteMarker(Stream s, byte marker, ReadOnlySpan<byte> payload)
     {

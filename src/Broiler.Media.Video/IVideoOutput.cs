@@ -17,7 +17,7 @@
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=34E5D8
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=34E5D8
 // Hairs-Human:        PENDING
 public interface IVideoOutput : IMediaOutput
 {

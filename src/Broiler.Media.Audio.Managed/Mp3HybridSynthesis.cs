@@ -21,7 +21,7 @@ using Broiler.Media.Containers.Mp3;
 namespace Broiler.Media.Audio.Managed;
 
 // Layer III hybrid filterbank from ISO/IEC 11172-3 §2.4.3.4.
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E91EB0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=E91EB0
 // Hairs-Human:        PENDING
 internal sealed class Mp3HybridSynthesis
 {
@@ -32,32 +32,32 @@ internal sealed class Mp3HybridSynthesis
     private const int ShortLines = 6;
     private const int MaxQuantizedMagnitude = 15 + ((1 << 13) - 1);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B0C59C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=B0C59C
     // Hairs-Human:        PENDING
     private static readonly double[] Magnitudes = CreateMagnitudeTable();
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A1886D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A1886D
     // Hairs-Human:        PENDING
     private static readonly double[] LongImdct = CreateWindowedImdct(SamplesPerSubband, Mp3BlockType.Long);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AD783F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=AD783F
     // Hairs-Human:        PENDING
     private static readonly double[] StartImdct = CreateWindowedImdct(SamplesPerSubband, Mp3BlockType.Start);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5D7970
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=5D7970
     // Hairs-Human:        PENDING
     private static readonly double[] StopImdct = CreateWindowedImdct(SamplesPerSubband, Mp3BlockType.Stop);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E90747
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=E90747
     // Hairs-Human:        PENDING
     private static readonly double[] ShortImdct = CreateWindowedImdct(ShortLines, Mp3BlockType.Short);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D4EAEC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=D4EAEC
     // Hairs-Human:        PENDING
     private static readonly (double Cosine, double Sine)[] AliasCoefficients = CreateAliasCoefficients();
 
     private readonly double[] _overlap = new double[Mp3GranuleInfo.SpectralLines];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4DF0E9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=4DF0E9
     // Hairs-Human:        PENDING
     public void Reset() => Array.Clear(_overlap);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=18AACB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=18AACB
     // Hairs-Human:        PENDING
     public static void Requantize(Mp3FrameHeader header, Mp3SpectralGranule granule, Span<double> spectrum)
     {
@@ -93,7 +93,7 @@ internal sealed class Mp3HybridSynthesis
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FAF780
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=FAF780
     // Hairs-Human:        PENDING
     private static void RequantizeBand(ReadOnlySpan<short> quantized, Span<double> spectrum, int start, int width, double gain)
     {
@@ -105,7 +105,7 @@ internal sealed class Mp3HybridSynthesis
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=ED2F11
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=ED2F11
     // Hairs-Human:        PENDING
     public static int ReorderShort(Mp3FrameHeader header, Mp3SpectralGranule granule, Span<double> spectrum)
     {
@@ -132,7 +132,7 @@ internal sealed class Mp3HybridSynthesis
         return longLines / SamplesPerSubband;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A305EF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=A305EF
     // Hairs-Human:        PENDING
     public static void ReduceAliases(Span<double> spectrum, int longSubbands = SubbandCount)
     {
@@ -152,7 +152,7 @@ internal sealed class Mp3HybridSynthesis
     }
 
     // Replaces the spectrum with time samples in subband-major order.
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=CF7AA4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=CF7AA4
     // Hairs-Human:        PENDING
     public void Transform(Span<double> spectrum, Mp3BlockType block = Mp3BlockType.Long, int longSubbands = 0)
     {
@@ -181,7 +181,7 @@ internal sealed class Mp3HybridSynthesis
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=73ADCC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=73ADCC
     // Hairs-Human:        PENDING
     private static void TransformLong(ReadOnlySpan<double> input, Span<double> output, ReadOnlySpan<double> matrix)
     {
@@ -196,7 +196,7 @@ internal sealed class Mp3HybridSynthesis
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=287527
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=287527
     // Hairs-Human:        PENDING
     private static void TransformShort(ReadOnlySpan<double> input, Span<double> output)
     {
@@ -216,7 +216,7 @@ internal sealed class Mp3HybridSynthesis
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=19256F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=19256F
     // Hairs-Human:        PENDING
     private static double[] CreateMagnitudeTable()
     {
@@ -227,7 +227,7 @@ internal sealed class Mp3HybridSynthesis
         return magnitudes;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5BB7CC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=4; Fingerprint=5BB7CC
     // Hairs-Human:        PENDING
     private static double[] CreateWindowedImdct(int lines, Mp3BlockType block)
     {
@@ -253,7 +253,7 @@ internal sealed class Mp3HybridSynthesis
         return matrix;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=91FE54
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=91FE54
     // Hairs-Human:        PENDING
     private static (double Cosine, double Sine)[] CreateAliasCoefficients()
     {

@@ -26,7 +26,7 @@ namespace Broiler.Media.Image.Managed.Jpx;
 /// <summary>
 /// What a JPEG 2000 codestream's headers declare, read without decoding it.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7379A2
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7379A2
 // Hairs-Human:        PENDING
 public readonly record struct JpxCodestreamHeader(
     int Capability,
@@ -46,12 +46,12 @@ public readonly record struct JpxCodestreamHeader(
     bool IsJp2Container)
 {
     /// <summary>True when <c>Rsiz</c> names only Part 1 capabilities.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D02F24
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D02F24
     // Hairs-Human:        PENDING
     public bool IsPartOneCore => Capability is 0 or 1 or 2;
 
     /// <summary>The tuple as one phrase, for a diagnostic.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=983272
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=983272
     // Hairs-Human:        PENDING
     public string Describe()
     {
@@ -83,7 +83,7 @@ public readonly record struct JpxCodestreamHeader(
 /// Reads the marker segments at the head of a JPEG 2000 codestream, and the JP2
 /// box structure that may wrap one.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A3AC41
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=A3AC41
 // Hairs-Human:        PENDING
 public static class JpxCodestreamReader
 {
@@ -105,11 +105,11 @@ public static class JpxCodestreamReader
     private const int MaxBoxes = 64;
     private const int MaxSegments = 256;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4AEBFF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=4AEBFF
     // Hairs-Human:        PENDING
     public static ReadOnlySpan<byte> Jp2Signature => [0x00, 0x00, 0x00, 0x0C, 0x6A, 0x50, 0x20, 0x20, 0x0D, 0x0A, 0x87, 0x0A];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=588E91
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=588E91
     // Hairs-Human:        PENDING
     public static bool TryRead(ReadOnlySpan<byte> data, out JpxCodestreamHeader header, out string? error)
     {
@@ -132,7 +132,7 @@ public static class JpxCodestreamReader
         return TryReadMarkers(data, container, out header, out error);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=0AD4DB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=0AD4DB
     // Hairs-Human:        PENDING
     private static bool TryFindCodestream(ReadOnlySpan<byte> data, out ReadOnlySpan<byte> codestream, out string? error)
     {
@@ -183,7 +183,7 @@ public static class JpxCodestreamReader
         return false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=947F6F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=947F6F
     // Hairs-Human:        PENDING
     private static bool TryReadMarkers(
         ReadOnlySpan<byte> data,
@@ -297,12 +297,12 @@ public static class JpxCodestreamReader
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=90AF7E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=90AF7E
     // Hairs-Human:        PENDING
     private static ushort ReadUInt16(ReadOnlySpan<byte> data, int offset) =>
         BinaryPrimitives.ReadUInt16BigEndian(data.Slice(offset, 2));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=89BA45
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=89BA45
     // Hairs-Human:        PENDING
     private static uint ReadUInt32(ReadOnlySpan<byte> data, int offset) =>
         BinaryPrimitives.ReadUInt32BigEndian(data.Slice(offset, 4));

@@ -17,7 +17,7 @@
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F8B2B4
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=F8B2B4
 // Hairs-Human:        PENDING
 public sealed class ImageDecodeOptions(MediaLimits? limits = null, bool preserveAnimation = true)
 {

@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F28C5B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F28C5B
 // Hairs-Human:        PENDING
 internal ref struct WebpBitReader
 {
@@ -28,7 +28,7 @@ internal ref struct WebpBitReader
 
     public WebpBitReader(ReadOnlySpan<byte> data) => _data = data;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=448DFC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=448DFC
     // Hairs-Human:        PENDING
     public int ReadBits(int bitCount)
     {

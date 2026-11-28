@@ -17,11 +17,11 @@
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B72B98
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B72B98
 // Hairs-Human:        PENDING
 internal static class MediaBoxLayout
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=00480A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=00480A
     // Hairs-Human:        PENDING
     public static bool TryResolve(ulong size, bool extendsToEnd, int headerLength, long? available, out long? length)
     {

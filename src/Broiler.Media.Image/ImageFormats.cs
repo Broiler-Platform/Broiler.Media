@@ -22,12 +22,12 @@ namespace Broiler.Media.Image;
 /// <summary>
 /// Image signatures, MIME media types, and file extensions.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=307397
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=307397
 // Hairs-Human:        PENDING
 public static class ImageFormats
 {
     /// <summary>The media type for a recognized image file extension, or null.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D96678
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=D96678
     // Hairs-Human:        PENDING
     public static string? ContentTypeForExtension(string? extension)
     {
@@ -56,7 +56,7 @@ public static class ImageFormats
     /// <summary>
     /// The media type implied by the file header, including a bounded XML root check for SVG.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=79E0F5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=79E0F5
     // Hairs-Human:        PENDING
     public static string? ContentTypeForSignature(ReadOnlySpan<byte> data)
     {
@@ -88,7 +88,7 @@ public static class ImageFormats
     }
 
     /// <summary>The standard file extension for <paramref name="contentType"/>.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=62D49B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=62D49B
     // Hairs-Human:        PENDING
     public static string ExtensionForContentType(string? contentType) =>
         contentType?.ToLowerInvariant() switch
@@ -108,7 +108,7 @@ public static class ImageFormats
             _ => "png",
         };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=8BD7BE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=8BD7BE
     // Hairs-Human:        PENDING
     private static bool StartsWith(ReadOnlySpan<byte> data, ReadOnlySpan<byte> prefix) =>
         data.Length >= prefix.Length && data[..prefix.Length].SequenceEqual(prefix);

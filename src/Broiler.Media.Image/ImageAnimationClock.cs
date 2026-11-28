@@ -45,7 +45,7 @@ namespace Broiler.Media.Image;
 /// opinion about time has always produced.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8735EA
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=8735EA
 // Hairs-Human:        PENDING
 public static class ImageAnimationClock
 {
@@ -66,7 +66,7 @@ public static class ImageAnimationClock
     /// thread-local would be invisible there, which is exactly the trap the class remark below
     /// describes.
     /// </remarks>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D6230F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=D6230F
     // Hairs-Human:        PENDING
     private static readonly AsyncLocal<TimeSpan?> _imageOverride = new();
 
@@ -79,7 +79,7 @@ public static class ImageAnimationClock
     /// the document-wide value — an override is scoped, never assigned.
     /// </para>
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FCD6B8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=FCD6B8
     // Hairs-Human:        PENDING
     public static TimeSpan PresentationTime
     {
@@ -92,7 +92,7 @@ public static class ImageAnimationClock
     /// image loaded inside it and any decode that load defers to another thread. Restores the
     /// previous override — not the document time — when disposed, so nesting is safe.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=39A6F2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=39A6F2
     // Hairs-Human:        PENDING
     public static IDisposable PinForImage(TimeSpan presentationTime)
     {
@@ -101,13 +101,13 @@ public static class ImageAnimationClock
         return scope;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B91FA7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=B91FA7
     // Hairs-Human:        PENDING
     private sealed class ImageScope(TimeSpan? previous) : IDisposable
     {
         private bool _disposed;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5730FE
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=5730FE
         // Hairs-Human:        PENDING
         public void Dispose()
         {
@@ -123,7 +123,7 @@ public static class ImageAnimationClock
     /// Sets <see cref="PresentationTime"/> for the lifetime of the returned scope and restores
     /// the previous value when it is disposed.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3A9C7D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=3A9C7D
     // Hairs-Human:        PENDING
     public static IDisposable Pin(TimeSpan presentationTime)
     {
@@ -132,13 +132,13 @@ public static class ImageAnimationClock
         return scope;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB7AF5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=DB7AF5
     // Hairs-Human:        PENDING
     private sealed class Scope(TimeSpan previous) : IDisposable
     {
         private bool _disposed;
 
-        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F1A540
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=F1A540
         // Hairs-Human:        PENDING
         public void Dispose()
         {

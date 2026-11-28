@@ -21,13 +21,13 @@ using System.Xml;
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=606113
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=606113
 // Hairs-Human:        PENDING
 internal static class SvgImageFormat
 {
     internal const string MediaType = "image/svg+xml";
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=20D7E1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=20D7E1
     // Hairs-Human:        PENDING
     internal static bool Matches(ReadOnlySpan<byte> prefix)
     {
@@ -46,7 +46,7 @@ internal static class SvgImageFormat
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5790F5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=5790F5
     // Hairs-Human:        PENDING
     internal static XmlReader Open(Stream stream) => XmlReader.Create(stream, new XmlReaderSettings
     {
@@ -57,19 +57,19 @@ internal static class SvgImageFormat
         IgnoreProcessingInstructions = true,
     });
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4014B4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=4014B4
     // Hairs-Human:        PENDING
     internal static bool MoveToRoot(XmlReader reader) =>
         reader.MoveToContent() == XmlNodeType.Element &&
         reader.LocalName == "svg" &&
         reader.NamespaceURI is "" or "http://www.w3.org/2000/svg";
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=967D25
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=967D25
     // Hairs-Human:        PENDING
     internal static bool IsXmlReadError(Exception error) =>
         error is XmlException or ArgumentException or NotSupportedException;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=73ABB1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=73ABB1
     // Hairs-Human:        PENDING
     private static bool CanStartXml(ReadOnlySpan<byte> prefix)
     {

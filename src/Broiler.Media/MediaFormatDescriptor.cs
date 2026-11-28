@@ -22,11 +22,11 @@ using System.Linq;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=032B7F
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=032B7F
 // Hairs-Human:        PENDING
 public sealed class MediaFormatDescriptor
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8A9DC9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=8A9DC9
     // Hairs-Human:        PENDING
     public MediaFormatDescriptor(string name, IEnumerable<string>? mimeTypes = null,
         IEnumerable<string>? fileExtensions = null, IEnumerable<string>? codecIds = null)
@@ -49,7 +49,7 @@ public sealed class MediaFormatDescriptor
     /// <summary>Stable demux track codec identifiers handled by this format.</summary>
     public IReadOnlyList<string> CodecIds { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30E34A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=30E34A
     // Hairs-Human:        PENDING
     private static ReadOnlyCollection<string> NormalizeList(IEnumerable<string>? values, string parameterName)
     {

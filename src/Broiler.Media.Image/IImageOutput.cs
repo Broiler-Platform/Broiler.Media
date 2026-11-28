@@ -20,11 +20,11 @@ using System.Threading.Tasks;
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3E3D78
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=3E3D78
 // Hairs-Human:        PENDING
 public interface IImageOutput : IMediaOutput
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=030A82
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=030A82
     // Hairs-Human:        PENDING
     ValueTask WriteAsync(ImageFrame frame, CancellationToken cancellationToken = default);
 }

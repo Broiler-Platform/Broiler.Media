@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7CE8D4
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=2; Fingerprint=7CE8D4
 // Hairs-Human:        PENDING
 public sealed class VideoSessionEvent : EventArgs
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=364446
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=364446
     // Hairs-Human:        PENDING
     public VideoSessionEvent(VideoSessionEventKind kind, VideoSessionState state, TimeSpan position, MediaError? error = null)
     {

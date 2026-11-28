@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Media.Audio;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=86A54E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=2; Fingerprint=86A54E
 // Hairs-Human:        PENDING
 public sealed class AudioStreamInfo
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E6A7C0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=2; Fingerprint=E6A7C0
     // Hairs-Human:        PENDING
     public AudioStreamInfo(int sampleRate, int channels, AudioSampleFormat sourceFormat, TimeSpan? duration = null, 
         long? totalFrames = null, int bitsPerSample = 0, int blockAlign = 0, int byteRate = 0)

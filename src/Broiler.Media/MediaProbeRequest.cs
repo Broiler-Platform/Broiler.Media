@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=194FAC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=194FAC
 // Hairs-Human:        PENDING
 public sealed class MediaProbeRequest(ReadOnlyMemory<byte> prefix, MediaSourceHints? hints = null, MediaLimits? limits = null)
 {

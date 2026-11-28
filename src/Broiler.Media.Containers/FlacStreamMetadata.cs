@@ -26,23 +26,23 @@ using System.Threading.Tasks;
 namespace Broiler.Media.Containers;
 
 /// <summary>Native or Ogg FLAC stream parameters. Zero encoded sizes or sample count indicate unknown values.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D2F730
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D2F730
 // Hairs-Human:        PENDING
 public readonly record struct FlacStreamInfo(int MinimumBlockSize, int MaximumBlockSize, int MinimumFrameSize,
     int MaximumFrameSize, int SampleRate, int Channels, int BitsPerSample, long TotalSamples,
     ReadOnlyMemory<byte> Md5);
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7403D3
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7403D3
 // Hairs-Human:        PENDING
 public readonly record struct FlacSeekPoint(long SampleIndex, long FrameOffset, int FrameSamples);
 
 /// <summary>Selected native FLAC metadata. Seek offsets are relative to the first frame.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=731DB6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=731DB6
 // Hairs-Human:        PENDING
 public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendor, IReadOnlyList<string> Comments,
     IReadOnlyList<FlacSeekPoint> SeekPoints)
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E89FE3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=E89FE3
     // Hairs-Human:        PENDING
     public static async ValueTask<FlacStreamMetadata> ReadAsync(Stream stream, MediaLimits? mediaLimits = null,
         CancellationToken cancellationToken = default)
@@ -51,7 +51,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
         return (await ReadAsync(reader, DemuxLimits.Default, cancellationToken).ConfigureAwait(false)).Metadata;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=291EE6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=9; CL=2; Fingerprint=291EE6
     // Hairs-Falsified-If: malformed or truncated input to ReadAsync(FlacMetadataReader, DemuxLimits, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     internal static async ValueTask<(FlacStreamMetadata Metadata, byte[] Configuration)> ReadAsync(
@@ -96,7 +96,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
         return (new FlacStreamMetadata(info, vendor, comments, seek), configuration);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=051615
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=051615
     // Hairs-Human:        PENDING
     internal static FlacStreamInfo ParseStreamInfo(ReadOnlySpan<byte> payload, long offset)
     {
@@ -117,7 +117,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
             (long)(packed & 0xfffffffffUL), payload[18..].ToArray());
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B76B0D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=B76B0D
     // Hairs-Falsified-If: malformed or truncated input to ParseComments(ReadOnlySpan<byte>, int, long, CancellationToken) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     internal static (string Vendor, IReadOnlyList<string> Comments) ParseComments(ReadOnlySpan<byte> data,
@@ -143,7 +143,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
         return (vendor, Array.AsReadOnly(comments));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B2E88E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=B2E88E
     // Hairs-Human:        PENDING
     private static string ReadString(ref ReadOnlySpan<byte> data, long offset)
     {
@@ -155,7 +155,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
         return value;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=D6836E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=D6836E
     // Hairs-Human:        PENDING
     private static IReadOnlyList<FlacSeekPoint> ReadSeekTable(ReadOnlySpan<byte> payload, FlacStreamInfo info,
         int maxEntries, long offset, CancellationToken ct)
@@ -189,7 +189,7 @@ public sealed record FlacStreamMetadata(FlacStreamInfo StreamInfo, string? Vendo
         return entries.AsReadOnly();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=65A197
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=65A197
     // Hairs-Human:        PENDING
     private static int Read24(ReadOnlySpan<byte> data) => (data[0] << 16) | (data[1] << 8) | data[2];
 }

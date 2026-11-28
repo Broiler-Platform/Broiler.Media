@@ -19,18 +19,18 @@ using System;
 
 namespace Broiler.Media.Image;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CD53E6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=CD53E6
 // Hairs-Human:        PENDING
 public sealed class ImageBuffer
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1374D9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=1374D9
     // Hairs-Human:        PENDING
     public ImageBuffer(int width, int height, byte[] rgba)
         : this(width, height, ImagePixelFormat.Rgba8, ImageAlphaMode.Straight, checked(width * BytesPerPixel(ImagePixelFormat.Rgba8)), rgba)
     {
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F15D8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=4F15D8
     // Hairs-Human:        PENDING
     public ImageBuffer(int width, int height, ImagePixelFormat pixelFormat, ImageAlphaMode alphaMode, int stride, ReadOnlyMemory<byte> pixels)
     {
@@ -69,7 +69,7 @@ public sealed class ImageBuffer
 
     public byte[] Rgba { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=501DA8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=501DA8
     // Hairs-Human:        PENDING
     public static int BytesPerPixel(ImagePixelFormat pixelFormat) => pixelFormat switch
     {

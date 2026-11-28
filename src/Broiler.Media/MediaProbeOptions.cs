@@ -19,13 +19,13 @@ using System;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=474698
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=474698
 // Hairs-Human:        PENDING
 public sealed class MediaProbeOptions
 {
     public static MediaProbeOptions Default { get; } = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=1325BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=1325BC
     // Hairs-Human:        PENDING
     public MediaProbeOptions(MediaLimits? limits = null)
     {

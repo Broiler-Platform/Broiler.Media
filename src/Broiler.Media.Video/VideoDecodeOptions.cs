@@ -17,7 +17,7 @@
 
 namespace Broiler.Media.Video;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5E111E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=5E111E
 // Hairs-Human:        PENDING
 public sealed class VideoDecodeOptions(MediaLimits? limits = null)
 {

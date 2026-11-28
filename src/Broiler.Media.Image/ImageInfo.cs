@@ -45,11 +45,11 @@ namespace Broiler.Media.Image;
 /// the dimensions and pixel format of their default raster output.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=385B72
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=385B72
 // Hairs-Human:        PENDING
 public sealed class ImageInfo
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=92E885
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=92E885
     // Hairs-Human:        PENDING
     public ImageInfo(int width, int height, int components, int bitDepth, string formatName, string mediaType)
     {
@@ -106,11 +106,11 @@ public sealed class ImageInfo
     /// Pixels the image would decode to, as a 64-bit count so a hostile header
     /// declaring 65535x65535 is compared rather than overflowed.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C3F7A1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=C3F7A1
     // Hairs-Human:        PENDING
     public long PixelCount => (long)Width * Height;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=539901
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=539901
     // Hairs-Human:        PENDING
     public override string ToString() =>
         $"{Width}x{Height} {FormatName}, {Components} component{(Components == 1 ? string.Empty : "s")} at {BitDepth}-bit";

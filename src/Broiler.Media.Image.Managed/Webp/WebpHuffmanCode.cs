@@ -20,7 +20,7 @@ using System.Collections.Generic;
 
 namespace Broiler.Media.Image.Managed.Webp;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EC47D8
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=EC47D8
 // Hairs-Human:        PENDING
 internal sealed class WebpHuffmanCode
 {
@@ -34,7 +34,7 @@ internal sealed class WebpHuffmanCode
         _singleSymbol = singleSymbol;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=DA1A0D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=9; CL=2; Fingerprint=DA1A0D
     // Hairs-Falsified-If: malformed or truncated input to Read(ref WebpBitReader, int) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static WebpHuffmanCode Read(ref WebpBitReader reader, int alphabetSize)
@@ -112,7 +112,7 @@ internal sealed class WebpHuffmanCode
         return Build(codeLengths, alphabetSize);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F9FE09
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F9FE09
     // Hairs-Human:        PENDING
     public int ReadSymbol(ref WebpBitReader reader)
     {
@@ -130,7 +130,7 @@ internal sealed class WebpHuffmanCode
         throw new FormatException("Invalid WebP Huffman code.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C51F77
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=C51F77
     // Hairs-Human:        PENDING
     private static WebpHuffmanCode Build(int[] codeLengths, int alphabetSize)
     {
@@ -189,7 +189,7 @@ internal sealed class WebpHuffmanCode
         return new WebpHuffmanCode(symbols, singleSymbol: -1);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E3EF75
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E3EF75
     // Hairs-Human:        PENDING
     public static int ReverseBits(int value, int bitCount)
     {

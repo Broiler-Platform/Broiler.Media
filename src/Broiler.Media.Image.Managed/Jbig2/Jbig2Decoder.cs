@@ -24,7 +24,7 @@ using Broiler.Media.Image.Managed.CcittFax;
 namespace Broiler.Media.Image.Managed.Jbig2;
 
 /// <summary>The result of decoding one JBIG2 stream.</summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=B60CC7
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; CS=8; CL=4; Fingerprint=B60CC7
 // Hairs-Human:        PENDING
 public readonly record struct Jbig2Result(
     Jbig2DecodeOutcome Outcome,
@@ -33,12 +33,12 @@ public readonly record struct Jbig2Result(
     Jbig2Bitmap? Page,
     string? Failure)
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=DB6202
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=DB6202
     // Hairs-Human:        PENDING
     public static Jbig2Result Success(Jbig2Bitmap page) =>
         new(Jbig2DecodeOutcome.Decoded, page.Width, page.Height, page, null);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=107182
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=4; Fingerprint=107182
     // Hairs-Human:        PENDING
     public static Jbig2Result Failed(Jbig2DecodeOutcome outcome, string message) =>
         new(outcome, 0, 0, null, message);
@@ -48,7 +48,7 @@ public readonly record struct Jbig2Result(
     /// By default (invert = false), bit 1 means black and 0 means white (JBIG2 standard).
     /// If invert is true, bit 0 means black and 1 means white (PDF default image sample polarity).
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; Fingerprint=0854F6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=4; CS=8; CL=4; Fingerprint=0854F6
     // Hairs-Human:        PENDING
     public byte[]? GetPackedBits(bool invert = false)
     {
@@ -79,7 +79,7 @@ public readonly record struct Jbig2Result(
     }
 
     /// <summary>Expands the black and white bitmap to an 8-bit RGBA ImageBuffer.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; Fingerprint=1552B9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=5; CS=8; CL=4; Fingerprint=1552B9
     // Hairs-Human:        PENDING
     public ImageBuffer? ToImageBuffer()
     {
@@ -107,7 +107,7 @@ public readonly record struct Jbig2Result(
 /// Decodes JBIG2 streams: generic regions (MMR and arithmetic), symbol dictionaries,
 /// text regions, and refinement regions.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=D45E36
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=D45E36
 // Hairs-Falsified-If: one Decode call over a small stream of repeated symbol dictionaries or regions, each under maxDecodedBytes, holds or decodes far more than maxDecodedBytes in total
 // Hairs-Human:        PENDING
 public static class Jbig2Decoder
@@ -115,18 +115,18 @@ public static class Jbig2Decoder
     private const int CombineOr = 0;
     private const int CombineReplace = 4;
 
-    // Hairs-AI:           Origin=AI; Spec=T.88 sD.4; IP=None; Security=High; Resources=0; Fingerprint=18B08B
+    // Hairs-AI:           Origin=AI; Spec=T.88 sD.4; IP=None; Security=High; Resources=0; CS=8; CL=4; Fingerprint=18B08B
     // Hairs-Falsified-If: the array differs in any byte from the standalone-file ID string 97 4A 42 32 0D 0A 1A 0A
     // Hairs-Human:        PENDING
     private static readonly byte[] FileHeader = [0x97, 0x4A, 0x42, 0x32, 0x0D, 0x0A, 0x1A, 0x0A];
 
-    // Hairs-AI:           Origin=AI; Spec=T.88 sD.4; IP=Low; Security=High; Resources=0; Fingerprint=431287
+    // Hairs-AI:           Origin=AI; Spec=T.88 sD.4; IP=Low; Security=High; Resources=0; CS=8; CL=4; Fingerprint=431287
     // Hairs-Falsified-If: an input shorter than eight bytes throws, or one differing from the ID string in any of its first eight bytes returns true
     // Hairs-Human:        PENDING
     public static bool IsJbig2(ReadOnlySpan<byte> data) =>
         data.Length >= 8 && data[..8].SequenceEqual(FileHeader);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=0887F9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=0887F9
     // Hairs-Falsified-If: a standalone file whose header flags mark the random-access organisation (bit 0 clear) is walked as a sequential stream, reading later segment headers as the first segment's data
     // Hairs-Human:        PENDING
     public static Jbig2Result Decode(
@@ -172,7 +172,7 @@ public static class Jbig2Decoder
         return Compose(data.ToArray(), segments, globalData, globalSegments, maxDecodedBytes, cancellationToken);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B5DA9D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=B5DA9D
     // Hairs-Falsified-If: a page or JBIG2Globals segment of a type with no decoder here, such as a halftone region, pattern dictionary or intermediate text region, passes without the stream being refused as Unsupported
     // Hairs-Human:        PENDING
     private static string? Unsupported(List<Jbig2Segment> segments, List<Jbig2Segment> globals, ReadOnlySpan<byte> data)
@@ -226,13 +226,13 @@ public static class Jbig2Decoder
         return reasons.Count == 0 ? null : string.Join("; ", reasons);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; Fingerprint=C7F424
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=3; CS=8; CL=4; Fingerprint=C7F424
     // Hairs-Human:        PENDING
     private static string Refuse(string reasons, List<Jbig2Segment> segments) =>
         $"The JBIG2 stream contains unsupported features: {reasons}. " +
         $"The stream holds {Jbig2SegmentReader.Describe(segments)}.";
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=CAFD1D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=CAFD1D
     // Hairs-Falsified-If: a stream of many symbol dictionaries or regions, each under maxDecodedBytes, keeps or decodes more than maxDecodedBytes in total because the ceiling is never reduced as segments are decoded
     // Hairs-Human:        PENDING
     private static Jbig2Result Compose(
@@ -277,7 +277,7 @@ public static class Jbig2Decoder
         return Jbig2Result.Success(page);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=075482
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=8; CL=4; Fingerprint=075482
     // Hairs-Falsified-If: a region reaching past the size a page information segment declares enlarges the decoded page beyond that declared size
     // Hairs-Human:        PENDING
     private static (int Width, int Height, byte Default)? Size(
@@ -319,7 +319,7 @@ public static class Jbig2Decoder
         return width > 0 && height > 0 ? (width, height, fill) : null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=287717
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=287717
     // Hairs-Falsified-If: a symbol dictionary that decodes as Malformed, Unsupported or TooLarge still leaves an entry in exports for a later text region to draw from
     // Hairs-Human:        PENDING
     private static Jbig2Result? ReadDictionary(
@@ -354,7 +354,7 @@ public static class Jbig2Decoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; Fingerprint=40B754
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=9; CS=8; CL=4; Fingerprint=40B754
     // Hairs-Falsified-If: the refined instances of one text region together decode more pixels than maxDecodedBytes without the region being reported TooLarge
     // Hairs-Human:        PENDING
     private static Jbig2Result? ReadTextRegion(
@@ -401,7 +401,7 @@ public static class Jbig2Decoder
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=6D8497
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=6D8497
     // Hairs-Falsified-If: a refinement region whose width times height exceeds maxDecodedBytes allocates its reference copy or reaches the refinement decoder before TooLarge is returned
     // Hairs-Human:        PENDING
     private static Jbig2Result? ReadRefinementRegion(
@@ -448,7 +448,7 @@ public static class Jbig2Decoder
         return null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; Fingerprint=62DC70
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=8; CS=8; CL=4; Fingerprint=62DC70
     // Hairs-Falsified-If: a generic region whose width times height exceeds maxDecodedBytes reaches the MMR or arithmetic decoder instead of returning TooLarge
     // Hairs-Human:        PENDING
     private static Jbig2Result? ReadGenericRegion(
@@ -497,7 +497,7 @@ public static class Jbig2Decoder
         return null;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=8; Fingerprint=148CDF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=8; CS=8; CL=4; Fingerprint=148CDF
     // Hairs-Human:        PENDING
     private static List<Jbig2Bitmap> Gather(in Jbig2Segment segment, Dictionary<uint, Jbig2Bitmap[]> exports)
     {
@@ -511,7 +511,7 @@ public static class Jbig2Decoder
         return symbols;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; Fingerprint=EA22B5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; CS=8; CL=4; Fingerprint=EA22B5
     // Hairs-Human:        PENDING
     private static Jbig2Bitmap Extract(Jbig2Bitmap page, int x, int y, int width, int height)
     {
@@ -525,7 +525,7 @@ public static class Jbig2Decoder
         return new Jbig2Bitmap(width, height, pixels);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; Fingerprint=17FBAC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; CS=8; CL=4; Fingerprint=17FBAC
     // Hairs-Human:        PENDING
     private static Jbig2Bitmap Unpack(byte[] rows, int width, int height)
     {
@@ -547,7 +547,7 @@ public static class Jbig2Decoder
         return new Jbig2Bitmap(width, height, pixels);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; Fingerprint=A1596E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=7; CS=8; CL=4; Fingerprint=A1596E
     // Hairs-Human:        PENDING
     private static void Draw(Jbig2Bitmap page, Jbig2Bitmap region, int originX, int originY, int combination)
     {

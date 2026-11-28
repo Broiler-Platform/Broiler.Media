@@ -21,11 +21,11 @@ using System.Linq;
 
 namespace Broiler.Media;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9588CC
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=9588CC
 // Hairs-Human:        PENDING
 public sealed class MediaCodecDescriptor
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4B9431
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=2; Fingerprint=4B9431
     // Hairs-Human:        PENDING
     public MediaCodecDescriptor(MediaCodecId id, string displayName, MediaKind kind, 
         MediaCodecCapabilities capabilities, IEnumerable<MediaFormatDescriptor>? formats = null)

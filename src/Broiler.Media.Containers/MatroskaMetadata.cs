@@ -23,15 +23,15 @@ using System.Threading;
 
 namespace Broiler.Media.Containers;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=21A902
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=21A902
 // Hairs-Human:        PENDING
 internal sealed record MatroskaTrack(DemuxTrack Descriptor, long DefaultDuration, long CodecDelay, long SeekPreroll,
     double Scale, bool Lacing);
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D88BC0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D88BC0
 // Hairs-Human:        PENDING
 internal readonly record struct MatroskaCue(uint Track, long Time, long Cluster, long? Relative, ulong? BlockNumber);
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5BED74
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=5BED74
 // Hairs-Human:        PENDING
 internal static class MatroskaMetadata
 {
@@ -40,12 +40,12 @@ internal static class MatroskaMetadata
     public const long DefaultTimestampScale = 1_000_000;
     private const long Nanoseconds = 1_000_000_000;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=096E0A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=096E0A
     // Hairs-Human:        PENDING
     public static bool IsSegmentChild(uint id) => id is 0x114d9b74 or Info or Tracks or Cluster or Cues
         or 0x1941a469 or 0x1043a770 or 0x1254c367;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=31FE77
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=31FE77
     // Hairs-Human:        PENDING
     public static bool ParseHeader(byte[] data, MatroskaElement element, DemuxLimits limits, CancellationToken ct)
     {
@@ -62,7 +62,7 @@ internal static class MatroskaMetadata
         return false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=165600
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=165600
     // Hairs-Human:        PENDING
     public static long ParseScale(byte[] data, MatroskaElement element, DemuxLimits limits, CancellationToken ct)
     {
@@ -71,7 +71,7 @@ internal static class MatroskaMetadata
         return scale > 0 ? scale : throw Invalid("Invalid Matroska timestamp scale.", element.Offset);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=7BED5E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=7BED5E
     // Hairs-Human:        PENDING
     public static Dictionary<uint, MatroskaTrack> ParseTracks(byte[] data, MatroskaElement element, bool webm,
         DemuxLimits limits, CancellationToken ct)
@@ -130,7 +130,7 @@ internal static class MatroskaMetadata
         return tracks;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=74EEA7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=74EEA7
     // Hairs-Human:        PENDING
     public static void ParseCues(byte[] data, MatroskaElement element, long segmentStart, List<MatroskaCue> cues,
         DemuxLimits limits, CancellationToken ct)
@@ -165,7 +165,7 @@ internal static class MatroskaMetadata
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE6235
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DE6235
     // Hairs-Human:        PENDING
     public static long ScaleTicks(long ticks, long scale, double trackScale, long offset)
     {
@@ -177,17 +177,17 @@ internal static class MatroskaMetadata
         return (long)value;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07ED27
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=07ED27
     // Hairs-Human:        PENDING
     public static long Checked(Int128 value, long offset) => value <= long.MaxValue && value >= long.MinValue
         ? (long)value : throw Invalid("Matroska integer or timestamp overflows.", offset);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C75ADA
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=C75ADA
     // Hairs-Human:        PENDING
     public static long ToLong(ulong value, long offset) => value <= long.MaxValue ? (long)value :
         throw Invalid("Matroska unsigned integer exceeds Int64.", offset);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=50A6F2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=50A6F2
     // Hairs-Human:        PENDING
     internal static ulong ReadUnsigned(ReadOnlySpan<byte> bytes)
     {
@@ -197,7 +197,7 @@ internal static class MatroskaMetadata
         return value;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3CED1B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=3CED1B
     // Hairs-Human:        PENDING
     private static List<Node> Children(Node parent, DemuxLimits limits, CancellationToken ct)
     {
@@ -219,7 +219,7 @@ internal static class MatroskaMetadata
         return result;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=057D7D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=057D7D
     // Hairs-Human:        PENDING
     private static Node? Find(List<Node> nodes, uint id)
     {
@@ -235,19 +235,19 @@ internal static class MatroskaMetadata
         return found;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8DD06D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=8DD06D
     // Hairs-Human:        PENDING
     private static ulong ReadRequired(List<Node> nodes, uint id, Node parent) => Find(nodes, id) is { } node
         ? Unsigned(node) : throw Invalid("Missing required Matroska metadata element.", parent.Offset);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=17D20B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=17D20B
     // Hairs-Human:        PENDING
     private static ulong Unsigned(List<Node> nodes, uint id, ulong fallback) => Find(nodes, id) is { } node
         ? Unsigned(node) : fallback;
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CE4AF9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=CE4AF9
     // Hairs-Human:        PENDING
     private static ulong Unsigned(Node node) => node.Bytes.Length <= 8 ? ReadUnsigned(node.Bytes.Span) :
         throw Invalid("Invalid Matroska integer size.", node.Offset);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=233FE8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=9; CL=2; Fingerprint=233FE8
     // Hairs-Human:        PENDING
     private static double ReadFloat(Node node) => node.Bytes.Length switch
     {
@@ -256,18 +256,18 @@ internal static class MatroskaMetadata
         _ => throw Invalid("Invalid Matroska floating-point size.", node.Offset),
     };
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9929F0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=9929F0
     // Hairs-Human:        PENDING
     internal static MediaException Invalid(string message, long offset) => ContainerStream.Invalid(message, offset);
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B3F431
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B3F431
     // Hairs-Human:        PENDING
     internal static MediaException Limit(string message, long offset) =>
         new(new MediaError(MediaErrorCode.LimitExceeded, message, byteOffset: offset));
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=47CB34
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=47CB34
     // Hairs-Human:        PENDING
     internal static MediaException Unsupported(string message, long offset) =>
         new(new MediaError(MediaErrorCode.UnsupportedFormat, message, byteOffset: offset));
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=056A64
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=056A64
     // Hairs-Human:        PENDING
     private readonly record struct Node(uint Id, ReadOnlyMemory<byte> Bytes, long Offset, int Depth);
 }

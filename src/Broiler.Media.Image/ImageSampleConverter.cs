@@ -35,7 +35,7 @@ public enum SampleColorSpace
 /// <summary>
 /// Unpacks raw pixel samples into tightly packed 32-bit RGBA pixels.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=443D02
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=443D02
 // Hairs-Human:        PENDING
 public static class ImageSampleConverter
 {
@@ -49,7 +49,7 @@ public static class ImageSampleConverter
     /// <param name="space">Color space: Gray, Rgb, or Indexed.</param>
     /// <param name="palette">For Indexed space: RGB triples (3 bytes per palette entry).</param>
     /// <param name="decode">Optional min/max linear mapping intervals per component.</param>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; Fingerprint=14C34E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=6; CS=8; CL=3; Fingerprint=14C34E
     // Hairs-Falsified-If: malformed or truncated input to UnpackToRgba(ReadOnlySpan<byte>, int, int, int, SampleColorSpace, byte[]?, double[]?) causes an out-of-bounds read/write or unbounded allocation beyond MediaLimits
     // Hairs-Human:        PENDING
     public static byte[]? UnpackToRgba(
@@ -131,7 +131,7 @@ public static class ImageSampleConverter
         return rgba;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=733BA5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=8; CL=3; Fingerprint=733BA5
     // Hairs-Human:        PENDING
     private static int Sample(ReadOnlySpan<byte> samples, long row, int x, int bits)
     {
@@ -144,7 +144,7 @@ public static class ImageSampleConverter
         return (packed >> shift) & ((1 << bits) - 1);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4F6D55
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=4F6D55
     // Hairs-Human:        PENDING
     private static byte Component(int raw, int maximum, double[]? decode, int component)
     {
